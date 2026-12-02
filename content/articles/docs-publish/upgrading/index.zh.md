@@ -15,7 +15,7 @@ swban upgrade/version/current  #查看当前版本与比对起点
 swban help upgrade/git         #查看比较官方版本与保留本站定制的步骤
 ```
 
-按 `module/archetypes/` 的差异检查各语言内容及上级 `cascade`。`module/archetypes/assets/` 下的配置对应本站 `assets/` 下的同路径文件。按字段差异迁移，保留本站取值。
+按 `module/archetypes/` 的差异检查各语言内容及上级 `cascade`。升级部署设置时，比对参考站的 `assets/deploy/settings.toml`，保留本站取值。
 
 若本站覆盖了 Module 文件，例如 `layouts/page-search.html`，比对上游对应文件的新旧版本，将所需改动合入本站副本。遇到改名或删除时也要检查旧路径。
 

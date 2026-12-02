@@ -49,7 +49,7 @@ upstream changes. Merge both before updating dependencies or regenerating vendor
 When the base is known and the previous migration is complete, compare official
 `<old>` and `<new>`, then inspect the affected site files.
 Compare `hugo.toml`, `assets/` and `i18n/` for changes to settings, resources and interface labels.
-Use changes in `module/archetypes/` to check affected content in each language and parent cascades. Map configuration prototypes under `module/archetypes/assets/` to the same paths under the site’s `assets/`. Apply field changes and retain site values.
+Use changes in `module/archetypes/` to check affected content in each language and parent cascades. Review deployment field changes in the reference site’s `assets/deploy/settings.toml` and retain local values.
 For a site override such as `layouts/page-search.html`, compare the old and new `module/layouts/page-search.html` and merge the upstream changes into the local copy. Check both paths for renames and review local copies of deleted files.
 
 When upgrading from a version without matching archetypes, compare the source files and their consumers in both versions to identify required edits. Trace split files the same way. Preserve local URLs, text and branding. Check maps and resource bundles for affected features, the minimum Hugo version in `module/theme.toml` and local Module overrides.

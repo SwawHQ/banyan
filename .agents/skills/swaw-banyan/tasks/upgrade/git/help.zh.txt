@@ -18,7 +18,7 @@ swban base/git -C "<official>" rev-parse "<old>^{commit}" "<new>^{commit}"  #将
 swban base/git -C "<official>" diff --name-status -M <old> <new> -- assets/ module/archetypes/  #列出资源和原型的增删、修改及可识别的改名或移动
 swban base/git -C "<official>" diff <old> <new> -- hugo.toml assets/ i18n/                      #查看配置、资源和界面字典
 swban base/git -C "<official>" diff <old> <new> -- module/archetypes/                           #查看原型变动
-按原型差异检查各语言内容和上级 cascade。module/archetypes/assets/ 下的配置对应本站 assets/ 下的同路径文件，迁移时保留本站取值。
+按原型差异检查各语言内容和上级 cascade。比对 assets/deploy/settings.toml 的部署设置，保留本站取值。
 
 若本站覆盖了 Module 文件，只比对相应路径。深度定制时可选查完整清单：
 swban base/git -C "<official>" diff --name-status -M <old> <new> -- module/  #按新旧路径定位受影响的定制文件

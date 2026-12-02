@@ -18,7 +18,7 @@ swban base/git -C "<official>" rev-parse "<old>^{commit}" "<new>^{commit}"  #Res
 swban base/git -C "<official>" diff --name-status -M <old> <new> -- assets/ module/archetypes/  #List added, deleted, modified and detected renamed or moved files
 swban base/git -C "<official>" diff <old> <new> -- hugo.toml assets/ i18n/                      #Review settings, assets and interface dictionaries
 swban base/git -C "<official>" diff <old> <new> -- module/archetypes/                           #Review archetype changes
-Use the archetype changes to check content in each language and parent cascades. Map module/archetypes/assets/ to the site’s assets/ directory and preserve local setting values.
+Use the archetype changes to check content in each language and parent cascades. Compare assets/deploy/settings.toml for deployment changes and preserve local values.
 
 For site overrides, compare the corresponding upstream paths. For extensive customizations, optionally list all changes:
 swban base/git -C "<official>" diff --name-status -M <old> <new> -- module/  #Find affected overrides by old and new path
