@@ -65,6 +65,9 @@ before(()=>{
   write(path.join(content,'products/themes/other/_index.md'),'---\ntitle: Other products\n---\n');
   write(path.join(content,'products/another/_index.md'),'---\ntitle: Another product source\n---\n');
   write(path.join(content,'products/another/_map.toml'),'refs = ["/articles/product-info/banyan"]\n');
+  // Keep the navigation target directly under /articles-all/, outside its archive.
+  write(path.join(content,'articles/product-info/banyan/index.md'),
+    '---\ntitle: Banyan\nurl: p/banyan/\ndate: 2026-11-21\n---\nNavigation fixture.');
   write(path.join(content,'articles/product-info/nested/_index.md'),'---\ntitle: Nested category\n---\n');
   for(const [suffix,section,titles] of [['','Another category',['Browser cache and requests','Navigation and sorting']],
     ['.zh','另一分类',['浏览器缓存与请求测试','栏目导航和排序说明']]]){
@@ -84,7 +87,7 @@ before(()=>{
   for(const name of ['a','b'])write(path.join(content,'plain/中文/'+name+'/index.md'),
     '---\ntitle: 中文 '+name+'\nurl: p/fragment-unicode-'+name+'/\ndate: 2026-10-01\n---\nUnicode directory article.');
   write(path.join(content,'articles/product-info/fragment-root-only/index.md'),
-    '---\ntitle: Root-only article\nurl: p/fragment-root-only/\nparams:\n  slots: []\n---\nRoot navigation without breadcrumb columns.');
+    '---\ntitle: Root-only article\nurl: p/fragment-root-only/\ndate: 2026-11-21\nparams:\n  slots: []\n---\nRoot navigation without breadcrumb columns.');
   writeDelivery(assets,fixtureDelivery(serviceWorkerPolicy('enable')));
   write(config,[['content',content],['content','content'],['assets','assets'],['assets',assets]].map(([target,source])=>
     '[[module.mounts]]\nsource = '+JSON.stringify(source.replaceAll('\\','/'))+'\ntarget = "'+target+'"\n').join('')+fixtureSiteMounts);

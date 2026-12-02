@@ -1,7 +1,7 @@
 ---
 # Show this direct child of Home in root navigation; weight sets its order.
 title: Articles - All
-description: All articles in one list.
+description: Browse recently updated articles or open the archive for older articles.
 weight: 30
 layout: page-collection-directory-all
 

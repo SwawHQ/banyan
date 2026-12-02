@@ -434,11 +434,21 @@ test('the translated Banyan overview supplies products while article lists also 
     const href='/'+prefix+'p/banyan/';
     const language=prefix?prefix.slice(0,-1):'en';
     const articles=documentation.filter(page=>!page.section&&page.language===language);
-    for(const [directory,variant] of [['articles/product-info','section'],['articles-all','all'],['products/themes','products'],['products-all','products']]) {
+    const archive='articles-all/through-2026-11-20';
+    const recent=['/'+prefix+archive+'/'],archived=[href];
+    for(const page of articles){
+      const updated=new Date(page.fields.lastmod??page.fields.date);
+      assert.ok(Number.isFinite(updated.getTime()),page.source+' needs a valid article date.');
+      if(updated < Date.UTC(2026,10,21)) archived.push(page.href);
+      else recent.push(page.href);
+    }
+    for(const [directory,variant,expected] of [
+      ['articles/product-info','section',[href]],['articles-all','section',recent],[archive,'section',archived],
+      ['products/themes','products',[href]],['products-all','products',[href]]
+    ]) {
       const html=fs.readFileSync(path.join(output,prefix,directory,'index.html'),'utf8');
       const main=extractBlocks(html,'main')[0].inner;
       const entries=extractStartTags(main,'a').filter(tag=>/\bdata-list-entry(?:\s|=|>)/.test(tag));
-      const expected=directory==='articles-all'?[href,...articles.map(page=>page.href)]:[href];
       assert.deepEqual(entries.map(tag=>extractTagAttribute(tag,'href').split('#')[0]).sort(),expected.sort(),directory+' keeps its own membership.');
       assert.match(main,new RegExp('data-sort-variant=["\']?'+variant+'\\b'));
     }

@@ -1,6 +1,6 @@
 ---
 title: جميع المقالات
-description: جميع المقالات في قائمة واحدة.
+description: تصفّح المقالات المحدّثة مؤخرًا أو افتح الأرشيف للاطلاع على المقالات الأقدم.
 weight: 30
 layout: page-collection-directory-all
 
