@@ -3,9 +3,11 @@ title: Unreleased
 url: p/unreleased/
 description: Changes for the next Banyan release.
 date: 2026-11-22
-lastmod: 2026-11-25
+lastmod: 2026-12-03
 ---
 
+- When upgrading, copy the root launchers, `tools/swban/` and the Banyan Skill from the same project tag.
+- Project tag releases check the maintainer-reviewed version in `pack.toml`.
 - The reference site uses UTC for dates and archive boundaries without an explicit time zone.
 - The Module supplies an archetype for each page layout, SVG icon library, three palettes, web app manifest template and robots.txt template. Sites can override each file at the same path.
 - Create articles with `--kind page-article-rss`. Set each Powered by translation to `page-powered-by`. Remove calls to `site-status`, `prefetch-debug-controls`, `prefetch-debug-links` and `prefetch-debug-state`, and translate `params.diagnostics` from the page archetype.

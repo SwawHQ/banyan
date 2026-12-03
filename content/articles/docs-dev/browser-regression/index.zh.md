@@ -33,4 +33,4 @@ swban check/browser/site/help                              #查看参数
 派生配色角色及引擎敏感行为使用单项检查；已有 `.webkit` 入口复用同一契约。
 业务文案、账户、品牌和专用旅程留在消费站，组合方式见
 [任务维护](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/tasks.md#compose-a-site-suite)。
-主题源码与故障 fixture 见 [tests/README.md](https://github.com/SwawHQ/banyan/blob/main/tests/README.md)。
+主题源码与故障 fixture 见 [tools/tests/README.md](https://github.com/SwawHQ/banyan/blob/main/tools/tests/README.md)。

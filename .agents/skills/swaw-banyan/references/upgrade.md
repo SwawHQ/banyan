@@ -57,8 +57,9 @@ When upgrading from a version without matching archetypes, compare the source fi
 Report affected site files and required edits. Obtain the target files from the checkout
 or **Source code (zip)** on [project releases](https://github.com/SwawHQ/banyan/releases).
 
-- **Skill:** obtain `.agents/skills/swaw-banyan/` from project tag `vX.Y.Z`.
-  Update the complete Skill source, not just `metadata.version`.
+- **Tools and Skill:** copy the root launchers `swban` and `swban.cmd`, `tools/swban/` and
+  `.agents/skills/swaw-banyan/` from project tag `vX.Y.Z` to the same paths in the site.
+  Merge the target tag’s swban line-ending rules into the site’s `.gitattributes`.
 - **Module:** run `swban base/hugo mod get <module>@vX.Y.Z` from the site root.
   If `_vendor/` is used, run
   `swban base/hugo mod vendor` after the version change. A local `replace`

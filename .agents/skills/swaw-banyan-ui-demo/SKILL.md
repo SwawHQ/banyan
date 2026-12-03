@@ -32,12 +32,12 @@ preview.mjs  #启动演示预览
 
 以下命令均从仓库根目录运行。脚本用 `process.cwd()` 定位仓库，用 `import.meta.url` 定位自身所在的 demo 目录。
 
-复用以下工具，不另装依赖。表中 `tasks/` 指 `.agents/skills/swaw-banyan/tasks/`。
+复用以下工具，不另装依赖。表中 `tasks/` 指 `tools/swban/tasks/`。
 
 | 用途 | 模块与接口 |
 | --- | --- |
 | Hugo 路径 | `tasks/_shared/tools/operations.mjs`：`toolExecutable('hugo')` |
-| 隔离构建环境与站点挂载 | `tests/_shared/hugo.mjs`：`fixtureEnvironment(work)`、`fixtureSiteMounts` |
+| 隔离构建环境与站点挂载 | `tools/tests/_shared/hugo.mjs`：`fixtureEnvironment(work)`、`fixtureSiteMounts` |
 | 本地预览 | `tasks/check/browser/_shared/server.mjs`：`createStaticSiteServer(directory)` |
 | 浏览器 | `tasks/_shared/browser/runtime.mjs`：`loadChromium()`、`loadWebkit()` |
 | 页面就绪 | `tasks/check/browser/_shared/viewport.mjs`：`waitForBrowse()`、`afterPaint()` |

@@ -2,8 +2,8 @@
 
 Use the `module` path and `version` from `SKILL.md` metadata. In the commands
 below, replace `<module>` with that path and `<version>` with that version
-without a leading `v`. `swban` means this Skill's `swban.cmd` on Windows x64,
-or `sh <skill>/swban` on Linux x64 or macOS x64/ARM64, invoked from the
+without a leading `v`. `swban` means the site root’s `swban.cmd` on Windows x64,
+or `sh ./swban` on Linux x64 or macOS x64/ARM64, invoked from the
 target site's root. The entry prepares Node/npm and required tools on demand. Use
 `swban base/packages/ensure` to prepare core parser packages before working offline.
 
@@ -86,8 +86,10 @@ For source provenance, upgrades and local replacements, read
 
 ## Add the Module
 
-Hugo commands prepare Git, Go and Hugo as needed. For an existing site with a
-fresh Skill, run `swban base/hugo version` before doctor.
+From the target project tag, copy `swban`, `swban.cmd`, `tools/swban/` and
+`.agents/skills/swaw-banyan/` into the existing site at the same paths. Merge
+the tag’s swban line-ending rules into the site’s `.gitattributes`.
+From the site root, run `swban base/hugo version` to prepare the tools.
 
 If the site has no `go.mod`, initialize its own module identity first:
 

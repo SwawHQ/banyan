@@ -5,13 +5,13 @@ Read this when adding commands or composing site tests. Use `swban help 1` and
 
 ## Place code by responsibility
 
-- A command lives at `tasks/<command>/entry.mjs`. Put argument handling there
+- Paths below are relative to `tools/swban/`. A command lives at `tasks/<command>/entry.mjs`. Put argument handling there
   and domain work in nearby modules. Checks return issues; reports return measurements.
 - Keep code used by one task with that task. Share mechanics in the nearest
   owning group's `_shared/`; use `tasks/_shared/` only across groups. Keep tests
   with the code they exercise. Avoid shared helpers that dispatch by task name.
-- Generic checks belong in the Skill. Theme source tests and fixed reference-site
-  fixtures belong in the repository's `tests/`. Business assertions belong in
+- Generic checks belong in `tools/swban/`. Theme source tests and fixed reference-site
+  fixtures belong in the repository's `tools/tests/`. Business assertions belong in
   the consuming site's tests.
 - Generated platform configuration belongs in `deploy/<platform>/`. Cloud CLI
   preparation, authorization and upload belong to the separate Swaw Clouds Skill.
@@ -30,9 +30,9 @@ mounts; do not reproduce its resolver or inheritance rules.
 | Dispatch and JS bootstrap | `tasks/_cli/` |
 | Tool commands | `base/<tool>`, `base/<tool>/check`, `base/<tool>/ensure` |
 | Node package managers | `base/node/npm`, `base/node/npx` |
-| Theme release metadata | `SKILL.md` |
+| Command release metadata | `package.json` |
 | Tool compatibility and downloads | `tools.<os>-<arch>.json` |
-| Doctor switches and translated repair hints | `references/doctor.toml` |
+| Doctor switches and translated repair hints | `tools/swban/tasks/doctor/settings.toml` |
 | Doctor implementation | `tasks/doctor/` |
 
 The CLI uses Node; Bun is an independent tool, not a CLI runtime selector.
@@ -42,7 +42,7 @@ Text help, doctor and tool status checks do not prepare tools. Native help runs
 its tool. Doctor reports pairing and dependency problems without repairing them;
 ordinary tasks do not run pairing checks.
 
-Core YAML/TOML packages use the Skill root's package manifest, lockfile and ignored
+Core YAML/TOML packages use the swban package manifest, lockfile and ignored
 `node_modules/`. `sync/resources` and content checks prepare them on demand;
 `base/packages/ensure` prepares them explicitly. Doctor reports missing packages
 before reading its TOML configuration. Keep optional packages in their owning
@@ -86,7 +86,7 @@ Argument errors point to the invoked task's help. Native tools receive their own
 
 After changing a Linux or macOS Node definition, run
 `node platform/posix/bootstrap-data.mjs linux x64`,
-`node platform/posix/bootstrap-data.mjs mac x64` or `node platform/posix/bootstrap-data.mjs mac arm64` from the Skill directory. Its generated
+`node platform/posix/bootstrap-data.mjs mac x64` or `node platform/posix/bootstrap-data.mjs mac arm64` from `tools/swban/`. Its generated
 `node-<arch>.txt` supplies only the data needed before Node can read JSON. The tests
 check that it matches the platform manifest. Help text has no generated copy.
 
@@ -116,8 +116,8 @@ or tool bindings. Fixtures use isolated system temporary directories and clean
 up on success or failure.
 
 JS fixtures can use `tasks/_shared/hugo-js.mjs` for Hugo js.Build and source maps;
-callers own their temporary directories. The repository's `tests/README.md`
+callers own their temporary directories. The repository's `tools/tests/README.md`
 lists source suites but is not needed to use an installed Skill.
 
 After editing or moving installation examples, run the repository's
-`tests/install.test.mjs`. It builds consumer sites from those examples.
+`tools/tests/install.test.mjs`. It builds consumer sites from those examples.

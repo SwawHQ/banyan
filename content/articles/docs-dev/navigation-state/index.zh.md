@@ -53,4 +53,4 @@ description: 说明浏览来源、排序、章节和历史记录的重要约定�
 | 章节定位 | `document/anchors.js`、`document/toc.js` |
 | 设置页返回与译文选择 | `pages/back.js`、`preferences/language-page.js`、`preferences/language-entry.js` |
 
-列索引与共享片段的构建入口见[面包屑模型](/zh/p/breadcrumb-models/#面包屑模型)。修改协议时，同时核对构建端、浏览器端及[导航检查](https://github.com/SwawHQ/banyan/blob/main/tests/README.md)。
+列索引与共享片段的构建入口见[面包屑模型](/zh/p/breadcrumb-models/#面包屑模型)。修改协议时，同时核对构建端、浏览器端及[导航检查](https://github.com/SwawHQ/banyan/blob/main/tools/tests/README.md)。

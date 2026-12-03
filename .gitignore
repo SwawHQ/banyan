@@ -11,3 +11,6 @@
 
 # 本机共享的云部署 Skill
 /.agents/skills/swaw-clouds/
+
+# 本地参考站打包试作脚本
+/scripts/build-starter.ps1

@@ -27,8 +27,9 @@ banyan/
 ├── i18n/                                  #界面字典
 ├── content/powered-by/                    #版本信息与预取诊断
 ├── module/                                #布局、脚本和样式，不含站点内容
-├── .agents/skills/swaw-banyan/            #本地工具和通用检查任务
-└── tests/                                 #主题和工具源码测试
+├── .agents/skills/swaw-banyan/            #Agent 操作指引
+├── tools/swban/                           #命令工具和通用检查任务
+└── tools/tests/                                 #主题和工具源码测试
 ```
 
 根 `go.mod` 固定正式 Module 版本，`swban server` 和 `swban build` 默认加载该版本。修改主题时，在 Banyan 根目录用 `swban dev` 在本机预览，用 `swban dev/lan` 在局域网预览，或运行 `swban dev/build` 构建。这些命令通过 `hugo.work` 加载 `./module`。
@@ -39,7 +40,7 @@ banyan/
 进入要预览的站点根目录。命令行支持 Windows x64、Linux x64 和 macOS x64/ARM64。
 Windows 使用根目录 `.\swban.cmd`，Linux 和 macOS 使用 `sh ./swban`。
 下文使用 `swban` 简称；定义方式和首次工具准备见[开始使用](/zh/p/getting-started/#取得站点)。
-仅安装 Skill 的其他站点，使用 `.agents/skills/swaw-banyan/` 中对应平台的入口。
+已有站点先从同一项目标签复制 `swban`、`swban.cmd` 和 `tools/swban/`，保留相同的目录结构。
 
 ```text
 swban server               #本机预览，启动时建立搜索索引
@@ -84,7 +85,7 @@ swban report/size/assets <build>        #报告资源体积
 
 浏览器检查需要先运行 `swban base/browser/ensure`，见[浏览器检查](/zh/p/browser-regression/)。
 源码测试和故障 fixture 留在 Banyan 仓库，见
-[tests/README.md](https://github.com/SwawHQ/banyan/blob/main/tests/README.md)。
+[tools/tests/README.md](https://github.com/SwawHQ/banyan/blob/main/tools/tests/README.md)。
 消费站点的业务文案、账号和专用路由预期留在各自仓库测试中。
 
 ## 同步与部署准备

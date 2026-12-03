@@ -1,0 +1,46 @@
+# Banyan 参考站打包规则
+# 路径相对仓库根目录。目录项包含其下受版本控制的文件。
+# 包内 README、欢迎页正文和示例文章由打包命令生成。
+
+# 审完清单后填写目标项目版本，如 1.2.3。
+version = ""
+
+include = [
+  ".agents/skills/swaw-banyan/",
+
+  "assets/deploy/",
+  "assets/site/apple-touch-icon.png",
+  "assets/site/favicon.ico",
+  "assets/site/favicon.link.svg",
+  "assets/site/pwa-192.png",
+  "assets/site/pwa-256.png",
+  "assets/site/pwa-512.png",
+
+  "content/appearance/",
+  "content/home/",
+  "content/language/",
+  "content/powered-by/",
+  "content/rss/",
+  "content/search/",
+  "content/_index.ar.md",
+  "content/_index.md",
+  "content/_index.zh.md",
+
+  "i18n/",
+  "tools/swban/",
+
+  ".gitattributes",
+  ".gitignore",
+  "go.mod",
+  "go.sum",
+  "hugo.toml",
+  "LICENSE",
+  "swban",
+  "swban.cmd",
+]
+
+# 开发包在 include 基础上加入以下路径。
+development_include = [
+  "module/",
+  "hugo.work",
+]

@@ -1,2 +1,2 @@
 #!/bin/sh
-exec sh "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/.agents/skills/swaw-banyan/swban" "$@"
+exec sh "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)/tools/swban/swban" "$@"

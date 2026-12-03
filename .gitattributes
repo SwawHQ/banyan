@@ -1,7 +1,7 @@
 /swban text eol=lf
-/.agents/skills/swaw-banyan/swban text eol=lf
-/.agents/skills/swaw-banyan/**/*.sh text eol=lf
-/.agents/skills/swaw-banyan/**/*.awk text eol=lf
-/.agents/skills/swaw-banyan/**/help.*.txt text eol=lf
+/tools/swban/swban text eol=lf
+/tools/swban/**/*.sh text eol=lf
+/tools/swban/**/*.awk text eol=lf
+/tools/swban/**/help.*.txt text eol=lf
 # Empty final fields are part of the cold-bootstrap record.
-/.agents/skills/swaw-banyan/platform/*/node-*.txt text eol=lf whitespace=-blank-at-eof
+/tools/swban/platform/*/node-*.txt text eol=lf whitespace=-blank-at-eof

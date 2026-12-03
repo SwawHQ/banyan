@@ -9,7 +9,7 @@ metadata:
 
 # Swaw Banyan
 
-Windows x64 使用本技能目录中的 `swban.cmd`；Linux x64 和 macOS x64/ARM64 使用 `sh swban`。以下命令简称为 `swban`。Linux 需有 sh、基础系统工具、curl、tar、sha256sum；macOS 使用系统自带工具。Git 等工具按需复用或下载到本地目录，无需 Python、Homebrew 或 Xcode。
+Windows x64 使用站点根目录中的 `swban.cmd`；Linux x64 和 macOS x64/ARM64 使用 `sh swban`。以下命令简称为 `swban`。Linux 需有 sh、基础系统工具、curl、tar、sha256sum；macOS 使用系统自带工具。Git 等工具按需复用或下载到本地目录，无需 Python、Homebrew 或 Xcode。
 
 项目对话和文档用语见[项目术语表](https://github.com/SwawHQ/banyan/blob/main/content/articles/docs-reference/glossary/index.zh.md)。
 
@@ -50,7 +50,7 @@ swban <command>/help      #查看入口说明，包括原生工具入口
 | 修改站名、描述或爬虫规则 | [站点信息与发现](references/site-configuration.md#site-identity-and-discovery) |
 | 配置栏目、汇总列表、汇总时间范围、RSS 或页面区域开关 | [栏目与文章布局](references/content.md#collections-and-article-layouts) |
 | 修改语言或外观设置页 | [设置页](references/site-configuration.md#language-and-appearance-pages) |
-| 调整环境诊断检查和修复提示 | [诊断配置](references/doctor.toml) |
+| 调整环境诊断检查和修复提示 | [诊断配置](../../../tools/swban/tasks/doctor/settings.toml) |
 | 执行浏览器检查，包括 SW 更新 | [浏览器检查](references/browser-site.md) |
 | 修改 SW 状态或预取诊断页面 | [状态与诊断页](references/diagnostics.md) |
 | 配置交付策略或检查产物与指纹路径 | [交付检查](references/delivery.md) |
@@ -61,7 +61,7 @@ swban <command>/help      #查看入口说明，包括原生工具入口
 ## 根据改动选择检查
 
 - 修改交付配置或资源发布路径后，运行 `check/delivery`。
-- 在 Banyan 源码仓库修改交付配置或生成 `sw.js` 的逻辑后，运行 [SW 验收夹具](https://github.com/SwawHQ/banyan/blob/main/tests/README.md#sw-acceptance)。
+- 在 Banyan 源码仓库修改交付配置或生成 `sw.js` 的逻辑后，运行 [SW 验收夹具](https://github.com/SwawHQ/banyan/blob/main/tools/tests/README.md#sw-acceptance)。
 - 修改脚本或安全响应头后，运行 `check/csp`。
 - 浏览器检查从 `check/browser/site <build>` 开始，准备方式和测试页面要求见浏览器检查文档。默认使用 Chromium；涉及内核差异时，选择已有的 `.webkit` 检查。
 - 站点特有的文案、账号、路由和业务预期留在站点测试中。
