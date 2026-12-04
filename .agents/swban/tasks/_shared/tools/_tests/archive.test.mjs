@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {extractZip} from '../../../../platform/windows/archive.mjs';
-import {zip} from './fixtures/zip.mjs';
+import {zip} from '../../zip.mjs';
 
 const windows = {skip:process.platform !== 'win32'};
 

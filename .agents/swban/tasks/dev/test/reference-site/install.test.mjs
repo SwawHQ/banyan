@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {zip} from '../../../_shared/tools/_tests/fixtures/zip.mjs';
+import {zip} from '../../../_shared/zip.mjs';
 import {filesUnder,relativeName} from '../../../_shared/output.mjs';
 import {readBindings,resolveBinding,writeBindings} from '../../../_shared/tools/bindings.mjs';
 import {hugoEnvironment} from '../../../base/hugo/run.mjs';

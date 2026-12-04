@@ -11,7 +11,7 @@ import {readRelease} from '../../../../_shared/banyan.mjs';
 import {toolExecutable} from '../../../../_shared/tools/operations.mjs';
 import {hugoEnvironment} from '../../../../base/hugo/run.mjs';
 import {gitEnvironment} from '../../../../base/git/environment.mjs';
-import {zip} from '../../../../_shared/tools/_tests/fixtures/zip.mjs';
+import {zip} from '../../../../_shared/zip.mjs';
 import {help} from '../../../../help/run.mjs';
 
 const release=readRelease(),version='v1.2.3',next='v1.2.4',pseudo='v0.0.0-20260101000000-abcdefabcdef';

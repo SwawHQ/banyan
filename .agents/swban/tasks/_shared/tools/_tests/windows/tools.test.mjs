@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {zip} from '../fixtures/zip.mjs';
+import {zip} from '../../../zip.mjs';
 import {definition, skillRoot} from '../../manifest.mjs';
 import {stat, sha256, tree, installLock, removeTree} from '../../filesystem.mjs';
 import {download} from '../../download.mjs';

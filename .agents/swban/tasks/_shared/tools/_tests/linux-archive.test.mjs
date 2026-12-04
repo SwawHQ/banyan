@@ -6,7 +6,7 @@ import path from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {extract} from '../../../../platform/posix/archive.mjs';
 import {bootstrapData} from '../../../../platform/posix/bootstrap-data.mjs';
-import {zip} from './fixtures/zip.mjs';
+import {zip} from '../../zip.mjs';
 
 function workspace(run) {
   const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/linux-archive');fs.mkdirSync(parent,{recursive:true});

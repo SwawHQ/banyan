@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {zip} from '../../../_shared/tools/_tests/fixtures/zip.mjs';
+import {zip} from '../../../_shared/zip.mjs';
 import {readRelease} from '../../../_shared/banyan.mjs';
 import {readBindings,resolveBinding,writeBindings} from '../../../_shared/tools/bindings.mjs';
 import {toolExecutable} from '../../../_shared/tools/operations.mjs';

@@ -43,6 +43,17 @@ swban deploy/release/tag/project 0.1.0  #固定正式 Module、验证构建并�
 
 用项目标签的提交部署参考站并核对版本页面。
 
+## 生成参考站包
+
+在仓库根目录运行。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
+
+```text
+swban deploy/release/pack --development  #打包当前工作区，含本地 Module
+swban deploy/release/pack vX.Y.Z         #使用该项目标签中的文件和 pack.toml
+```
+
+解压后运行 `swban base/packages/ensure`。开发包用 `swban dev/build` 构建，正式包用 `swban build` 构建。
+
 ## GitHub Release
 
 需要 GitHub CLI 时再准备和登录：
