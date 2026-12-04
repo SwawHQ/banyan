@@ -6,12 +6,12 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,fixtureContentDirectory} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {toggleCommand} from '../swban/tasks/check/browser/aside/toggle/options.mjs';
-import {canvasLayoutCommand} from '../swban/tasks/check/browser/canvas/layout/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {toggleCommand} from '../../.agents/swban/tasks/check/browser/aside/toggle/options.mjs';
+import {canvasLayoutCommand} from '../../.agents/swban/tasks/check/browser/canvas/layout/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan');
 const engines=[{name:'chromium',suffix:''},{name:'webkit',suffix:'.webkit'}];
 const commands=['aside/toggle','aside/chapters','aside/layout','aside/style','aside/print','canvas/layout'];
 const route='/d/aside-fixture/#from=all';

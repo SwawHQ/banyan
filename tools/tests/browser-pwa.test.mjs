@@ -7,12 +7,12 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {panelCommand} from '../swban/tasks/check/browser/pwa/panel/options.mjs';
-import {offlineCommand} from '../swban/tasks/check/browser/pwa/offline/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {panelCommand} from '../../.agents/swban/tasks/check/browser/pwa/panel/options.mjs';
+import {offlineCommand} from '../../.agents/swban/tasks/check/browser/pwa/offline/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban');
 const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-pwa-tests');
 const panel='/prefs/status/',from='/fixture-start/';
 let work,skill,output,enabled;

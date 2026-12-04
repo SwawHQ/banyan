@@ -38,7 +38,7 @@ beforeEach(()=>{
   git(['init','--initial-branch=main']);git(['config','user.name','Fixture']);git(['config','user.email','fixture@example.test']);
   write('.agents/skills/swaw-banyan/SKILL.md','---\nmetadata:\n  version: "0.1.0"\n  module: "'+module+'"\n---\n');
   write('pack.toml','version = "'+version+'"\n');
-  write('tools/swban/package.json',JSON.stringify({version:'0.1.0',banyanModule:module}));
+  write('.agents/swban/package.json',JSON.stringify({version:'0.1.0',banyanModule:module}));
   write('module/theme.toml','name = "banyan"\nversion = "0.1.0"\n');
   write('go.mod','module example.test/site\n\ngo 1.18\n\nrequire '+module+' v0.0.0\nreplace '+module+' => ./module\n');
   write('module/go.mod','module '+module+'\n\ngo 1.18\n');

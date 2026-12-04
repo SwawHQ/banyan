@@ -14,7 +14,7 @@ function write(root,file,value) {
 }
 function fixture(run) {
   const root=fs.mkdtempSync(path.join(parent,'swban-source-'));
-  const skill=path.join(root,'tools/swban'),module=path.join(root,'module');
+  const skill=path.join(root,'.agents/swban'),module=path.join(root,'module');
   fs.mkdirSync(skill,{recursive:true});fs.mkdirSync(module);
   try {run({root,skill,module});}
   finally {

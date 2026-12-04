@@ -8,11 +8,11 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {inspectHtmlBudget,inspectShareImageBudget,maxShareImageBytes} from './output/budget.mjs';
 import {verifyRetiredOutput} from './output/retired.mjs';
-import {inspect as inspectShareImage} from '../swban/tasks/check/img/share/inspect.mjs';
-import {breadcrumbRows,inspect as inspectBreadcrumb} from '../swban/tasks/check/html/breadcrumb/inspect.mjs';
-import {readBreadcrumbData,readNavigationFragment,readNavigationResource} from '../swban/tasks/_shared/html/breadcrumb.mjs';
-import {extractStartTags,extractTagAttribute} from '../swban/tasks/_shared/html/markup.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
+import {inspect as inspectShareImage} from '../../.agents/swban/tasks/check/img/share/inspect.mjs';
+import {breadcrumbRows,inspect as inspectBreadcrumb} from '../../.agents/swban/tasks/check/html/breadcrumb/inspect.mjs';
+import {readBreadcrumbData,readNavigationFragment,readNavigationResource} from '../../.agents/swban/tasks/_shared/html/breadcrumb.mjs';
+import {extractStartTags,extractTagAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
 import {referenceSiteEnvironment,fixtureSiteMounts} from './_shared/hugo.mjs';
 
 const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/output-tests'),budget=fileURLToPath(new URL('./output/budget.mjs',import.meta.url));

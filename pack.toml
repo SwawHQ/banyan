@@ -7,6 +7,7 @@ version = ""
 
 include = [
   ".agents/skills/swaw-banyan/",
+  ".agents/swban/",
 
   "assets/deploy/",
   "assets/site/apple-touch-icon.png",
@@ -27,7 +28,6 @@ include = [
   "content/_index.zh.md",
 
   "i18n/",
-  "tools/swban/",
 
   ".gitattributes",
   ".gitignore",

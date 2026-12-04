@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
-import {buildJavaScript} from '../../swban/tasks/_shared/hugo-js.mjs';
+import {buildJavaScript} from '../../../.agents/swban/tasks/_shared/hugo-js.mjs';
 
 const work = await fs.mkdtemp(path.join(os.tmpdir(), 'banyan-prefetch-policy-'));
 try {

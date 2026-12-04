@@ -6,10 +6,10 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {verifyCspOutput} from '../swban/tasks/check/csp/verify.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {verifyCspOutput} from '../../.agents/swban/tasks/check/csp/verify.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban');
 const parent=path.join(fs.realpathSync.native(os.tmpdir()),'swaw/banyan/fingerprint-policy/browser'),panel='/prefs/content/',from='/content-start/';
 const versions=['v20261015000001','v20261015000002'];
 let work,skill,old,next,versionedOld,versionedNext,versionedDisabled,uncached;

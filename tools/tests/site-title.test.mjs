@@ -6,10 +6,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {fixtureEnvironment,fixtureSiteFiles,writeDelivery,fixtureDelivery} from './_shared/hugo.mjs';
-import {loadDependency} from '../swban/tasks/_shared/dependencies.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {extractBlocks} from '../swban/tasks/_shared/html/blocks.mjs';
-import {extractStartTags,extractTagAttribute,decodeHtmlAttribute} from '../swban/tasks/_shared/html/markup.mjs';
+import {loadDependency} from '../../.agents/swban/tasks/_shared/dependencies.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {extractBlocks} from '../../.agents/swban/tasks/_shared/html/blocks.mjs';
+import {extractStartTags,extractTagAttribute,decodeHtmlAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/site-title-tests');
 const languages=[{suffix:'',prefix:'',title:'Site EN',label:'English'},{suffix:'.zh',prefix:'zh/',title:'中文站名',label:'中文'}];

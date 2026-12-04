@@ -9,7 +9,7 @@ import {toolExecutable} from '../../../_shared/tools/operations.mjs';
 import {workspaceEnvironment} from '../../../dev/workspace.mjs';
 import {hugoEnvironment} from '../../../base/hugo/run.mjs';
 
-const packageFile='tools/swban/package.json';
+const packageFile='.agents/swban/package.json';
 const skillFile='.agents/skills/swaw-banyan/SKILL.md',themeFile='module/theme.toml';
 const buildEntry=fileURLToPath(new URL('../../../build/entry.mjs',import.meta.url));
 

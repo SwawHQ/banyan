@@ -7,12 +7,12 @@ import net from 'node:net';
 import {fileURLToPath} from 'node:url';
 import {spawn,spawnSync} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
 import {referenceSiteEnvironment,fixtureSiteMounts} from './_shared/hugo.mjs';
-import {inspect} from '../swban/tasks/check/sitemap/inspect.mjs';
-import {inspect as inspectLlms} from '../swban/tasks/check/llms/inspect.mjs';
-import {decodeHtmlAttribute} from '../swban/tasks/_shared/html/markup.mjs';
-import {listenOnLoopback} from '../swban/tasks/check/browser/_shared/server.mjs';
+import {inspect} from '../../.agents/swban/tasks/check/sitemap/inspect.mjs';
+import {inspect as inspectLlms} from '../../.agents/swban/tasks/check/llms/inspect.mjs';
+import {decodeHtmlAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {listenOnLoopback} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/llms-sitemap-tests');
 const languages=[['',''],['.zh','/zh'],['.ar','/ar']];

@@ -1,13 +1,13 @@
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {parseDirectory,printCheck} from '../../swban/tasks/_shared/cli.mjs';
-import {formatByteMetric} from '../../swban/tasks/_shared/html/format.mjs';
-import {readPages} from '../../swban/tasks/_shared/html/read.mjs';
-import {gzipBytes} from '../../swban/tasks/_shared/size.mjs';
-import {extractBlocks} from '../../swban/tasks/_shared/html/blocks.mjs';
-import {extractTagAttribute,extractStartTags} from '../../swban/tasks/_shared/html/markup.mjs';
-import {breadcrumbRows} from '../../swban/tasks/check/html/breadcrumb/inspect.mjs';
-import {imagePages,imageBytes,generatedImage} from '../../swban/tasks/_shared/img.mjs';
+import {parseDirectory,printCheck} from '../../../.agents/swban/tasks/_shared/cli.mjs';
+import {formatByteMetric} from '../../../.agents/swban/tasks/_shared/html/format.mjs';
+import {readPages} from '../../../.agents/swban/tasks/_shared/html/read.mjs';
+import {gzipBytes} from '../../../.agents/swban/tasks/_shared/size.mjs';
+import {extractBlocks} from '../../../.agents/swban/tasks/_shared/html/blocks.mjs';
+import {extractTagAttribute,extractStartTags} from '../../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {breadcrumbRows} from '../../../.agents/swban/tasks/check/html/breadcrumb/inspect.mjs';
+import {imagePages,imageBytes,generatedImage} from '../../../.agents/swban/tasks/_shared/img.mjs';
 
 const maxPageBreadcrumbPayloadBytes = 64 * 1024;
 

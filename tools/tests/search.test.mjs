@@ -5,15 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment} from './_shared/hugo.mjs';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {loadChromium} from '../swban/tasks/_shared/browser/runtime.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {loadChromium} from '../../.agents/swban/tasks/_shared/browser/runtime.mjs';
 
 test('reference search: isolated assets, CSP, live results, history, languages and subdirectory',async()=>{
   const parent=path.join(os.tmpdir(),'swaw/banyan/search-tests');fs.mkdirSync(parent,{recursive:true});
   const work=fs.mkdtempSync(path.join(parent,'run-')),output=path.join(work,'site');
   let server,browser;
   try {
-    const build=spawnSync(process.execPath,['tools/swban/tasks/build/entry.mjs','--destination',output,'--baseURL','http://localhost/sub/'],
+    const build=spawnSync(process.execPath,['.agents/swban/tasks/build/entry.mjs','--destination',output,'--baseURL','http://localhost/sub/'],
       {env:referenceSiteEnvironment(work),encoding:'utf8',windowsHide:true});
     assert.equal(build.status,0,build.stdout+build.stderr);
     assert(!fs.existsSync(path.join(output,'site/search-index.json')));
@@ -137,7 +137,7 @@ test('reference search: isolated assets, CSP, live results, history, languages a
       const target=path.join(content,'search',file);
       if(file.endsWith('.md'))fs.writeFileSync(target,fs.readFileSync(target,'utf8').replace('source: rss','source: ["p/", "search/**/*.html"]'));
     }
-    const selected=spawnSync(process.execPath,['tools/swban/tasks/build/entry.mjs','--destination',path.join(work,'selector-site')],
+    const selected=spawnSync(process.execPath,['.agents/swban/tasks/build/entry.mjs','--destination',path.join(work,'selector-site')],
       {env:{...referenceSiteEnvironment(work),HUGO_CONTENTDIR:content},encoding:'utf8',windowsHide:true});
     assert.equal(selected.status,0,selected.stdout+selected.stderr);
     assert(!fs.existsSync(path.join(work,'selector-site/site/search-index.json')));
@@ -147,7 +147,7 @@ test('reference search: isolated assets, CSP, live results, history, languages a
       const target=path.join(content,'search',file);
       if(file.endsWith('.md'))fs.writeFileSync(target,fs.readFileSync(target,'utf8').replace('source: ["p/", "search/**/*.html"]','source: "**/*.html"'));
     }
-    const globbed=spawnSync(process.execPath,['tools/swban/tasks/build/entry.mjs','--destination',path.join(work,'glob-site')],
+    const globbed=spawnSync(process.execPath,['.agents/swban/tasks/build/entry.mjs','--destination',path.join(work,'glob-site')],
       {env:{...referenceSiteEnvironment(work),HUGO_CONTENTDIR:content},encoding:'utf8',windowsHide:true});
     assert.equal(globbed.status,0,globbed.stdout+globbed.stderr);
     assert.match(globbed.stdout,/Indexed 3 languages/);
@@ -156,7 +156,7 @@ test('reference search: isolated assets, CSP, live results, history, languages a
       const target=path.join(content,directory,file);
       fs.writeFileSync(target,fs.readFileSync(target,'utf8').replaceAll('layout: page-article-rss','layout: page-article-norss').replace('source: "**/*.html"','source: rss'));
     }
-    const empty=spawnSync(process.execPath,['tools/swban/tasks/build/entry.mjs','--destination',output,'--baseURL','http://localhost/sub/'],
+    const empty=spawnSync(process.execPath,['.agents/swban/tasks/build/entry.mjs','--destination',output,'--baseURL','http://localhost/sub/'],
       {env:{...referenceSiteEnvironment(work),HUGO_CONTENTDIR:content},encoding:'utf8',windowsHide:true});
     assert.equal(empty.status,0,empty.stdout+empty.stderr);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(output,'pagefind/pagefind-entry.json'),'utf8')),{languages:{}});

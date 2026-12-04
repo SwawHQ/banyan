@@ -5,10 +5,10 @@ import path from 'node:path';
 import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import {toolExecutable} from '../../swban/tasks/_shared/tools/operations.mjs';
-import { verifyCspOutput } from '../../swban/tasks/check/csp/verify.mjs';
+import {toolExecutable} from '../../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import { verifyCspOutput } from '../../../.agents/swban/tasks/check/csp/verify.mjs';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from '../_shared/hugo.mjs';
-import {extractStartTags,extractTagAttribute} from '../../swban/tasks/_shared/html/markup.mjs';
+import {extractStartTags,extractTagAttribute} from '../../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 const siteRoot = process.cwd(), temporaryRoot = path.join(fs.realpathSync(os.tmpdir()), 'swaw/banyan/prefetch-build-tests');
 fs.mkdirSync(temporaryRoot, {recursive:true});

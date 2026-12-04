@@ -6,12 +6,12 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import http from 'node:http';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {browserCommand} from '../swban/tasks/check/browser/_shared/options.mjs';
-import {cspCommand} from '../swban/tasks/check/browser/csp/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {browserCommand} from '../../.agents/swban/tasks/check/browser/_shared/options.mjs';
+import {cspCommand} from '../../.agents/swban/tasks/check/browser/csp/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
-const source = fileURLToPath(new URL('../swban/',import.meta.url));
+const source = fileURLToPath(new URL('../../.agents/swban/',import.meta.url));
 const parent = fs.realpathSync(os.tmpdir());
 const engines = [{name:'chromium',suffix:''},{name:'webkit',suffix:'.webkit'}];
 let work,skill,site;

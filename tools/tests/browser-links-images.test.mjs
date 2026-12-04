@@ -6,13 +6,13 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {tabsCommand} from '../swban/tasks/check/browser/nav/tabs/options.mjs';
-import {rootsCommand} from '../swban/tasks/check/browser/nav/roots/options.mjs';
-import {imageCommand} from '../swban/tasks/check/browser/img/load/options.mjs';
-import {parseArguments} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {tabsCommand} from '../../.agents/swban/tasks/check/browser/nav/tabs/options.mjs';
+import {rootsCommand} from '../../.agents/swban/tasks/check/browser/nav/roots/options.mjs';
+import {imageCommand} from '../../.agents/swban/tasks/check/browser/img/load/options.mjs';
+import {parseArguments} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban'),parent=fs.realpathSync(os.tmpdir());
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban'),parent=fs.realpathSync(os.tmpdir());
 const links='/fixtures/links/',images='/fixtures/images/';
 let work,skill,output;
 function write(file,text){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);}

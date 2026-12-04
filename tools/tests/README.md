@@ -32,10 +32,10 @@ and uses Bun's test runner to test Node-based tool preparation.
 Tool fixtures do not log in or publish.
 
 Generic package, archive, help, doctor, theme resolution, robots, delivery, fingerprint
-and asset-report tests ship with `tools/swban/`:
+and asset-report tests ship with `.agents/swban/`:
 
 ```powershell
-$skillTests = Get-ChildItem @('./tools/swban/tasks/_shared/_tests','./tools/swban/tasks/_shared/tools/_tests','./tools/swban/tasks/check/delivery/_tests','./tools/swban/tasks/check/robots/_tests','./tools/swban/tasks/sync/resources/_tests','./tools/swban/tasks/doctor/_tests','./tools/swban/tasks/help/_tests','./tools/swban/tasks/upgrade/version/current/_tests','./tools/swban/tasks/deploy/release/tag/_tests','./tools/swban/tasks/report/size/assets/_tests') -Filter '*.test.mjs' -File
+$skillTests = Get-ChildItem @('./.agents/swban/tasks/_shared/_tests','./.agents/swban/tasks/_shared/tools/_tests','./.agents/swban/tasks/check/delivery/_tests','./.agents/swban/tasks/check/robots/_tests','./.agents/swban/tasks/sync/resources/_tests','./.agents/swban/tasks/doctor/_tests','./.agents/swban/tasks/help/_tests','./.agents/swban/tasks/upgrade/version/current/_tests','./.agents/swban/tasks/deploy/release/tag/_tests','./.agents/swban/tasks/report/size/assets/_tests') -Filter '*.test.mjs' -File
 .\swban.cmd base/node --test $skillTests.FullName
 ```
 
@@ -88,7 +88,7 @@ swban base/node tools/tests/output/budget.mjs <build>  #Repository output budget
 
 Use `base/bun` to check these scripts with Bun. JS fixtures use Hugo `js.Build` with native
 asset files and source maps. Collections and palette scripts use the prepared
-swban browsers. Package dependencies stay inside `tools/swban/`; the repository
+swban browsers. Package dependencies stay inside `.agents/swban/`; the repository
 root needs no npm package or Playwright installation.
 
 `output/budget.mjs` reads an existing minified build. Its fixed thresholds are

@@ -7,7 +7,7 @@ set -eu
 # Exclude runner-provided Node and Homebrew tools without changing the host.
 PATH=/usr/bin:/bin:/usr/sbin:/sbin
 export PATH
-skill=tools/swban
+skill=.agents/swban
 [ ! -e "$skill/.tools" ] || { printf 'This test requires a fresh checkout.\n' >&2; exit 1; }
 sh swban help/en
 [ ! -e "$skill/.tools" ]
@@ -19,7 +19,7 @@ for tool in git go hugo pagefind bun gh; do
 done
 "$node" --input-type=module -e '
   import assert from "node:assert/strict";
-  import {inspectBinding} from "./tools/swban/tasks/_shared/tools/selection.mjs";
+  import {inspectBinding} from "./.agents/swban/tasks/_shared/tools/selection.mjs";
   for(const name of ["node","git","go","hugo","pagefind","bun","gh"]) {
     const binding=await inspectBinding(name);
     assert.equal(binding.source,"managed",name);

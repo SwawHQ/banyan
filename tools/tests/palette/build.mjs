@@ -5,13 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import {loadChromium,loadWebkit} from '../../swban/tasks/_shared/browser/runtime.mjs';
-import {toolExecutable} from '../../swban/tasks/_shared/tools/operations.mjs';
-import { verifyCspOutput } from '../../swban/tasks/check/csp/verify.mjs';
-import {createStaticSiteServer} from '../../swban/tasks/check/browser/_shared/server.mjs';
-import {check as checkContrast} from '../../swban/tasks/check/browser/palette/contrast/check.mjs';
-import {check as checkRoles} from '../../swban/tasks/check/browser/palette/roles/check.mjs';
-import {check as checkAsideStyle} from '../../swban/tasks/check/browser/aside/style/check.mjs';
+import {loadChromium,loadWebkit} from '../../../.agents/swban/tasks/_shared/browser/runtime.mjs';
+import {toolExecutable} from '../../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import { verifyCspOutput } from '../../../.agents/swban/tasks/check/csp/verify.mjs';
+import {createStaticSiteServer} from '../../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {check as checkContrast} from '../../../.agents/swban/tasks/check/browser/palette/contrast/check.mjs';
+import {check as checkRoles} from '../../../.agents/swban/tasks/check/browser/palette/roles/check.mjs';
+import {check as checkAsideStyle} from '../../../.agents/swban/tasks/check/browser/aside/style/check.mjs';
 
 import {referenceSiteEnvironment,fixtureSiteMounts} from '../_shared/hugo.mjs';
 

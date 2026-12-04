@@ -10,9 +10,9 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {fixtureEnvironment,previewWorkspace} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {listenOnLoopback} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {extractStartTags,extractTagAttribute,extractExternalScriptSrcs} from '../swban/tasks/_shared/html/markup.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {listenOnLoopback} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {extractStartTags,extractTagAttribute,extractExternalScriptSrcs} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 for(const disableFastRender of [false,true])test('SW preview rebuilds and restores outputs with fast render '+(disableFastRender?'disabled':'enabled'),{timeout:90000},async()=>{

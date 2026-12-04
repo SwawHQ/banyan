@@ -6,9 +6,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {fixtureEnvironment,fixtureSiteFiles,fixtureSitePages,directoryPage} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {extractBlocks} from '../swban/tasks/_shared/html/blocks.mjs';
-import {extractTagAttribute as attr,extractStartTags} from '../swban/tasks/_shared/html/markup.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {extractBlocks} from '../../.agents/swban/tasks/_shared/html/blocks.mjs';
+import {extractTagAttribute as attr,extractStartTags} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 const repository=fileURLToPath(new URL('../../',import.meta.url));
 const parent=path.join(os.tmpdir(),'swaw/banyan/rss-tests');

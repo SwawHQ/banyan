@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {buildJavaScript} from '../swban/tasks/_shared/hugo-js.mjs';
+import {buildJavaScript} from '../../.agents/swban/tasks/_shared/hugo-js.mjs';
 
 test('Hugo JS fixtures preserve params, ESM exports and the transitive source graph', async () => {
   const work = await fs.mkdtemp(path.join(os.tmpdir(), 'banyan-js-graph-'));

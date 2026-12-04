@@ -1,3 +1,3 @@
 @echo off
 setlocal DisableDelayedExpansion
-"%~dp0tools\swban\swban.cmd" %*
+"%~dp0.agents\swban\swban.cmd" %*

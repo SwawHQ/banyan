@@ -6,12 +6,12 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,fixtureContentDirectory} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {scrollbarCommand} from '../swban/tasks/check/browser/canvas/scrollbar/options.mjs';
-import {historyCommand} from '../swban/tasks/check/browser/canvas/history/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {scrollbarCommand} from '../../.agents/swban/tasks/check/browser/canvas/scrollbar/options.mjs';
+import {historyCommand} from '../../.agents/swban/tasks/check/browser/canvas/history/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/canvas-scrollbar');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/canvas-scrollbar');
 const engines=[{name:'chromium',suffix:''},{name:'webkit',suffix:'.webkit'}],commands=['scroll','scrollbar','history'];
 const route='/d/canvas-first/#from=all',next='/d/canvas-next/#from=all';
 let work,skill,output;

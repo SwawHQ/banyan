@@ -16,4 +16,4 @@ jobs:
           persist-credentials: false
       - name: Test native ARM64 tools and build
         shell: sh
-        run: sh tools/swban/tasks/_shared/tools/_tests/macos-arm64.sh
+        run: sh .agents/swban/tasks/_shared/tools/_tests/macos-arm64.sh

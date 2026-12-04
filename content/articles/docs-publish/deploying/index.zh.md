@@ -57,7 +57,7 @@ Linux 和 macOS 可使用平台控制台或原生工具，见对应平台教程�
 
 ## 准备 Git 源码
 
-提交 `swban`、`swban.cmd`、`tools/swban/`、`.gitattributes`、`.agents/skills/swaw-banyan/`、`go.mod`、`go.sum` 和站点源码。工具缓存 `tools/swban/.tools/` 保留在本机。
+提交 `swban`、`swban.cmd`、`.agents/swban/`、`.gitattributes`、`.agents/skills/swaw-banyan/`、`go.mod`、`go.sum` 和站点源码。工具缓存 `.agents/swban/.tools/` 保留在本机。
 
 发布包的托管构建使用根 `go.mod` 固定的主题版本。使用本地替换的独立站点可按[版本维护](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/upgrade.md#change-the-version)切换到正式 Module。自有站点需要的安装步骤和环境变量也应交给平台配置。
 

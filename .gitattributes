@@ -1,7 +1,7 @@
 /swban text eol=lf
-/tools/swban/swban text eol=lf
-/tools/swban/**/*.sh text eol=lf
-/tools/swban/**/*.awk text eol=lf
-/tools/swban/**/help.*.txt text eol=lf
+/.agents/swban/swban text eol=lf
+/.agents/swban/**/*.sh text eol=lf
+/.agents/swban/**/*.awk text eol=lf
+/.agents/swban/**/help.*.txt text eol=lf
 # Empty final fields are part of the cold-bootstrap record.
-/tools/swban/platform/*/node-*.txt text eol=lf whitespace=-blank-at-eof
+/.agents/swban/platform/*/node-*.txt text eol=lf whitespace=-blank-at-eof

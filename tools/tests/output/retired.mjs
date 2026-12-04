@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {extractTagAttribute} from '../../swban/tasks/_shared/html/markup.mjs';
+import {extractTagAttribute} from '../../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 export async function verifyRetiredOutput(directory) {
   const root = path.resolve(directory);

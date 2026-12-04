@@ -16,7 +16,7 @@ await import(pathToFileURL(process.argv[1]).href);
 '@)
     $env:BANYAN_TEST_WORKSPACE = $work
     $env:BANYAN_SYSTEM_NODE = (Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    & (Join-Path $repositoryRoot 'tools/swban/.tools/bun/bun.exe') test (Join-Path $PSScriptRoot 'tools.test.mjs') --timeout 15000 @args
+    & (Join-Path $repositoryRoot '.agents/swban/.tools/bun/bun.exe') test (Join-Path $PSScriptRoot 'tools.test.mjs') --timeout 15000 @args
     $result = $LASTEXITCODE
 } finally {
     $env:BANYAN_TEST_WORKSPACE = $previous

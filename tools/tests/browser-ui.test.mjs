@@ -7,13 +7,13 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {fixtureEnvironment,referenceSiteEnvironment,fixtureSiteFiles,fixtureSitePages} from './_shared/hugo.mjs';
 import {verifyRetiredOutput} from './output/retired.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {contrastCommand} from '../swban/tasks/check/browser/palette/contrast/options.mjs';
-import {appearanceCommand} from '../swban/tasks/check/browser/appearance/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {contrastCommand} from '../../.agents/swban/tasks/check/browser/palette/contrast/options.mjs';
+import {appearanceCommand} from '../../.agents/swban/tasks/check/browser/appearance/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
-const source = path.join(root,'tools/swban');
+const source = path.join(root,'.agents/swban');
 const parent = path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-ui');
 const sharedCommands = ['check/browser/palette/contrast','check/browser/appearance'];
 const engines = [

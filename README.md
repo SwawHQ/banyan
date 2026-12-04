@@ -57,7 +57,7 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
    hugo.toml                    #Site configuration
    go.mod and go.sum            #Pinned Banyan theme version and checksums
    swban and swban.cmd          #Site command launchers
-   tools/swban/                    #Banyan command tools
+   .agents/swban/                    #Banyan command tools
    .agents/skills/swaw-banyan/  #Bundled Swaw Banyan Skill
    assets/deploy/               #Deployment settings, redirects and external resource declarations
    assets/site/                 #Brand assets

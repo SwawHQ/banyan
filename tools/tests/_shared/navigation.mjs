@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {readNavigationResource} from '../../swban/tasks/_shared/html/breadcrumb.mjs';
+import {readNavigationResource} from '../../../.agents/swban/tasks/_shared/html/breadcrumb.mjs';
 
 export function collectionPayload(directory,logicalPath,href) {
   const resources=path.join(directory,'site/navigation');

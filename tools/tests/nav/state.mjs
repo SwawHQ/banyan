@@ -3,8 +3,8 @@ import path from 'node:path';
 import os from 'node:os';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
-import {buildJavaScript} from '../../swban/tasks/_shared/hugo-js.mjs';
-import {loadChromium} from '../../swban/tasks/_shared/browser/runtime.mjs';
+import {buildJavaScript} from '../../../.agents/swban/tasks/_shared/hugo-js.mjs';
+import {loadChromium} from '../../../.agents/swban/tasks/_shared/browser/runtime.mjs';
 
 const siteRoot = process.cwd();
 const browseRoot = path.join(siteRoot, 'module/assets/js/browse');

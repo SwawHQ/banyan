@@ -6,14 +6,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {extractStartTags,extractTagAttribute} from '../swban/tasks/_shared/html/markup.mjs';
-import {discoverSite} from '../swban/tasks/check/browser/site/discover.mjs';
+import {extractStartTags,extractTagAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {discoverSite} from '../../.agents/swban/tasks/check/browser/site/discover.mjs';
 import {fixtureEnvironment,fixtureContentDirectory,fixtureSiteFiles,fixtureSitePages,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {loadChromium} from '../swban/tasks/_shared/browser/runtime.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {loadChromium} from '../../.agents/swban/tasks/_shared/browser/runtime.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),skill=path.join(root,'tools/swban');
+const root=fileURLToPath(new URL('../../',import.meta.url)),skill=path.join(root,'.agents/swban');
 const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-site');
 let work,source,build;
 function write(directory,file,text){const target=path.join(directory,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,text);}

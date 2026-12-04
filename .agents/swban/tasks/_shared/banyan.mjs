@@ -79,7 +79,7 @@ function directoryThemes(components,modulePath) {
 function sharedSourceRoot(directory,root,site) {
   const actualSkill = fs.realpathSync(root);
   const repository = path.resolve(actualSkill,'../..');
-  if (path.join(repository,'tools','swban') !== actualSkill) return null;
+  if (path.join(repository,'.agents','swban') !== actualSkill) return null;
   try {
     return fs.realpathSync(path.resolve(site,directory)) === fs.realpathSync(path.join(repository,'module')) ? repository : null;
   } catch (error) { if (error.code === 'ENOENT') return null; throw error; }

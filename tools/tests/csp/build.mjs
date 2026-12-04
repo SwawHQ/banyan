@@ -6,9 +6,9 @@ import os from 'node:os';
 import net from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import {toolExecutable} from '../../swban/tasks/_shared/tools/operations.mjs';
-import { verifyCspOutput } from '../../swban/tasks/check/csp/verify.mjs';
-import {inspect as inspectSri} from '../../swban/tasks/check/sri/inspect.mjs';
+import {toolExecutable} from '../../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import { verifyCspOutput } from '../../../.agents/swban/tasks/check/csp/verify.mjs';
+import {inspect as inspectSri} from '../../../.agents/swban/tasks/check/sri/inspect.mjs';
 import {verifyRetiredOutput} from '../output/retired.mjs';
 
 import {referenceSiteEnvironment,fixtureSiteMounts} from '../_shared/hugo.mjs';

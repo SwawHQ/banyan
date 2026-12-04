@@ -6,14 +6,14 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,fixtureContentDirectory,directoryPage} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {sortCommand} from '../swban/tasks/check/browser/breadcrumb/sort/options.mjs';
-import {isolationCommand} from '../swban/tasks/check/browser/breadcrumb/isolation/options.mjs';
-import {sourceCommand} from '../swban/tasks/check/browser/breadcrumb/source/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
-import {afterBrowseScript} from '../swban/tasks/check/browser/_shared/_tests/fixtures.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {sortCommand} from '../../.agents/swban/tasks/check/browser/breadcrumb/sort/options.mjs';
+import {isolationCommand} from '../../.agents/swban/tasks/check/browser/breadcrumb/isolation/options.mjs';
+import {sourceCommand} from '../../.agents/swban/tasks/check/browser/breadcrumb/source/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
+import {afterBrowseScript} from '../../.agents/swban/tasks/check/browser/_shared/_tests/fixtures.mjs';
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-breadcrumb');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-breadcrumb');
 const article='/d/breadcrumb-fixture/one/',collection='/d/breadcrumb-fixture/';
 let work,skill,output;
 function write(file,text){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);}

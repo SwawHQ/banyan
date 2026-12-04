@@ -86,7 +86,7 @@ For source provenance, upgrades and local replacements, read
 
 ## Add the Module
 
-From the target project tag, copy `swban`, `swban.cmd`, `tools/swban/` and
+From the target project tag, copy `swban`, `swban.cmd`, `.agents/swban/` and
 `.agents/skills/swaw-banyan/` into the existing site at the same paths. Merge
 the tag’s swban line-ending rules into the site’s `.gitattributes`.
 From the site root, run `swban base/hugo version` to prepare the tools.

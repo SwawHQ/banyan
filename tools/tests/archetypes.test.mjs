@@ -6,8 +6,8 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {fixtureEnvironment,previewWorkspace} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {parseToml,parseYaml} from '../swban/tasks/_shared/parsers.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {parseToml,parseYaml} from '../../.agents/swban/tasks/_shared/parsers.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 function page(file) {

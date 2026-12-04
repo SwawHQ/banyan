@@ -5,10 +5,10 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
-import {toolExecutable} from '../../swban/tasks/_shared/tools/operations.mjs';
-import {extractElementText,extractStartTags,extractTagAttribute} from '../../swban/tasks/_shared/html/markup.mjs';
-import {readNavigationResource} from '../../swban/tasks/_shared/html/breadcrumb.mjs';
-import {listenOnLoopback} from '../../swban/tasks/check/browser/_shared/server.mjs';
+import {toolExecutable} from '../../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {extractElementText,extractStartTags,extractTagAttribute} from '../../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {readNavigationResource} from '../../../.agents/swban/tasks/_shared/html/breadcrumb.mjs';
+import {listenOnLoopback} from '../../../.agents/swban/tasks/check/browser/_shared/server.mjs';
 
 import {referenceSiteEnvironment,fixtureSiteMounts,directoryPage} from '../_shared/hugo.mjs';
 

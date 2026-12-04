@@ -26,6 +26,6 @@ swban base/git -C "<official>" diff --name-status -M <old> <new> -- module/  #�
 若旧版本缺少对应原型或文件已拆分，比对两个版本的源文件和读取它们的代码，确认字段去向。按涉及的功能核对 _map.toml 或资源包。
 
 4. 配套升级与验证：
-从目标项目标签 vX.Y.Z 同步根目录启动文件、tools/swban/ 和 .agents/skills/swaw-banyan/。
+从目标项目标签 vX.Y.Z 同步根目录启动文件、.agents/swban/ 和 .agents/skills/swaw-banyan/。
 swban doctor  #升级后检查主题与 swban 版本
 再构建站点，检查最低 Hugo 版本、本地模板覆盖和受影响功能。

@@ -50,7 +50,7 @@ swban <command>/help      #查看入口说明，包括原生工具入口
 | 修改站名、描述或爬虫规则 | [站点信息与发现](references/site-configuration.md#site-identity-and-discovery) |
 | 配置栏目、汇总列表、汇总时间范围、RSS 或页面区域开关 | [栏目与文章布局](references/content.md#collections-and-article-layouts) |
 | 修改语言或外观设置页 | [设置页](references/site-configuration.md#language-and-appearance-pages) |
-| 调整环境诊断检查和修复提示 | [诊断配置](../../../tools/swban/tasks/doctor/settings.toml) |
+| 调整环境诊断检查和修复提示 | [诊断配置](../../../.agents/swban/tasks/doctor/settings.toml) |
 | 执行浏览器检查，包括 SW 更新 | [浏览器检查](references/browser-site.md) |
 | 修改 SW 状态或预取诊断页面 | [状态与诊断页](references/diagnostics.md) |
 | 配置交付策略或检查产物与指纹路径 | [交付检查](references/delivery.md) |

@@ -5,12 +5,12 @@ Read this when adding commands or composing site tests. Use `swban help 1` and
 
 ## Place code by responsibility
 
-- Paths below are relative to `tools/swban/`. A command lives at `tasks/<command>/entry.mjs`. Put argument handling there
+- Paths below are relative to `.agents/swban/`. A command lives at `tasks/<command>/entry.mjs`. Put argument handling there
   and domain work in nearby modules. Checks return issues; reports return measurements.
 - Keep code used by one task with that task. Share mechanics in the nearest
   owning group's `_shared/`; use `tasks/_shared/` only across groups. Keep tests
   with the code they exercise. Avoid shared helpers that dispatch by task name.
-- Generic checks belong in `tools/swban/`. Theme source tests and fixed reference-site
+- Generic checks belong in `.agents/swban/`. Theme source tests and fixed reference-site
   fixtures belong in the repository's `tools/tests/`. Business assertions belong in
   the consuming site's tests.
 - Generated platform configuration belongs in `deploy/<platform>/`. Cloud CLI
@@ -32,7 +32,7 @@ mounts; do not reproduce its resolver or inheritance rules.
 | Node package managers | `base/node/npm`, `base/node/npx` |
 | Command release metadata | `package.json` |
 | Tool compatibility and downloads | `tools.<os>-<arch>.json` |
-| Doctor switches and translated repair hints | `tools/swban/tasks/doctor/settings.toml` |
+| Doctor switches and translated repair hints | `.agents/swban/tasks/doctor/settings.toml` |
 | Doctor implementation | `tasks/doctor/` |
 
 The CLI uses Node; Bun is an independent tool, not a CLI runtime selector.
@@ -86,7 +86,7 @@ Argument errors point to the invoked task's help. Native tools receive their own
 
 After changing a Linux or macOS Node definition, run
 `node platform/posix/bootstrap-data.mjs linux x64`,
-`node platform/posix/bootstrap-data.mjs mac x64` or `node platform/posix/bootstrap-data.mjs mac arm64` from `tools/swban/`. Its generated
+`node platform/posix/bootstrap-data.mjs mac x64` or `node platform/posix/bootstrap-data.mjs mac arm64` from `.agents/swban/`. Its generated
 `node-<arch>.txt` supplies only the data needed before Node can read JSON. The tests
 check that it matches the platform manifest. Help text has no generated copy.
 

@@ -6,16 +6,16 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy,directoryPage} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {runScenarioSuite} from '../swban/tasks/check/browser/_shared/suite.mjs';
-import {loadWebkit} from '../swban/tasks/_shared/browser/runtime.mjs';
-import {visit} from '../swban/tasks/check/browser/pwa/_shared/update.mjs';
-import {afterPaint,waitForBrowse} from '../swban/tasks/check/browser/_shared/viewport.mjs';
-import {readNavigationResource} from '../swban/tasks/_shared/html/breadcrumb.mjs';
-import {readColumns} from '../swban/tasks/check/browser/breadcrumb/_shared/page.mjs';
-import {assertRootLinks} from '../swban/tasks/check/browser/nav/_shared/links.mjs';
-import {extractBlocks} from '../swban/tasks/_shared/html/blocks.mjs';
-import {extractStartTags,extractTagAttribute} from '../swban/tasks/_shared/html/markup.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {runScenarioSuite} from '../../.agents/swban/tasks/check/browser/_shared/suite.mjs';
+import {loadWebkit} from '../../.agents/swban/tasks/_shared/browser/runtime.mjs';
+import {visit} from '../../.agents/swban/tasks/check/browser/pwa/_shared/update.mjs';
+import {afterPaint,waitForBrowse} from '../../.agents/swban/tasks/check/browser/_shared/viewport.mjs';
+import {readNavigationResource} from '../../.agents/swban/tasks/_shared/html/breadcrumb.mjs';
+import {readColumns} from '../../.agents/swban/tasks/check/browser/breadcrumb/_shared/page.mjs';
+import {assertRootLinks} from '../../.agents/swban/tasks/check/browser/nav/_shared/links.mjs';
+import {extractBlocks} from '../../.agents/swban/tasks/_shared/html/blocks.mjs';
+import {extractStartTags,extractTagAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
 
 const waitForCondition=(page,fn,arg)=>page.waitForFunction(fn,arg,{polling:20});
 async function afterPaintIfReady(page) {

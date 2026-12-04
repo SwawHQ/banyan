@@ -6,9 +6,9 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {command} from '../swban/tasks/check/browser/pwa/disable/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {command} from '../../.agents/swban/tasks/check/browser/pwa/disable/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
 import {isManagedCacheKey,shouldDeleteVersionedCache} from '../../module/assets/js/pwa/cache-names.js';
 
 test('cache cleanup keeps current and unrelated caches',()=>{
@@ -26,7 +26,7 @@ test('cache cleanup keeps current and unrelated caches',()=>{
   }
 });
 
-const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'tools/swban');
+const root=fileURLToPath(new URL('../../',import.meta.url)),source=path.join(root,'.agents/swban');
 const parent=fs.realpathSync(os.tmpdir()),page='/cleanup-start/';
 let work,skill,enabled,disabled,off;
 const faults={};

@@ -6,15 +6,15 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {zip} from './fixtures/zip.mjs';
-import {filesUnder,relativeName} from '../swban/tasks/_shared/output.mjs';
-import {readBindings,resolveBinding,writeBindings} from '../swban/tasks/_shared/tools/bindings.mjs';
-import {hugoEnvironment} from '../swban/tasks/base/hugo/run.mjs';
-import {readRelease,inspect} from '../swban/tasks/_shared/banyan.mjs';
-import {extractStartTags,extractTagAttribute} from '../swban/tasks/_shared/html/markup.mjs';
+import {filesUnder,relativeName} from '../../.agents/swban/tasks/_shared/output.mjs';
+import {readBindings,resolveBinding,writeBindings} from '../../.agents/swban/tasks/_shared/tools/bindings.mjs';
+import {hugoEnvironment} from '../../.agents/swban/tasks/base/hugo/run.mjs';
+import {readRelease,inspect} from '../../.agents/swban/tasks/_shared/banyan.mjs';
+import {extractStartTags,extractTagAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
 import {fixtureSiteFiles,fixtureSitePages,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
 
 const repository=fileURLToPath(new URL('../../',import.meta.url));
-const skill=path.join(repository,'tools/swban'),moduleRoot=path.join(repository,'module');
+const skill=path.join(repository,'.agents/swban'),moduleRoot=path.join(repository,'module');
 const release=readRelease(),version='v'+release.version,parent=path.join(fs.realpathSync.native(os.tmpdir()),'swaw/banyan');
 const guide=['install.md','site-configuration.md','content.md']
   .map(name=>fs.readFileSync(path.join(repository,'.agents/skills/swaw-banyan/references',name),'utf8').replaceAll('\r\n','\n')).join('\n');

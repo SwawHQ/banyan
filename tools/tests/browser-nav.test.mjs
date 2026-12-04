@@ -6,16 +6,16 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {referenceSiteEnvironment,fixtureSiteMounts,fixtureContentDirectory} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {anchorsCommand} from '../swban/tasks/check/browser/nav/anchors/options.mjs';
-import {sortCommand} from '../swban/tasks/check/browser/nav/sort/options.mjs';
-import {layoutCommand as proseLayoutCommand} from '../swban/tasks/check/browser/prose/layout/options.mjs';
-import {parseArguments,helpFor} from '../swban/tasks/_shared/arguments.mjs';
-import {loadChromium,loadWebkit} from '../swban/tasks/_shared/browser/runtime.mjs';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {anchorsCommand} from '../../.agents/swban/tasks/check/browser/nav/anchors/options.mjs';
+import {sortCommand} from '../../.agents/swban/tasks/check/browser/nav/sort/options.mjs';
+import {layoutCommand as proseLayoutCommand} from '../../.agents/swban/tasks/check/browser/prose/layout/options.mjs';
+import {parseArguments,helpFor} from '../../.agents/swban/tasks/_shared/arguments.mjs';
+import {loadChromium,loadWebkit} from '../../.agents/swban/tasks/_shared/browser/runtime.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const source=path.join(root,'tools/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-nav');
+const source=path.join(root,'.agents/swban'),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/browser-nav');
 const sharedCommands=['nav/anchors','nav/keyboard','prose/layout'];
 const engines=[
   {name:'chromium',suffix:'',commands:['nav/sort',...sharedCommands]},

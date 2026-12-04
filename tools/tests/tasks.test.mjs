@@ -9,7 +9,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {fixturePairing,fixtureTools,fixtureEnvironment} from './_shared/hugo.mjs';
 
-const source = fileURLToPath(new URL('../swban/',import.meta.url));
+const source = fileURLToPath(new URL('../../.agents/swban/',import.meta.url));
 const temporaryRoot = path.resolve(os.tmpdir());
 let work,skill,site,server,origin;
 let requests = 0;
@@ -307,7 +307,7 @@ test('invalid declarations fail before downloading or writing any selected resou
 });
 
 test('external targets cannot escape the site or modify generated output and tool directories',async () => {
-  for (const [index,target] of ['../escape.json','public/item.json','.git/item','.agents/item','tools/swban/item','node_modules/item'].entries()) {
+  for (const [index,target] of ['../escape.json','public/item.json','.git/item','.agents/item','.agents/swban/item','node_modules/item'].entries()) {
     const root = externalSite('target rejection '+index,`[[resources]]
 id = "item"
 source = "ORIGIN/json"

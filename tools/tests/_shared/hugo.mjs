@@ -1,9 +1,9 @@
 import path from 'node:path';
 import fs from 'node:fs';
-import {hugoEnvironment} from '../../swban/tasks/base/hugo/run.mjs';
-import {readRelease} from '../../swban/tasks/_shared/banyan.mjs';
-import {resolveBinding} from '../../swban/tasks/_shared/tools/bindings.mjs';
-import {loadDependency} from '../../swban/tasks/_shared/dependencies.mjs';
+import {hugoEnvironment} from '../../../.agents/swban/tasks/base/hugo/run.mjs';
+import {readRelease} from '../../../.agents/swban/tasks/_shared/banyan.mjs';
+import {resolveBinding} from '../../../.agents/swban/tasks/_shared/tools/bindings.mjs';
+import {loadDependency} from '../../../.agents/swban/tasks/_shared/dependencies.mjs';
 
 export const fixtureTools=()=>Object.fromEntries(['git','go','hugo'].map(name=>[name,{...resolveBinding(name),source:'path'}]));
 export const fixtureSiteMounts='\n[[module.mounts]]\nsource = "assets"\ntarget = "assets"\n'+

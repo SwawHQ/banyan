@@ -6,7 +6,7 @@ date: 2026-11-22
 lastmod: 2026-12-03
 ---
 
-- 升级时，从同一项目标签复制根目录启动文件、`tools/swban/` 和 Banyan Skill。
+- 升级时，从同一项目标签复制根目录启动文件、`.agents/swban/` 和 Banyan Skill。
 - 发布项目标签前，维护者须审阅 `pack.toml` 并填写目标版本。
 - 参考站使用 UTC 解释未标时区的日期和归档边界。
 - Module 提供布局同名的页面原型、SVG 图标库、三套配色、应用清单和 robots.txt 模板。站点可用同路径文件覆盖。

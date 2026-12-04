@@ -7,12 +7,12 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fixtureEnvironment,fixtureSiteFiles} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {loadChromium,loadWebkit} from '../swban/tasks/_shared/browser/runtime.mjs';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {extractBlocks} from '../swban/tasks/_shared/html/blocks.mjs';
-import {extractStartTags,extractTagAttribute} from '../swban/tasks/_shared/html/markup.mjs';
-import {filesUnder} from '../swban/tasks/_shared/output.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {loadChromium,loadWebkit} from '../../.agents/swban/tasks/_shared/browser/runtime.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {extractBlocks} from '../../.agents/swban/tasks/_shared/html/blocks.mjs';
+import {extractStartTags,extractTagAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {filesUnder} from '../../.agents/swban/tasks/_shared/output.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/responsive-images');

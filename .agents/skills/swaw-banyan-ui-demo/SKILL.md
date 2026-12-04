@@ -32,7 +32,7 @@ preview.mjs  #启动演示预览
 
 以下命令均从仓库根目录运行。脚本用 `process.cwd()` 定位仓库，用 `import.meta.url` 定位自身所在的 demo 目录。
 
-复用以下工具，不另装依赖。表中 `tasks/` 指 `tools/swban/tasks/`。
+复用以下工具，不另装依赖。表中 `tasks/` 指 `.agents/swban/tasks/`。
 
 | 用途 | 模块与接口 |
 | --- | --- |

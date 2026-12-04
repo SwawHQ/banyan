@@ -26,6 +26,6 @@ swban base/git -C "<official>" diff --name-status -M <old> <new> -- module/  #Fi
 If the old version lacks a prototype or a file was split, compare the source files and the code that reads them in both versions to trace the affected fields. Review maps or resource bundles for affected features.
 
 4. Upgrade the matching Skill and theme:
-Copy the root launchers, tools/swban/ and .agents/skills/swaw-banyan/ from project tag vX.Y.Z.
+Copy the root launchers, .agents/swban/ and .agents/skills/swaw-banyan/ from project tag vX.Y.Z.
 swban doctor  #Check theme and swban versions after the upgrade
 Then build the site. Check the minimum Hugo version, local template overrides and affected features.

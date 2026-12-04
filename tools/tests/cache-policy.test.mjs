@@ -8,12 +8,12 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {referenceSiteEnvironment,fixtureSiteMounts,writeDelivery,fixtureDelivery,serviceWorkerPolicy} from './_shared/hugo.mjs';
-import {toolExecutable} from '../swban/tasks/_shared/tools/operations.mjs';
-import {parseHeaders,cloudflareHeaders} from '../swban/tasks/_shared/headers.mjs';
-import {compilePath} from '../swban/tasks/check/delivery/_shared/path.mjs';
-import {createStaticSiteServer} from '../swban/tasks/check/browser/_shared/server.mjs';
-import {extractTagAttribute,decodeHtmlAttribute} from '../swban/tasks/_shared/html/markup.mjs';
-import {extractBlocks} from '../swban/tasks/_shared/html/blocks.mjs';
+import {toolExecutable} from '../../.agents/swban/tasks/_shared/tools/operations.mjs';
+import {parseHeaders,cloudflareHeaders} from '../../.agents/swban/tasks/_shared/headers.mjs';
+import {compilePath} from '../../.agents/swban/tasks/check/delivery/_shared/path.mjs';
+import {createStaticSiteServer} from '../../.agents/swban/tasks/check/browser/_shared/server.mjs';
+import {extractTagAttribute,decodeHtmlAttribute} from '../../.agents/swban/tasks/_shared/html/markup.mjs';
+import {extractBlocks} from '../../.agents/swban/tasks/_shared/html/blocks.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/banyan/cache-policy-tests');
 let work;
