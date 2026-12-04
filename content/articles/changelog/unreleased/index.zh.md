@@ -7,7 +7,7 @@ lastmod: 2026-12-03
 ---
 
 - 升级时，从同一项目标签复制根目录启动文件、`.agents/swban/` 和 Banyan Skill。
-- 发布项目标签前，维护者须审阅 `pack.toml` 并填写目标版本。用 `swban deploy/release/pack` 从项目标签或当前开发工作区生成参考站 ZIP 包。
+- 运行 `swban deploy/release` 在发布项目标签前生成参考站 ZIP。发布和补包使用目标 Git 工作区自带的 swban。
 - 参考站使用 UTC 解释未标时区的日期和归档边界。
 - Module 提供布局同名的页面原型、SVG 图标库、三套配色、应用清单和 robots.txt 模板。站点可用同路径文件覆盖。
 - 创建文章时使用 `--kind page-article-rss`。Powered by 各译文改用 `page-powered-by` 布局，诊断区由布局渲染。升级时删除正文中的 `site-status`、`prefetch-debug-controls`、`prefetch-debug-links` 和 `prefetch-debug-state`，从整页原型补入各语言的 `params.diagnostics`。

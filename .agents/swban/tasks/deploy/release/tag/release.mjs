@@ -3,17 +3,18 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {createPack,writeArchive} from '../pack/pack.mjs';
 import {moduleFromGraph,parseRelease,versionPattern} from '../../../_shared/banyan.mjs';
 import {parseToml} from '../../../_shared/parsers.mjs';
 import {toolExecutable} from '../../../_shared/tools/operations.mjs';
-import {workspaceEnvironment} from '../../../dev/workspace.mjs';
+import {workspaceEnvironment} from '../../../_shared/workspace.mjs';
 import {hugoEnvironment} from '../../../base/hugo/run.mjs';
 
 const packageFile='.agents/swban/package.json';
 const skillFile='.agents/skills/swaw-banyan/SKILL.md',themeFile='module/theme.toml';
 const buildEntry=fileURLToPath(new URL('../../../build/entry.mjs',import.meta.url));
 
-export function release({version,stage,check=false,cwd=process.cwd()}) {
+export function release({version,stage,check=false,savePack=false,cwd=process.cwd()}) {
   if (!versionPattern.test(version)) throw new Error('Use a SemVer version without v.');
   const env={...hugoEnvironment(),GOWORK:'off',GIT_OPTIONAL_LOCKS:'0',GIT_NO_REPLACE_OBJECTS:'1',
     GIT_GRAFT_FILE:process.platform==='win32'?'NUL':'/dev/null',GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',LC_ALL:'C'};
@@ -32,11 +33,6 @@ export function release({version,stage,check=false,cwd=process.cwd()}) {
         git(['status','--porcelain','--untracked-files=all'])) throw new Error('Release requires a clean working tree on the original branch and commit.');
   }
   cleanHead();
-  if (stage !== 'module') {
-    const manifest = git(['ls-tree','--name-only',head,'--','pack.toml']);
-    if (!manifest || parseToml(git(['show',head+':pack.toml'])).version !== version)
-      throw new Error('Review pack.toml, set version = "'+version+'", and commit it before releasing the project.');
-  }
   const urls=git(['remote','get-url','--push','--all','origin']).split(/\r?\n/);
   if (urls.length!==1) throw new Error('origin must have exactly one push URL.');
   const query=git(['remote','get-url','origin'])===urls[0]?['ls-remote','--symref','origin']:
@@ -101,6 +97,7 @@ export function release({version,stage,check=false,cwd=process.cwd()}) {
     head=next;
     cleanHead();
     git([...push,'origin',next+':'+branch,next+':'+ref(name)]);
+    git(['update-ref',ref(name),next,'']);
   }
   function build(environment,output) {
     run(process.execPath,[buildEntry,'--destination',path.join(temp,output)],site,environment);
@@ -136,8 +133,15 @@ export function release({version,stage,check=false,cwd=process.cwd()}) {
       throw new Error('Hugo must resolve '+module+'@'+tag+' directly.');
     build(releaseEnv,'release-public');
     commitFiles(['go.mod','go.sum'].filter(f=>fs.existsSync(path.join(site,f))),'Pin Banyan Module '+tag);
+    const output=path.join(cwd,'temp_workspace','banyan-starter-'+tag+'.zip');
+    const {archive}=createPack({cwd:site,tag,output},inSite(['rev-parse','HEAD']));
     publish(tag);
-    return {...plan,commit:head,published:true};
+    const result={...plan,commit:head,published:true};
+    if (savePack) {
+      try { result.archive=writeArchive(output,archive); }
+      catch (error) { throw new Error(tag+' is published. Retry with swban deploy/release/pack '+tag+'. '+error.message); }
+    }
+    return result;
   } finally {
     if (attached) git(['worktree','remove','--force',site]);
     fs.rmSync(temp,{recursive:true,force:true});

@@ -48,7 +48,7 @@ i18n/                   #4 界面字典
 
 主题开发者：
 swban deploy/release/pack/help                                 #生成参考站 ZIP 包
-swban deploy/release/tag <版本号> [--check]                    #发布 Module，构建参考站并发布项目标签
+swban deploy/release <版本号> [--check]                        #发布标签并生成参考站 ZIP
 swban deploy/release/tag/module <版本号> [--check]             #发布 Module 标签
 swban deploy/release/tag/project <版本号> [--check]            #验证正式 Module 并发布整仓标签
 swban base/gh auth login --web                                 #登录 GitHub

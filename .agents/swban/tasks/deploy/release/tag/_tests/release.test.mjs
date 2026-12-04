@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {skillRoot} from '../../../../_shared/tools/manifest.mjs';
+import {resolveBinding,writeBindings} from '../../../../_shared/tools/bindings.mjs';
 import {release} from '../release.mjs';
 import {toolExecutable} from '../../../../_shared/tools/operations.mjs';
 import {hugoEnvironment} from '../../../../base/hugo/run.mjs';
@@ -24,6 +26,16 @@ function git(args,cwd=root){
 }
 const run=(options={})=>release({cwd:root,version,...options});
 const commit=()=>{git(['add','.']);git(['commit','-m','fixture']);};
+function installReleaseTools(){
+  const local=path.join(root,'.agents/swban');
+  fs.cpSync(skillRoot,local,{recursive:true,filter:file=>!['.tools','_tests','dev'].includes(path.basename(file))});
+  const pkg=JSON.parse(fs.readFileSync(path.join(local,'package.json'),'utf8'));
+  write('.agents/swban/package.json',JSON.stringify({...pkg,version:'0.1.0'}));
+  const tools=Object.fromEntries(['node','hugo','go','git'].map(name=>[name,{...resolveBinding(name),source:'path'}]));
+  writeBindings({schema:'swaw-banyan.bindings/v1',runtime:'node',tools},path.join(local,'.tools'));
+  commit();
+  return path.join(local,'tasks/deploy/release');
+}
 const remoteTags=()=>git(['tag','--list'],remote).split('\n').filter(Boolean);
 beforeEach(()=>{
   const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw','banyan','release-tag');
@@ -37,7 +49,9 @@ beforeEach(()=>{
   git(['init','--bare','--initial-branch=main',remote]);
   git(['init','--initial-branch=main']);git(['config','user.name','Fixture']);git(['config','user.email','fixture@example.test']);
   write('.agents/skills/swaw-banyan/SKILL.md','---\nmetadata:\n  version: "0.1.0"\n  module: "'+module+'"\n---\n');
-  write('pack.toml','version = "'+version+'"\n');
+  write('pack.toml','include=["hugo.toml","go.mod","content/home/"]\nrelease_exclude=[]\ndevelopment_include=[]\n');
+  for (const suffix of ['', '.zh', '.ar']) write('content/home/index'+suffix+'.md','---\ntitle: Home\n---\n');
+  write('.gitignore','temp_workspace/\n');
   write('.agents/swban/package.json',JSON.stringify({version:'0.1.0',banyanModule:module}));
   write('module/theme.toml','name = "banyan"\nversion = "0.1.0"\n');
   write('go.mod','module example.test/site\n\ngo 1.18\n\nrequire '+module+' v0.0.0\nreplace '+module+' => ./module\n');
@@ -60,21 +74,24 @@ test('check and invalid input leave files, history and tags unchanged',()=>{
   const help=spawnSync(process.execPath,[entry,'--help'],{cwd:root,encoding:'utf8'});
   assert.equal(help.status,1);assert.match(help.stderr,/deploy\/release\/tag\/help/);
 });
-test('only project releases require a reviewed pack version',()=>{
-  for(const text of [null,'[starter]\n','version="0.1.0"\n']) {
-    if(text===null)fs.unlinkSync(path.join(root,'pack.toml'));else write('pack.toml',text);
-    commit();
-    for(const stage of [undefined,'project'])
-      for(const check of [true,false])assert.throws(()=>run({stage,check}),/Review pack.toml/);
-    assert.equal(run({stage:'module',check:true}).published,false);
-    assert.deepEqual(remoteTags(),[]);
-    assert.equal(git(['status','--porcelain']),'');
+test('foreign release tools reject the target before publishing or packing',()=>{
+  const directory=path.resolve(path.dirname(entry),'..');
+  for(const command of ['entry.mjs','tag/entry.mjs','tag/module/entry.mjs','tag/project/entry.mjs','pack/entry.mjs']){
+    const result=spawnSync(process.execPath,[path.join(directory,command),command.startsWith('pack/')?tag:version],{cwd:root,encoding:'utf8'});
+    assert.equal(result.status,1);assert.match(result.stderr,/swban belonging to this Git worktree/);
   }
+  assert.deepEqual(remoteTags(),[]);
 });
 test('publishes the branch with each immutable tag and builds using the downloaded Module',()=>{
   git(['config','remote.origin.mirror','true']);git(['config','push.recurseSubmodules','only']);
-  const cli=spawnSync(process.execPath,[entry,version],{cwd:root,encoding:'utf8',windowsHide:true});
+  const local=installReleaseTools(),cwd=path.join(root,'content/home');
+  const cli=spawnSync(process.execPath,[path.join(local,'entry.mjs'),version],{cwd,encoding:'utf8',windowsHide:true});
   assert.equal(cli.status,0,cli.stderr);const result=JSON.parse(cli.stdout);assert.equal(result.published,true);
+  assert.ok(fs.existsSync(result.archive));
+  const repack=spawnSync(process.execPath,[path.join(local,'pack/entry.mjs'),tag],{cwd,encoding:'utf8'});
+  assert.equal(repack.status,0,repack.stderr);assert.equal(repack.stdout.trim(),result.archive);
+  assert.equal(git(['rev-parse',tag]),result.commit);
+  assert.equal(git(['rev-parse','HEAD']),result.commit);
   const moduleRef='module/'+tag;
   assert.equal(git(['rev-parse','main'],remote),result.commit);
   assert.equal(git(['rev-parse',tag],remote),result.commit);assert.notEqual(git(['rev-parse',moduleRef],remote),result.commit);
@@ -84,6 +101,16 @@ test('publishes the branch with each immutable tag and builds using the download
   assert.doesNotMatch(git(['show',tag+':go.mod'],remote),/replace/);
   assert.match(git(['show',tag+':go.sum'],remote),/ v0.1.1 h1:/);
   assert.equal(git(['status','--porcelain']),'');assert.throws(()=>run(),/already published/);
+});
+test('a broken starter leaves the project tag available for a corrected retry',()=>{
+  const file=path.join(root,'pack.toml'),original=fs.readFileSync(file,'utf8');
+  write('pack.toml',original.replace('"go.mod"','"missing-file"'));commit();
+  assert.throws(()=>run({savePack:true}),/Missing pack.toml input: missing-file/);
+  assert.deepEqual(remoteTags(),['module/'+tag]);
+  assert.equal(git(['tag','--list',tag]),'');
+  write('pack.toml',original);commit();
+  const result=run({savePack:true});
+  assert.equal(result.resume,true);assert.ok(fs.existsSync(result.archive));
 });
 test('download failure permits a site fix and retry, but changed theme requires another version',()=>{
   const proxy=process.env.GOPROXY;process.env.GOPROXY='off';
@@ -142,7 +169,8 @@ test('preflight inspects the rewritten push destination and ignores tags on the 
 });
 
 test('separate commands publish one tag each and the Module step leaves root dependencies alone',()=>{
-  const invoke=(stage,...args)=>spawnSync(process.execPath,[path.join(path.dirname(entry),stage,'entry.mjs'),version,...args],{cwd:root,encoding:'utf8'});
+  const local=installReleaseTools();
+  const invoke=(stage,...args)=>spawnSync(process.execPath,[path.join(local,'tag',stage,'entry.mjs'),version,...args],{cwd:root,encoding:'utf8'});
   const early=invoke('project','--check');
   assert.equal(early.status,1);assert.match(early.stderr,/before the project tag/);
   const original=fs.readFileSync(path.join(root,'go.mod'),'utf8');

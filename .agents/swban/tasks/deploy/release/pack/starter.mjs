@@ -11,19 +11,26 @@ export function prepareStarter(files,edition,development) {
     .replace(/^content_source\.[^\n]*\n?/gm,''));
   write('go.mod',read('go.mod').replace(/^module\s+\S+/m,'module example.org/my-site'));
 
-  const pages = [
-    ['', 'First article', 'This is the first entry in my notebook.', 'Welcome to my notebook.'],
-    ['.zh', '第一篇文章', '这是我的第一篇手记。', '欢迎阅读我的手记。'],
-    ['.ar', 'المقال الأول', 'هذه أول مقالة في دفتري.', 'مرحبًا بكم في دفتري.']
+  const welcomePages = [
+    ['', 'Welcome to my notebook.'],
+    ['.zh', '欢迎阅读我的手记。'],
+    ['.ar', 'مرحبًا بكم في دفتري.']
   ];
-  for (const [suffix,title,body,welcome] of pages) {
+  for (const [suffix,welcome] of welcomePages) {
     const home = 'content/home/index'+suffix+'.md';
     const header = read(home).match(/^---\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/);
     if (!header) throw new Error('Missing front matter in '+home);
     write(home,header[0].replace(/^description:.*$/m,'description: '+welcome)+'\n\n'+welcome);
-    write('content/first-article/index'+suffix+'.md',[
-      '---','title: '+title,'description: '+body,'date: 2026-01-01','url: p/first-article/','---','',body
-    ].join('\n'));
+  }
+  for (const language of ['en','zh']) {
+    const name = '.agents/swban/tasks/help/help.'+language+'.txt';
+    if (files.has(name)) {
+      const text = read(name).split('\n').filter(line => {
+        const command = line.match(/^swban (dev(?:\/[^\s]+)?)\s/);
+        return !command || files.has('.agents/swban/tasks/'+command[1]+'/entry.mjs');
+      }).join('\n');
+      write(name,text);
+    }
   }
   write('README.md',[
     '# Banyan starter · '+edition,'',
@@ -32,6 +39,6 @@ export function prepareStarter(files,edition,development) {
     '.\\swban.cmd '+(development?'dev':'server'),
     '.\\swban.cmd '+(development?'dev/build':'build'),'```','',
     'Set the public URL in hugo.toml and the module name in go.mod.',
-    'Edit content/home/ for the welcome page and content/first-article/ for the sample article.'
+    'Edit content/home/ for the welcome page.'
   ].join('\n'));
 }

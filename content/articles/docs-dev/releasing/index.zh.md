@@ -21,16 +21,16 @@ description: 整理版本说明，依次发布 Go Module 和项目标签，并�
 
 ## 发布主题版本
 
-先把参考站作为升级站点，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。用 `swban dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 Banyan 发布分支。进入仓库根目录，使用不带前缀 v 的版本号。
+先把参考站作为升级站点，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。用 `swban dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 Banyan 发布分支。在发布仓库的根目录或子目录调用该工作区自带的 swban，使用不带前缀 v 的版本号。
 
 ```text
-swban deploy/release/tag 0.1.0 --check  #查看分支、待更新文件和标签计划
-swban deploy/release/tag 0.1.0          #发布或继续该版本
+swban deploy/release 0.1.0 --check  #查看分支、待更新文件和标签计划
+swban deploy/release 0.1.0          #发布或继续该版本
 ```
 
 1. 命令更新 Skill 和 Theme 版本，用本地 Module 构建参考站，再一起推送发布分支和 `module/v0.1.0`。
 2. 命令在临时工作目录关闭 workspace，固定根站点的 Module 版本，下载正式依赖，核对源码提交、下载校验和及 Hugo 的依赖图，再构建站点和搜索索引。
-3. 构建通过后，命令提交依赖文件，一起推送发布分支和 `v0.1.0`。
+3. 构建通过后，命令提交依赖文件，从待发布提交生成参考站 ZIP，再推送发布分支和项目标签。统一发布命令将该 ZIP 写入 `temp_workspace/`。
 
 Module 已发布时，重跑同一命令会核对主题源码并继续验证站点。站点问题修复后提交即可续发；已发布主题的修复使用新版本号。
 
@@ -45,10 +45,10 @@ swban deploy/release/tag/project 0.1.0  #固定正式 Module、验证构建并�
 
 ## 生成参考站包
 
-在仓库根目录运行。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
+单独补包时，切换到项目标签对应的提交，保持 swban 工具目录和入口脚本干净。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
 
 ```text
-swban deploy/release/pack --development  #打包当前工作区，含本地 Module
+swban deploy/release/pack/dev            #打包当前工作区，含本地 Module
 swban deploy/release/pack vX.Y.Z         #使用该项目标签中的文件和 pack.toml
 ```
 
@@ -69,7 +69,7 @@ ghbw.cmd auth login --web      #登录 GitHub
 ghbw.cmd release create v0.1.0 --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #链接发布说明
 ```
 
-需要附件时，追加 Skill ZIP 路径。`--verify-tag` 防止命令隐式新建标签。
+需要附件时，追加参考站 ZIP 路径。`--verify-tag` 防止命令隐式新建标签。
 
 ## 版本显示
 

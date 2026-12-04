@@ -1,1 +1,1 @@
-swban help deploy/release  #项目版本发布
+swban deploy/release <版本号> [--check]  #发布标签并生成参考站 ZIP

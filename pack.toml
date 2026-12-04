@@ -1,9 +1,6 @@
 # Banyan 参考站打包规则
 # 路径相对仓库根目录。开发包同时收录工作区内未被 Git 忽略的新文件。
-# 包内 README、欢迎页正文和示例文章由打包命令生成。
-
-# 审完清单后填写目标项目版本，如 1.2.3。
-version = ""
+# 包内 README 和欢迎页正文由打包命令生成。
 
 include = [
   ".agents/skills/swaw-banyan/",
@@ -39,9 +36,9 @@ include = [
   "swban.cmd",
 ]
 
-# 源码仓库的参考站点测试依赖完整文档和测试内容，两种参考站包均排除。
-exclude = [
-  ".agents/swban/tasks/dev/test/",
+# 正式包省去本地 Module 的开发命令和源码仓库测试。
+release_exclude = [
+  ".agents/swban/tasks/dev/",
 ]
 
 # 开发包在 include 基础上加入以下路径。

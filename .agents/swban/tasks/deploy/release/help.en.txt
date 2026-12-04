@@ -1,1 +1,1 @@
-swban help deploy/release  #Project releases
+swban deploy/release <version> [--check]  #Publish tags and build the starter ZIP

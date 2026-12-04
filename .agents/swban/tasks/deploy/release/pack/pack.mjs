@@ -25,10 +25,16 @@ function matches(name,rule) {
   return rule.endsWith('/') ? name.startsWith(rule) : name === rule;
 }
 
-export function pack({tag,development=false,output,cwd=process.cwd()}) {
+export function pack(options) {
+  const {destination,archive}=createPack(options);
+  return writeArchive(destination,archive);
+}
+
+// Releases pack the final commit in the detached worktree before creating its tag.
+export function createPack({tag,development=false,output,cwd=process.cwd()},revision) {
   const projectTag = typeof tag === 'string' && tag.startsWith('v') && versionPattern.test(tag.slice(1));
   if ((development && tag) || (!development && !projectTag))
-    throw new Error('Use swban deploy/release/pack <vX.Y.Z> or --development.');
+    throw new Error('Use swban deploy/release/pack <vX.Y.Z> or swban deploy/release/pack/dev.');
   const edition = development ? 'development' : tag;
   const destination = path.resolve(cwd,output || 'temp_workspace/banyan-starter-'+(development?'dev':tag)+'.zip');
   if (path.extname(destination).toLowerCase() !== '.zip') throw new Error('Expected a .zip output path.');
@@ -36,11 +42,16 @@ export function pack({tag,development=false,output,cwd=process.cwd()}) {
   const git = (args,input) => execFileSync(toolExecutable('git'),args,{...options,input,stdio:['pipe','pipe','pipe']});
   const root = fs.realpathSync(git(['rev-parse','--show-toplevel']).toString().trimEnd());
   options.cwd = root;
-  const commit = development ? null : git(['rev-parse','--verify','refs/tags/'+tag+'^{commit}']).toString().trim();
+  const commit = development ? null : git(['rev-parse','--verify',revision ?? 'refs/tags/'+tag+'^{commit}']).toString().trim();
+  if (commit) {
+    if (git(['rev-parse','HEAD']).toString().trim() !== commit)
+      throw new Error('The working tree supplies the packer. Check out '+tag+' before packing.');
+    if (git(['status','--porcelain','--untracked-files=all','--','.agents/swban/','swban','swban.cmd']).length)
+      throw new Error('The release packer has local changes. Use a clean swban checkout or run swban deploy/release/pack/dev.');
+  }
   const manifest = parseToml((development ? fs.readFileSync(path.join(root,'pack.toml')) : git(['show',commit+':pack.toml'])).toString());
-  if (!development && manifest.version !== tag.slice(1)) throw new Error('pack.toml version does not match '+tag);
   const include = paths(manifest,'include').concat(development ? paths(manifest,'development_include') : []);
-  const exclude = paths(manifest,'exclude');
+  const exclude = development ? [] : paths(manifest,'release_exclude');
   const selected = name => include.some(rule=>matches(name,rule)) && !exclude.some(rule=>matches(name,rule));
   const outputName = path.relative(root,destination).split(path.sep).join('/');
   if (development && selected(outputName)) throw new Error('Choose an output outside the selected package paths.');
@@ -82,6 +93,10 @@ export function pack({tag,development=false,output,cwd=process.cwd()}) {
   }
   prepareStarter(files,edition,development);
   const archive = zip([...files.values()].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))));
+  return {destination,archive};
+}
+
+export function writeArchive(destination,archive) {
   fs.mkdirSync(path.dirname(destination),{recursive:true});
   const temporary = destination+'.'+randomUUID()+'.tmp';
   try {
