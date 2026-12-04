@@ -32,26 +32,24 @@ preview.mjs  #启动演示预览
 
 以下命令均从仓库根目录运行。脚本用 `process.cwd()` 定位仓库，用 `import.meta.url` 定位自身所在的 demo 目录。
 
-复用以下工具，不另装依赖。表中 `tasks/` 指 `.agents/swban/tasks/`。
+预览与浏览器检查复用以下工具。表中 `tasks/` 指 `.agents/swban/tasks/`。
 
 | 用途 | 模块与接口 |
 | --- | --- |
-| Hugo 路径 | `tasks/_shared/tools/operations.mjs`：`toolExecutable('hugo')` |
-| 隔离构建环境与站点挂载 | `tools/tests/_shared/hugo.mjs`：`fixtureEnvironment(work)`、`fixtureSiteMounts` |
 | 本地预览 | `tasks/check/browser/_shared/server.mjs`：`createStaticSiteServer(directory)` |
 | 浏览器 | `tasks/_shared/browser/runtime.mjs`：`loadChromium()`、`loadWebkit()` |
 | 页面就绪 | `tasks/check/browser/_shared/viewport.mjs`：`waitForBrowse()`、`afterPaint()` |
 
-`build.mjs` 使用当前源码和 `hugo.toml`，按以下参数调用 Hugo：
+`build.mjs` 使用当前源码和 `hugo.toml`，通过站点根目录的启动文件调用 Hugo。Windows 使用 `.\swban.cmd`，Linux 和 macOS 使用 `sh ./swban`。将子进程的 `HUGO_CACHEDIR` 和 `HUGO_RESOURCEDIR` 分别设为临时工作目录下的 `cache/` 和 `resources/`，其余环境变量继承当前进程。在 Banyan 源码仓库预览本地 Module 时，给子进程设置 `HUGO_MODULE_WORKSPACE=hugo.work`。
 
 ```text
---minify --noBuildLock --config hugo.toml,<临时配置> --baseURL http://localhost/site/ --destination <demo绝对路径>/site
+swban base/hugo --minify --noBuildLock --config hugo.toml,<临时配置> --baseURL http://localhost/site/ --destination <demo绝对路径>/site
 ```
 
 演示所需的修改与正式站点隔离：
 
 - 配色通过临时配置的 `params.appearance.palette` 指定。
-- 模板覆写、图标注册和内容场景通过临时挂载实现。添加挂载时，保留站点的 assets、i18n 和 layouts 挂载。少量示例内容也可由外层 `<template>` 提供，仅作用于指定场景。
+- 模板覆写、图标注册和内容场景通过临时挂载实现。先用 `swban base/hugo config mounts` 查看当前站点挂载。在临时配置中保留站点已有的挂载及其选项，包括受影响组件的默认挂载，再加入演示挂载。少量示例内容也可由外层 `<template>` 提供，仅作用于指定场景。
 - 不为演示修改正式 Module、theme、content 或配置。
 
 将单个 demo 目录传给 `createStaticSiteServer()` 作为服务根目录：外层页面位于 `/`，站点位于 `/site/`。构建时不写入运行端口；iframe 入口用 `new URL('site/', location.href)` 解析。仅在实际发现站内链接缺少 `/site/` 前缀时补齐，保留查询参数、锚点和外链行为，避免重复添加前缀。

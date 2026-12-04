@@ -11,7 +11,7 @@ Read this when adding commands or composing site tests. Use `swban help 1` and
   owning group's `_shared/`; use `tasks/_shared/` only across groups. Keep tests
   with the code they exercise. Avoid shared helpers that dispatch by task name.
 - Generic checks belong in `.agents/swban/`. Theme source tests and fixed reference-site
-  fixtures belong in the repository's `tools/tests/`. Business assertions belong in
+  fixtures belong in the repository's `.agents/swban/tasks/dev/test/`. Business assertions belong in
   the consuming site's tests.
 - Generated platform configuration belongs in `deploy/<platform>/`. Cloud CLI
   preparation, authorization and upload belong to the separate Swaw Clouds Skill.
@@ -116,8 +116,8 @@ or tool bindings. Fixtures use isolated system temporary directories and clean
 up on success or failure.
 
 JS fixtures can use `tasks/_shared/hugo-js.mjs` for Hugo js.Build and source maps;
-callers own their temporary directories. The repository's `tools/tests/README.md`
+callers own their temporary directories. The repository's `.agents/swban/tasks/dev/test/README.md`
 lists source suites but is not needed to use an installed Skill.
 
 After editing or moving installation examples, run the repository's
-`tools/tests/install.test.mjs`. It builds consumer sites from those examples.
+`.agents/swban/tasks/dev/test/reference-site/install.test.mjs`. It builds consumer sites from those examples.

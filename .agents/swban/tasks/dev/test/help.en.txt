@@ -1,0 +1,4 @@
+swban dev/test  #Run the Banyan repository acceptance tests
+
+swban base/browser/ensure         #Prepare Chromium
+swban base/browser/ensure.webkit  #Prepare WebKit
