@@ -1,43 +1,48 @@
-# Banyan minimal reference site.
-# Sites own their complete configuration. Use this file as a reference.
-baseURL = "https://banyan.swaw.com/"
+###############################################################################
+# Banyan build settings
+# Keep these values during normal site setup.
+# Change them only when adapting Banyan's templates or build rules.
 module.imports = [{ path = "github.com/SwawHQ/banyan/module" }]
-# Optional Hugo cache directory for downloaded modules and other cached files. Windows default: %LOCALAPPDATA%/hugo_cache
-# cacheDir = ""
-timeZone = "UTC"
-defaultContentLanguage = "en"
-defaultContentLanguageInSubdir = false
-# Default rules allow all crawlers and list the sitemap. To customize, create assets/site/robots.txt.tmpl in your site.
-enableRobotsTXT = true
 panicOnWarning = true
 printPathWarnings = true
-# 禁止 Hugo js.Build 自动写入 assets/jsconfig.json；该文件只服务编辑器跳转，不参与站点构建。
 build.noJSConfigInAssets = true
 # js.Build owns JS minification; preserve inline bytes used by CSP hashes.
 minify.disableJS = true
 # Editorial update time: never derive it from repository maintenance.
 frontmatter.lastmod = ["lastmod", "date"]
 taxonomies = {} # Disable Hugo's default tags and categories.
-
-# true: automatically publish page bundle resources, including unused files.
-# false: publish only resources whose Permalink, RelPermalink or Publish method is called.
-# Page HTML is controlled by build.render; static/ files are copied separately.
+# Publish page bundle resources on demand.
 cascade = [{ build.publishResources = false }]
+markup.highlight.noClasses = false
+markup.goldmark.renderer.unsafe = false
+outputs.page = ["HTML"]
+outputs.section = ["HTML", "RSS"]
+outputs.home = ["HTML", "RSS", "LLMS"]
+outputFormats.LLMS.mediaType = "text/plain"
+outputFormats.LLMS.baseName = "llms"
+outputFormats.LLMS.isPlainText = true
+outputFormats.LLMS.notAlternative = true
+###############################################################################
 
-[markup]
-highlight.noClasses = false
-goldmark.renderer.unsafe = false
+# Site settings (edit below)
+baseURL = "https://banyan.swaw.com/"
+# Optional Hugo cache directory for downloaded modules and other cached files. Windows default: %LOCALAPPDATA%/hugo_cache
+# cacheDir = ""
+timeZone = "UTC"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+# Customize crawler rules in assets/site/robots.txt.tmpl.
+enableRobotsTXT = true
 
-[outputs]
-page     = ["HTML"]
-section  = ["HTML","RSS"]
-home     = ["HTML", "RSS", "LLMS"]
-
-[outputFormats]
-LLMS.mediaType = "text/plain"
-LLMS.baseName = "llms"
-LLMS.isPlainText = true
-LLMS.notAlternative = true
+[params]
+# Publish the web app manifest and its install icons.
+manifest.enabled = true
+# Complete color-role file, relative to assets/.
+appearance.palette = "site/theme.css"
+# The largest width caps generated variants; smaller source images are not enlarged.
+media.responsive_images.widths = [768, 1200, 1600]
+content_source.repository = "https://github.com/SwawHQ/banyan"
+content_source.branch = "main"
 
 [languages]
 en.label = "English"
@@ -52,15 +57,3 @@ ar.label = "العربية"
 ar.locale = "ar"
 ar.direction = "rtl"
 ar.weight = 3
-
-
-# Banyan output format and parameters.
-[params]
-# Publish the web app manifest and its install icons.
-manifest.enabled = true
-# Complete color-role file, relative to assets/. Select at build time.
-appearance.palette = "site/theme.css"
-# The largest width caps generated variants; smaller source images are not enlarged.
-media.responsive_images.widths = [768, 1200, 1600]
-content_source.repository = "https://github.com/SwawHQ/banyan"
-content_source.branch = "main"
