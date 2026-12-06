@@ -1,0 +1,8 @@
+swban upgrade/step10_entries  #Ensure remaining starter functional entries and root navigation
+
+Target state:
+- Review the remaining 5 starter functional entries: content/search/, content/language/, content/appearance/, content/rss/ and content/powered-by/, deciding which to keep, add or omit.
+- Ensure each enabled entry covers every enabled language and matches the target Module archetype (especially powered-by params.site_status/diagnostics/prefetch_debug and search scope).
+- Review content/home/, functional entries and business top-level sections together to confirm root navigation weights, icons and destinations.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {findArchetypesDir,resolveArchetypesDir} from '../../../_shared/content.mjs';
 import {current,identify} from '../inspect.mjs';
 import {readHugoConfig} from '../../../../_shared/hugo.mjs';
 import {readRelease} from '../../../../_shared/banyan.mjs';
@@ -42,6 +43,7 @@ function proxy(module,version) {
   const prefix=path.join(work,'proxy',module.replace(/[A-Z]/g,char=>'!'+char.toLowerCase()),'@v',version);
   write(prefix+'.mod',mod);write(prefix+'.info',JSON.stringify({Version:version,Time:'2026-01-01T00:00:00Z'}));
   write(prefix+'.zip',zip([{name:module+'@'+version+'/go.mod',bytes:Buffer.from(mod)},
+    {name:module+'@'+version+'/archetypes/example.md',bytes:Buffer.from(version)},
     {name:module+'@'+version+'/layouts/home.html',bytes:Buffer.from('fixture')} ]));
 }
 function localSource() {
@@ -248,4 +250,23 @@ test('CLI emits usable JSON, help works without a site, and upgrade is discovera
     assert.equal(result.status,1);assert.match(result.stderr,/swban upgrade\/version\/current\/help/);
   }
   for (const args of [['--bad'],['one','two'],['']]) assert.equal(run(process.execPath,[entry,...args],work,process.env).status,1);
+});
+
+test('release starter selects its own cached archetypes when the old site uses a different version',()=>{
+  const target=site(), oldSite=site({required:next});
+  hugo(oldSite,['config','mounts']);
+  hugo(target,['config','mounts']);
+  const dir=findArchetypesDir(target,oldSite);
+  assert.ok(dir,'Expected target release archetypes in the prepared cache');
+  assert.equal(fs.readFileSync(path.join(dir,'example.md'),'utf8'),version);
+});
+
+test('config resolves a cold starter and leaves its pinned archetypes available offline',async()=>{
+  const cold='v1.7.0',target=site({required:cold});
+  proxy(release.module,cold);
+  assert.equal(findArchetypesDir(target),null);
+  const dir=await resolveArchetypesDir(target);
+  assert.equal(fs.readFileSync(path.join(dir,'example.md'),'utf8'),cold);
+  assert.equal(findArchetypesDir(target),dir);
+  await assert.rejects(resolveArchetypesDir(site({required:'v1.7.1'})),/v1\.7\.1/);
 });

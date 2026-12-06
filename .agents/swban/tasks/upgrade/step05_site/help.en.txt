@@ -1,0 +1,9 @@
+swban upgrade/step05_site  #Check site root pages and cascade defaults for each language
+
+Target state:
+- Locate each enabled language’s root page using its contentDir and content mounts. A language-specific directory can use _index.md. In a shared directory, the default language can use _index.md. Use _index.<lang>.md for the other languages.
+- Verify site title, description, params.browser_title and root layout (default page-root-navigation) for each language.
+- Set page inheritance rules (cascade, such as default article layout page-article-rss) before checking sections and articles.
+- Follow the starter's field order for new files; confirm conflicts or unclear fields with the user.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

@@ -1,0 +1,16 @@
+swban upgrade/step02_tools <site> [--baseline <dir>]  #Ensure swban tools, Banyan Skill and launcher rules
+
+Run this step from the target starter to inspect site tools, Banyan Skill, site-specific tasks and other skills.
+Use --baseline <dir> with a clean copy of the old official source to identify local task files to preserve when syncing the target starter.
+
+Target state:
+- Sync the shipped swban, swban.cmd, .agents/swban/ and .agents/skills/swaw-banyan/ files from the original starter ZIP. Exclude .agents/swban/.tools/ and all node_modules/ directories under .agents/swban/ to preserve the site’s tool bindings and installed dependencies.
+- If these managed paths already exist with local edits, review them via Git history or swban upgrade/version/diff before overwriting.
+- Preserve agents.customTasks. Review agents.unverifiedTasks against the old official source before syncing.
+- Resolve file and directory conflicts in agents.conflictingTasks before syncing. Preserve local changes first.
+- Review agents.retiredTasks and remove unchanged official task files dropped from the target starter.
+- Review agents.restoredTasks and confirm which files should stay deleted after sync.
+- Keep additional skills under .agents/skills/ (agents.otherSkills) by default and confirm with the user whether to keep or remove each one.
+- Merge the starter's launcher line-ending rules into .gitattributes.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

@@ -1,0 +1,9 @@
+swban upgrade/step06_sections  #确保业务顶层栏目与子栏目
+
+期望终态：
+- content/ 下已建立符合需要的业务顶层栏目与子栏目，例如 content/articles/_index.<lang>.md、content/articles/<子栏目>/_index.<lang>.md，语言种类与 i18n/ 对齐。
+- 所有顶层栏目的 _index 显式指定 layout；结合已解析目标 Module 中 archetypes/ 的同名原型，补齐必需页面元数据，新建文件建议沿用原型字段顺序。
+- 正式参考包不含 module/ 目录，可在完成 step03_config 后从 Hugo Module 缓存（可用 swban base/hugo config mounts 定位）查阅对应原型。
+- 冲突或用途不明的栏目配置先与用户对齐。
+
+完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

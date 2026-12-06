@@ -1,4 +1,8 @@
-swban help upgrade  #Theme upgrade tools
+swban help upgrade  #Upgrade or migrate an existing site stage by stage
 
-swban upgrade/version/current  #Identify the current official comparison base
-swban help upgrade/git         #Inspect changes before upgrading
+Run from the target starter. The starter supplies tools and examples; make all site changes on the upgrade branch in the existing repository.
+Keep the starter, any optional official repo clone and preview builds outside the existing repository (preferably starter-<tag>/, official/ and preview/ under swaw/banyan/upgrade/ in the system temporary directory). Before starting edits, report the actual paths in use to the user, including the starter directory, any official checkout and the resolved/fetched module/ directory.
+Follow step00 through step18 in order for preflight and stage-by-stage migration (run swban upgrade/guide to read all steps at once):
+- Preserve valid site settings, translations, public URLs and customizations; fill gaps from the starter.
+- Explain impacts and confirm conflicts, unclear fields or unlisted customizations with the user before editing.
+- After each step, list changes, retained items and open decisions. Commit after the user approves the changes. Continue with a clean working tree. Skip empty commits.

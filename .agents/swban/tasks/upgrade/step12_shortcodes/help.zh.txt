@@ -1,0 +1,13 @@
+swban upgrade/step12_shortcodes <旧站目录> [--content <dir>]  #确保 content/ 中的短代码符合目标版本规范
+
+从目标参考包运行本步，对照目标 Module 的 archetypes/shortcodes.toml 扫描已确认正文目录中的短代码调用。
+
+期望终态：
+- 命中目标公共短代码清单（known）的调用，其参数名、位置参数、配对闭合和正文格式均符合 shortcodes.toml 规范。
+- 站点 layouts/_shortcodes/ 或 layouts/shortcodes/ 中的自定义短代码和同名覆盖（local），已确认与目标 Module 兼容。
+- Hugo 内置短代码列入 builtin。仅有语言或输出格式覆盖的短代码列入 variants，并列出模板路径。按 review 提示核对 unverified 项的目标清单、主题、Module 导入或挂载。
+- 未知或已移除的短代码（unknown，如旧版 centered-image、home-art、site-status、prefetch-debug-*）已按目标版本要求替换或移除。
+
+完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。
+
+正文来源不明时，向用户确认包含哪些目录，再逐个传入 --content。相对路径从旧站根目录起算。

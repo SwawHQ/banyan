@@ -1,0 +1,9 @@
+swban upgrade/step14_deploy  #Ensure assets/deploy/settings.toml delivery switches
+
+Target state:
+- If the site has assets/deploy/policy.toml, compare it with assets/deploy/policy.toml in the target Module. Review cache, security header and prefetch rules and retain the required overrides.
+- Maintain assets/deploy/settings.toml with all required starter fields, ordered like the starter for clean comparison.
+- Review sensitive switches explicitly: platform outputs (Cloudflare Pages, EdgeOne Makers), Service Worker mode and content check interval, and prefetch toggle.
+- Preserve existing site values; explain the impact of new or changed defaults and confirm with the user.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

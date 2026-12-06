@@ -25,6 +25,8 @@ export async function isFile(file) {
   catch (error) { if (['ENOENT','ENOTDIR'].includes(error.code)) return false; throw error; }
 }
 
+export const isMarkdownFile = file => /\.(?:md|mdown|markdown)$/i.test(file);
+
 export function relativeName(root,file) {
   return path.relative(root,file).split(path.sep).join('/');
 }
