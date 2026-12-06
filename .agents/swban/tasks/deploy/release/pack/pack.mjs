@@ -9,21 +9,7 @@ import {versionPattern} from '../../../_shared/banyan.mjs';
 import {zip} from '../../../_shared/zip.mjs';
 import {prepareStarter} from './starter.mjs';
 
-function validPath(name) {
-  return typeof name === 'string' && !/[\\:\x00-\x1f]/.test(name) &&
-    name.split('/').every(part=>part && !['.','..','.git'].includes(part.toLowerCase()));
-}
-
-function paths(manifest,key) {
-  const rows = manifest[key];
-  if (!Array.isArray(rows) || rows.some(name=>typeof name !== 'string' || !validPath(name.replace(/\/$/,''))))
-    throw new Error('Invalid pack.toml list: '+key);
-  return rows;
-}
-
-function matches(name,rule) {
-  return rule.endsWith('/') ? name.startsWith(rule) : name === rule;
-}
+import {matches,packPaths,validPath} from '../../../_shared/pack-paths.mjs';
 
 export function pack(options) {
   const {destination,archive}=createPack(options);
@@ -50,9 +36,7 @@ export function createPack({tag,development=false,output,cwd=process.cwd()},revi
       throw new Error('The release packer has local changes. Use a clean swban checkout or run swban deploy/release/pack/dev.');
   }
   const manifest = parseToml((development ? fs.readFileSync(path.join(root,'pack.toml')) : git(['show',commit+':pack.toml'])).toString());
-  const include = paths(manifest,'include').concat(development ? paths(manifest,'development_include') : []);
-  const exclude = development ? [] : paths(manifest,'release_exclude');
-  const selected = name => include.some(rule=>matches(name,rule)) && !exclude.some(rule=>matches(name,rule));
+  const {include,selected}=packPaths(manifest,development);
   const outputName = path.relative(root,destination).split(path.sep).join('/');
   if (development && selected(outputName)) throw new Error('Choose an output outside the selected package paths.');
   const files = new Map();

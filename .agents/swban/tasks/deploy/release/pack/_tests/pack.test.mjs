@@ -56,9 +56,9 @@ test('starter selection uses the tagged tree or the current working files',t => 
     assert.equal(exists('module/theme.toml'),development);
     assert.equal(exists('.agents/swban/tasks/dev/test/entry.mjs'),development);
     for (const lang of ['en','zh']) {
-      const help = fs.readFileSync(path.join(out,'.agents/swban/tasks/help/help.'+lang+'.txt'),'utf8');
-      assert.equal(help.includes('swban dev  #'),development);
-      assert.match(help,/swban server  #/);
+      const name = '.agents/swban/tasks/help/help.'+lang+'.txt';
+      const source = development ? fs.readFileSync(path.join(cwd,name)) : git(['show',tag+':'+name]);
+      assert.deepEqual(fs.readFileSync(path.join(out,name)),source);
     }
     assert.equal(exists('assets/新.txt'),development);
     assert.equal(exists('assets/tests/case.txt'),development);

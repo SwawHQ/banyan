@@ -22,16 +22,6 @@ export function prepareStarter(files,edition,development) {
     if (!header) throw new Error('Missing front matter in '+home);
     write(home,header[0].replace(/^description:.*$/m,'description: '+welcome)+'\n\n'+welcome);
   }
-  for (const language of ['en','zh']) {
-    const name = '.agents/swban/tasks/help/help.'+language+'.txt';
-    if (files.has(name)) {
-      const text = read(name).split('\n').filter(line => {
-        const command = line.match(/^swban (dev(?:\/[^\s]+)?)\s/);
-        return !command || files.has('.agents/swban/tasks/'+command[1]+'/entry.mjs');
-      }).join('\n');
-      write(name,text);
-    }
-  }
   write('README.md',[
     '# Banyan starter · '+edition,'',
     'Run these commands from the site root. On Linux or macOS use `sh ./swban`.','',
