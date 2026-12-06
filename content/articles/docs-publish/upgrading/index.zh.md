@@ -1,26 +1,23 @@
 ---
 title: 07 怎么更新 Banyan？
 date: 2026-11-17
-lastmod: 2026-11-24
+lastmod: 2026-12-05
 url: p/upgrading/
 description: 选择目标版本，保留站点定制并更新主题和 Skill。
 ---
 
 ## 更新步骤
 
-升级前保留本站文件与主题定制，在[版本说明](/zh/articles/changelog/)中选择目标版本。Skill 与主题使用配套版本；完整源码包的本地 `replace` 会优先于远程 Module 版本。
+在[项目 Releases](https://github.com/SwawHQ/banyan/releases)选择目标版本，将 `banyan-starter-vX.Y.Z.zip` 解压到旧站仓库之外的目录（推荐系统临时目录下的 `swaw/banyan/upgrade/starter-vX.Y.Z/`；按需克隆的官方仓库和预览输出分别推荐放在同目录的 `official/` 与 `preview/`）。升级前先确认并记录实际使用的参考包目录及拉取的 `module/` 位置。在参考包根目录运行：
 
-```powershell
-swban upgrade/version/current  #查看当前版本与比对起点
-swban help upgrade/git         #查看比较官方版本与保留本站定制的步骤
+```text
+swban help/zh upgrade                    #查看分阶段升级原则与步骤列表
+swban upgrade/guide                      #一次性通读全部升级步骤说明
+swban upgrade/step00_preflight "<旧站目录>"  #升级前适用性检查
 ```
 
-按 `module/archetypes/` 的差异检查各语言内容及上级 `cascade`。升级部署设置时，比对参考站的 `assets/deploy/settings.toml`，保留本站取值。
-
-若本站覆盖了 Module 文件，例如 `layouts/page-search.html`，比对上游对应文件的新旧版本，将所需改动合入本站副本。遇到改名或删除时也要检查旧路径。
-
-按[版本维护说明](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/upgrade.md#change-the-version)更新 Skill、主题和受影响的站点文件。
+按 `step00` 至 `step18` 依次推进：先做风险评估、确认 Git 基线和升级分支，再分别对齐配套工具与 Skill、`go.mod` 与 `hugo.toml`、以及 `i18n/` 界面字典，然后核对站点根页、栏目、文章、多维分类、首页入口、其余默认入口、页面布局与短代码，最后对齐品牌资源、交付开关、重定向、外部资源声明与清单外定制项。保留旧发布网址、语言与有效定制，每阶段核对差异后提交。
 
 ## 检查结果
 
-检查自己的首页、栏目和文章，再按[发布站点](/zh/p/deploying/)完成构建与检查。
+在升级分支运行 `swban doctor`、`swban build` 和 `swban server`。在本地预览中抽查各语言的旧链接、图片、根入口、搜索和使用短代码的页面，按[发布站点](/zh/p/deploying/)验证交付结果。

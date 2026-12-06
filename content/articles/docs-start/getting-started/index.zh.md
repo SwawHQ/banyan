@@ -1,7 +1,7 @@
 ---
 title: 01 在本地运行站点
 date: 2026-11-06
-lastmod: 2026-11-17
+lastmod: 2026-12-05
 url: p/getting-started/
 description: 取得参考站点，准备工具并完成本地预览。
 ---
@@ -14,13 +14,13 @@ description: 取得参考站点，准备工具并完成本地预览。
 
 ## 取得站点
 
-1. 在[项目 Releases](https://github.com/SwawHQ/banyan/releases)选择版本，下载 **Source code (zip)**。
+1. 在[项目 Releases](https://github.com/SwawHQ/banyan/releases)选择版本，下载参考站 `banyan-starter-vX.Y.Z.zip`。
 2. 完整解压到自己的站点目录。保留站点配置、`go.mod`、`go.sum`、根目录启动文件 `swban` 和 `swban.cmd`、`.agents/swban/` 和 `.agents/skills/swaw-banyan/`。
 3. 在包含 `hugo.toml` 的目录打开终端；Windows 使用 PowerShell。后面的命令都从这里运行。
 
-`swban server` 和 `swban build` 使用 `go.mod` 固定的主题版本。只使用已发布主题的新站点可以移除 `module/` 和 `hugo.work`。如果要修改主题源码，保留这两项并按[本地开发](/zh/p/local-development/)操作。
+`swban server` 和 `swban build` 使用 `go.mod` 固定的主题版本。修改主题源码时，使用完整仓库并按[本地开发](/zh/p/local-development/)操作。
 
-完整源码包提供根目录入口：Windows 用 `.\swban.cmd`，Linux 和 macOS 用 `sh ./swban`。例如，启动预览分别运行 `.\swban.cmd server` 或 `sh ./swban server`。
+参考包提供根目录入口：Windows 用 `.\swban.cmd`，Linux 和 macOS 用 `sh ./swban`。例如，启动预览分别运行 `.\swban.cmd server` 或 `sh ./swban server`。
 
 为简化后续命令，在当前终端定义 `swban` 简称。Windows（PowerShell）：
 
@@ -44,7 +44,7 @@ swban base/packages/ensure  #准备 Skill 核心依赖
 swban doctor               #检查工具、主题和 Skill
 ```
 
-已有 Hugo 站点不要用参考站点整体覆盖。按 Skill 的[接入说明](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/install.md#add-the-module)添加主题，并合并缺少的配置、页面与资源。
+已有站点请单独解压参考包，从包根目录运行 `swban help/zh upgrade`，按[更新步骤](/zh/p/upgrading/)在旧站分支上分阶段迁移。
 
 ## 本地预览
 

@@ -17,3 +17,4 @@
 9. 项目对话和文档优先使用[项目术语表](content/articles/docs-reference/glossary/index.zh.md)中的名称；功能改变术语含义时，同步更新定义。
 10. 新增、改名或移除页面布局、公共短代码，或改变站长编写页面和 `_map.toml` 的方式时，在同一次修订中更新 `module/archetypes/` 下的对应原型。
 11. 开发和审查未发布的 Module 时，用 `swban dev` 预览，用 `swban dev/build` 构建验收。根目录 `go.mod` 固定已发布版本，由发布流程更新。
+12. 验收修订时，检查 pack.toml 和 .agents\swban\tasks\deploy\release 对应逻辑以及 .agents\swban\tasks\upgrade 中对应步骤是否需要调整

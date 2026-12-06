@@ -16,11 +16,9 @@ installation before downloading a verified official archive. Keep each platform'
 
 ## Start from the reference site
 
-For a new site, clone or extract the complete Banyan repository. Use its root as
-your site, then replace its site information, content and identity images.
-Keep `go.mod` and `go.sum`. Use `swban server` to preview and `swban build` to build with the pinned Module. A new site that uses the published theme can remove `module/` and `hugo.work`. Keep both in a Banyan theme checkout for `swban dev` and `swban dev/build`.
-Upgrade the Module or theme code separately; review root-file differences
-between your starting version and the target version before changing site files.
+Download the target `banyan-starter-vX.Y.Z.zip` from the [project release](https://github.com/SwawHQ/banyan/releases) and extract it as the new site. Set the public URL in `hugo.toml`, the site's module name in `go.mod` and the welcome page in `content/home/`. Use `swban server` to preview and `swban build` to build with the pinned Module.
+
+For existing Markdown content or a site on another theme, extract the target starter into a separate directory. Use its Skill and run `swban help upgrade` to follow `step00` through `step18`. Preserve the existing repository and its history.
 
 Review these site-owned files when adapting an existing site:
 
@@ -81,14 +79,13 @@ Ordinary commands do not check theme pairing. Doctor reports `matched` or
 | `mismatch` | Use the Skill matching the theme, or perform the authorized theme upgrade. |
 | `unverified` | Inspect the local replacement or theme metadata before version-specific changes. |
 
-For source provenance, upgrades and local replacements, read
-[Version changes and local Module tests](upgrade.md).
+For upgrades, run `swban help upgrade` and follow `step00` through `step18`. To identify the official base of a customized Module, run `swban upgrade/version/current "<site>"`.
 
 ## Add the Module
 
-From the target project tag, copy `swban`, `swban.cmd`, `.agents/swban/` and
+From the target starter, copy `swban`, `swban.cmd`, `.agents/swban/` and
 `.agents/skills/swaw-banyan/` into the existing site at the same paths. Merge
-the tag’s swban line-ending rules into the site’s `.gitattributes`.
+the starter’s swban line-ending rules into the site’s `.gitattributes`.
 From the site root, run `swban base/hugo version` to prepare the tools.
 
 If the site has no `go.mod`, initialize its own module identity first:
@@ -116,7 +113,7 @@ If upgrading a vendored site, regenerate its vendor tree with
 
 ## Configure the site
 
-A new site copied from the reference repository already has its configuration.
+A new site created from the starter already has its configuration.
 Replace its identity, languages and content. When adapting an existing site,
 read [Site configuration](site-configuration.md) for the root configuration,
 internal pages and language setup. Choose page layouts from

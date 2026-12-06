@@ -30,7 +30,7 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
 
 ## Quick Start (AI Agent Friendly)
 
-1. Download **Source code (zip)** from the [latest stable release](https://github.com/SwawHQ/banyan/releases/latest) and extract it as your site directory.
+1. Download the `banyan-starter-vX.Y.Z.zip` attachment from the [latest stable release](https://github.com/SwawHQ/banyan/releases/latest) and extract it as your site directory.
 
 2. Start a local preview from the site root (supports Windows x64, Linux x64, and macOS x64/ARM64):
 
@@ -65,18 +65,7 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
    content/                     #Site pages
    ```
 
-   Remove or replace these example and theme-source paths as needed:
-   ```text
-   module/                         #Theme source, optional with the published Module
-   hugo.work                       #Local theme workspace, optional with the published Module
-   content/articles/changelog/     #Banyan release notes
-   content/articles/docs-*/        #Banyan documentation
-   content/articles/product-info/  #Example product info
-   content/products/               #Example product categories and references
-   content/products-all/           #Example product list
-   ```
-
-   If you remove the documentation or release notes, update the corresponding links on Home and Powered by, then update your site title, domain, icons, and content.
+   Set your domain in `hugo.toml` and your module name in `go.mod`. Update the site title, icons and welcome page.
 
 4. Deploy:
 
@@ -109,12 +98,8 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
 
 ## Upgrade an Existing Site
 
-1. Check the [Changelog (Chinese)](https://banyan.swaw.com/zh/articles/changelog/) and pick a target version.
-2. Open the site root in your AI Agent and prompt:
-
-   ```text
-   Use .agents/skills/swaw-banyan. First read help upgrade/git through the root launcher (.\swban.cmd on Windows; sh ./swban on Linux/macOS), then upgrade this site to the latest official Banyan release. Preserve this site's content, URLs, and customizations. Report any unclear changes and wait for confirmation before applying them.
-   ```
+1. Extract the target `banyan-starter-vX.Y.Z.zip` outside the existing repository (preferably under `<temp>/swaw/banyan/upgrade/starter-vX.Y.Z/`).
+2. From the starter root, run `swban help upgrade` or `swban upgrade/guide`, report the starter and fetched `module/` paths, then start with `swban upgrade/step00_preflight "<site>"`. Use the starter’s Swaw Banyan Skill and follow `step00` through `step18` on an upgrade branch in the existing site, reviewing each changed stage before committing it.
 
 ## Develop the Banyan Theme
 

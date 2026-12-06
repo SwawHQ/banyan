@@ -3,9 +3,10 @@ title: 未发布
 url: p/unreleased/
 description: 记录 Banyan 下一版本的改动。
 date: 2026-11-22
-lastmod: 2026-12-03
+lastmod: 2026-12-05
 ---
 
+- 将目标参考包放在旧站目录外，再运行 `swban help/zh upgrade` 或 `swban upgrade/guide`，按 `step00` 至 `step18` 分阶段升级站点。预检和工具检查支持用 `--baseline` 与旧版官方源码比对任务。预检会识别预发布版本降级。配置步骤会取得参考包固定版本的 Module，并与旧站 go.mod 中的声明比对。升级检查遵循停用语言配置，并标出需由 Hugo 核对的 ignoreFiles 正则；交付验收会提示比对本站的 policy.toml。布局检查支持 YAML、TOML 和 JSON 页面元数据。清单外定制检查列出 `.agents/` 下的独立工具。预检区分本地目录替换与带版本的 Module 替换。正文和字典检查跳过停用语言，正文扫描按启用语言选择目录；页面和模板挂载到同一目标路径时，各自按挂载顺序确定来源，短代码扫描中断时报告原稿行号。正文挂载可设置 `disableWatch`；带文件筛选规则的挂载单列核对。升级检查识别 `.md`、`.mdown` 和 `.markdown` 页面、单文件内容挂载和自定义模板挂载。短代码的语言及输出格式变体会列出实际模板路径。页内短代码（`.inline`）列为待核对项。短代码检查仅扫描正文，优先识别站点覆盖，并区分 Hugo 内置短代码，支持带百分号和大于号的参数，也会识别 Markdown 代码块和行内代码中未转义的调用。预检、布局和短代码检查支持重复使用 `--content` 指定原稿目录。
 - 升级时，从同一项目标签复制根目录启动文件、`.agents/swban/` 和 Banyan Skill。
 - 运行 `swban deploy/release` 在发布项目标签前生成参考站 ZIP。发布和补包使用目标 Git 工作区自带的 swban。
 - 参考站使用 UTC 解释未标时区的日期和归档边界。

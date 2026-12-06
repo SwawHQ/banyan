@@ -21,7 +21,9 @@ swban server              #预览站点并建立搜索索引
 swban server/lan          #允许局域网预览
 swban build               #构建站点和搜索索引
 swban doctor [目录]       #检查工具和站点主题
-swban help upgrade/git    #查看版本比对与升级步骤
+swban help/zh upgrade              #查看分阶段升级流程（step00 至 step18）
+swban upgrade/guide                #一次性通读全部升级步骤说明
+swban upgrade/step00_preflight <目录>  #从目标参考包做升级前适用性检查
 swban help                #查看常用命令
 swban help/zh 1           #查看一级分类
 swban help/zh check 2     #查看 check 下两层命令
@@ -43,7 +45,7 @@ swban <command>/help      #查看入口说明，包括原生工具入口
 | 任务 | 参考文档 |
 | --- | --- |
 | 安装站点或接入 Module | [安装说明](references/install.md) |
-| 升级、降级或测试本地 Module | [版本维护](references/upgrade.md) |
+| 迁移或升级已有站点 | 运行 `swban help/zh upgrade` 或 `swban upgrade/guide`，按 `step00` 至 `step18` 推进 |
 | 修改根配置、语言或内部页面 | [站点配置](references/site-configuration.md) |
 | 在页面中使用风场或自定义艺术效果 | [页面风场](references/home-art.md) |
 | 配置图片墙、封面和滚动方式 | [图片墙](references/content.md#image-walls) |

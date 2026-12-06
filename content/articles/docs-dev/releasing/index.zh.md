@@ -1,7 +1,7 @@
 ---
 title: 发布：主题版本
 date: 2026-11-06
-lastmod: 2026-11-14
+lastmod: 2026-12-05
 url: p/releasing/
 description: 整理版本说明，依次发布 Go Module 和项目标签，并发布 GitHub Release。
 ---
@@ -21,7 +21,7 @@ description: 整理版本说明，依次发布 Go Module 和项目标签，并�
 
 ## 发布主题版本
 
-先把参考站作为升级站点，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。用 `swban dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 Banyan 发布分支。在发布仓库的根目录或子目录调用该工作区自带的 swban，使用不带前缀 v 的版本号。
+在待发布工作区运行 `swban deploy/release/pack/dev`，将生成的开发包解压到参考站仓库之外的独立目录。从解压目录运行升级步骤，以参考站为旧站，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。回到待发布工作区，用 `swban dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 Banyan 发布分支。在发布仓库的根目录或子目录调用该工作区自带的 swban，使用不带前缀 v 的版本号。
 
 ```text
 swban deploy/release 0.1.0 --check  #查看分支、待更新文件和标签计划
@@ -66,10 +66,8 @@ ghbw.cmd auth login --web      #登录 GitHub
 使用已发布的项目标签创建 Release：
 
 ```text
-ghbw.cmd release create v0.1.0 --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #链接发布说明
+ghbw.cmd release create v0.1.0 temp_workspace/banyan-starter-v0.1.0.zip --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #发布参考包及说明
 ```
-
-需要附件时，追加参考站 ZIP 路径。`--verify-tag` 防止命令隐式新建标签。
 
 ## 版本显示
 

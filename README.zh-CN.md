@@ -30,7 +30,7 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
 
 ## 快速开始（可交由 AI Agent 协助）
 
-1. 从[最新正式版本](https://github.com/SwawHQ/banyan/releases/latest)下载 **Source code (zip)**，解压作为站点目录。
+1. 从[最新正式版本](https://github.com/SwawHQ/banyan/releases/latest)下载参考站 `banyan-starter-vX.Y.Z.zip`，解压作为站点目录。
 
 2. 在站点根目录启动本地预览（支持 Windows x64、Linux x64、macOS x64/ARM64）：
 
@@ -65,18 +65,7 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
    content/                     #站点页面内容
    ```
 
-   以下示例与主题源码目录可按需移除或替换：
-   ```text
-   module/                         #主题源码，使用正式 Module 时可移除
-   hugo.work                       #本地主题 workspace，使用正式 Module 时可移除
-   content/articles/changelog/     #Banyan 变更记录
-   content/articles/docs-*/        #Banyan 文档
-   content/articles/product-info/  #示例产品说明
-   content/products/               #示例产品分类与引用
-   content/products-all/           #示例产品列表
-   ```
-
-   移除文档或变更记录后，同步更新首页与 Powered by 页面的对应链接，再修改站点名称、域名、图标和文章内容。
+   在 `hugo.toml` 设置本站域名，在 `go.mod` 设置本站的模块名，再修改站名、图标和欢迎页。
 
 4. 部署上线：
 
@@ -109,12 +98,8 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
 
 ## 升级已有站点
 
-1. 查看 [Changelog](https://banyan.swaw.com/zh/articles/changelog/) 确认目标版本。
-2. 用 AI Agent 打开站点根目录，输入：
-
-   ```text
-   使用 .agents/skills/swaw-banyan，先通过根目录入口（Windows 用 .\swban.cmd；Linux/macOS 用 sh ./swban）运行 help upgrade/git 查看升级步骤，再将当前站点升级到 Banyan 官方最新发布版。保留本站内容、URL 和自定义项；遇到需要确认的改动先报告再执行。
-   ```
+1. 将目标版本的 `banyan-starter-vX.Y.Z.zip` 解压到旧站仓库以外的目录（推荐放在 `<系统临时目录>/swaw/banyan/upgrade/starter-vX.Y.Z/`）。
+2. 在参考包根目录运行 `swban help/zh upgrade` 或 `swban upgrade/guide`，向用户报告参考包和拉取的 `module/` 目录位置，再从 `swban upgrade/step00_preflight "<旧站目录>"` 开始。使用包内的 Swaw Banyan Skill，在旧站的升级分支上按 `step00` 至 `step18` 逐阶段核对并提交改动。
 
 ## 开发 Banyan 主题
 

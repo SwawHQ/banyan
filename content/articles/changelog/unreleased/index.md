@@ -3,9 +3,10 @@ title: Unreleased
 url: p/unreleased/
 description: Changes for the next Banyan release.
 date: 2026-11-22
-lastmod: 2026-12-03
+lastmod: 2026-12-05
 ---
 
+- Run `swban help upgrade` or `swban upgrade/guide` from a target starter outside the old site to follow `step00` through `step18`. Preflight and tool checks accept `--baseline` to compare tasks with the old official source. Preflight detects prerelease downgrades. The configuration step resolves the starter Module pin and compares it with the site’s go.mod requirement. Upgrade checks honor disabled language settings and flag ignoreFiles expressions that require Hugo evaluation. The delivery guide covers site policy.toml overrides. Layout checks read YAML, TOML and JSON front matter. The custom inventory lists independent tools under `.agents/`. Preflight distinguishes local directory replacements from versioned Module replacements. Content and dictionary checks skip disabled languages. Content scans use the directories of enabled languages for page discovery. Page and template checks follow mount order when files share a target path. Interrupted shortcode scans report the source line. Content scans accept `disableWatch` and flag filtered mounts for separate review. Upgrade checks include `.md`, `.mdown` and `.markdown` pages, single-file content mounts and custom template mounts. Shortcode reports list the template paths for language and output format variants. Inline shortcodes (`.inline`) are flagged for review. Shortcode checks scan the page body, recognize site overrides and Hugo built-ins, accept percent and greater-than signs in arguments, and detect unescaped calls in Markdown code blocks and inline code. Repeat `--content` during preflight, layout and shortcode checks to select the original Markdown directories.
 - When upgrading, copy the root launchers, `.agents/swban/` and the Banyan Skill from the same project tag.
 - Run `swban deploy/release` to generate the starter ZIP before publishing the project tag. Use swban from the target Git worktree for releases and tagged ZIPs.
 - The reference site uses UTC for dates and archive boundaries without an explicit time zone.
