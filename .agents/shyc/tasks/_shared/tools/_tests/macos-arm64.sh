@@ -34,9 +34,9 @@ SHYC_TEST_DEV=1 "$node" --test "$skill"/tasks/_shared/tools/_tests/linux*.test.m
 sh shyc base/node/ensure --force
 sh shyc base/node/npm --version
 sh shyc base/packages/ensure
-sh shyc doctor
+HUGO_MODULE_WORKSPACE=hugo.work sh shyc doctor
 output=${RUNNER_TEMP:?}/shycomet-macos-arm64-output
-sh shyc build --destination "$output"
-sh shyc build --destination "$output"
+sh shyc dev/build --destination "$output"
+sh shyc dev/build --destination "$output"
 sh shyc check/csp "$output"
 sh shyc check/delivery "$output"
