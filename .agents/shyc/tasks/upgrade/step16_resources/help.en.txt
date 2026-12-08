@@ -1,0 +1,8 @@
+shyc upgrade/step16_resources  #Ensure assets/deploy/external-resources.toml declarations
+
+Target state:
+- Match the starter format for assets/deploy/external-resources.toml and preserve all required external resource entries and checksums.
+- Check each destination path and source URL. To verify a download, run shyc sync/resources --force <id> from the root of a separate temporary site copy and inspect the file written there.
+- If the site declares no external resources, continue to the next step.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

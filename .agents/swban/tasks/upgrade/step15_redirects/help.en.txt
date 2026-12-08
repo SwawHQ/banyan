@@ -1,8 +1,0 @@
-swban upgrade/step15_redirects  #Ensure assets/deploy/redirects.toml URL redirect rules
-
-Target state:
-- Match the starter format for assets/deploy/redirects.toml and keep existing site redirects in declaration order.
-- Add all changed public URLs recorded during migration so old links remain valid.
-- Check rule ordering and status codes to prevent conflicts or loops; if the site needs no redirects, continue to the next step.
-
-List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

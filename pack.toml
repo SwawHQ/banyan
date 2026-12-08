@@ -1,10 +1,10 @@
-# Banyan 参考站打包规则
+# ShyComet 参考站打包规则
 # 路径相对仓库根目录。开发包同时收录工作区内未被 Git 忽略的新文件。
 # 包内 README 和欢迎页正文由打包命令生成。
 
 include = [
-  ".agents/skills/swaw-banyan/",
-  ".agents/swban/",
+  ".agents/skills/shycomet-helper/",
+  ".agents/shyc/",
 
   "assets/deploy/",
   "assets/site/apple-touch-icon.png",
@@ -32,13 +32,13 @@ include = [
   "go.sum",
   "hugo.toml",
   "LICENSE",
-  "swban",
-  "swban.cmd",
+  "shyc",
+  "shyc.cmd",
 ]
 
 # 正式包省去本地 Module 的开发命令和源码仓库测试。
 release_exclude = [
-  ".agents/swban/tasks/dev/",
+  ".agents/shyc/tasks/dev/",
 ]
 
 # 开发包在 include 基础上加入以下路径。

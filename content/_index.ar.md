@@ -1,6 +1,6 @@
 ---
-title: Banyan
-description: موقع مرجعي بسيط لقالب Banyan المبني على Hugo، مع عرض للغة العربية.
+title: ShyComet
+description: موقع مرجعي بسيط لقالب ShyComet المبني على Hugo، مع عرض للغة العربية.
 layout: page-root-navigation
 
 cascade:
@@ -16,5 +16,5 @@ params:
   #     height: 125        #رقم أو auto؛ بُعد تلقائي واحد يحفظ النسبة الأصلية. لا يمكن أن يكون كلاهما auto.
   #   details: title       #title: العنوان يفتح التفاصيل؛ overlay: نقاط داخل الصورة؛ overlay-hover: عند المرور، ودائماً عند اللمس.
   #   scroll: horizontal   #horizontal: تمرير أفقي؛ vertical: تمرير رأسي.
-  browser_title: Banyan — قالب بسيط للنشر باستخدام Hugo
+  browser_title: ShyComet — قالب بسيط للنشر باستخدام Hugo
 ---

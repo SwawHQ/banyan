@@ -40,8 +40,8 @@ async function startPrefetch() {
 
     function publishState() {
         root.dataset.prefetchBackend = state.backend;
-        window.banyanPrefetchState = { ...state };
-        window.dispatchEvent(new CustomEvent('banyan:prefetch-state', { detail: { ...state } }));
+        window.shycometPrefetchState = { ...state };
+        window.dispatchEvent(new CustomEvent('shycomet:prefetch-state', { detail: { ...state } }));
     }
 
     function normalizeForCurrentPage(rawUrl) {

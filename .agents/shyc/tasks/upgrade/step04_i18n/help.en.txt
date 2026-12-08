@@ -1,0 +1,11 @@
+shyc upgrade/step04_i18n <site>  #Ensure i18n interface dictionaries for enabled languages
+
+Run this step from the target starter to compare i18n/ dictionaries for enabled languages in hugo.toml.
+
+Target state:
+- Maintain i18n/<lang>.toml for each enabled language using one key = "text" entry per line.
+- Include all required keys from the starter's i18n/en.toml, ordered like the starter for clean comparison.
+- Check mounted dictionaries and existing translations first. Keep valid custom keys, fill confirmed gaps from the starter, and review untranslated entries with the user.
+- Convert non-Hugo or YAML/JSON dictionaries to TOML; confirm conflicts or unclear keys with the user.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

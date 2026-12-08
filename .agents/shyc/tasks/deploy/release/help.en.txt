@@ -1,0 +1,1 @@
+shyc deploy/release <version> [--check]  #Publish tags and build the starter ZIP

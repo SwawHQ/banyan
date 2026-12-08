@@ -1,3 +1,0 @@
-swban help/en check/html  #Published HTML checks
-
-Choose a child command:

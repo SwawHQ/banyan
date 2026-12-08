@@ -1,3 +1,0 @@
-swban report/size/assets [dir]  #全部文件数量与体积
-
-默认目录：public。

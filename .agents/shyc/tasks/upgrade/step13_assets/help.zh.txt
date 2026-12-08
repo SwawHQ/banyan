@@ -1,0 +1,8 @@
+shyc upgrade/step13_assets  #确保 assets/site 品牌资源、配色与自定义覆盖
+
+期望终态：
+- 沿用本站已有图标和品牌资源，按启用功能补齐缺失文件（至少含 favicon.ico 或 favicon.link.*、apple-touch-icon.png；启用应用清单时补齐 pwa-192.png、pwa-256.png、pwa-512.png）。
+- 核对 hugo.toml 中 params.appearance.palette 指向的配色文件、自定义 robots.txt.tmpl 及首页风场等艺术资源。
+- 检查除 assets/site/ 与 assets/deploy/ 外的自定义覆盖文件（如自定义 CSS、JS 或 layouts/），确认与目标 Module 兼容。
+
+完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

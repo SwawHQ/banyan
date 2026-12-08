@@ -1,3 +1,0 @@
-swban check/html/breadcrumb [dir]  #面包屑数据与标记
-
-默认目录：public。

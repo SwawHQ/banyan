@@ -1,3 +1,0 @@
-swban check/llms [dir]  #llms.txt links and sitemap coverage
-
-Default directory: public.

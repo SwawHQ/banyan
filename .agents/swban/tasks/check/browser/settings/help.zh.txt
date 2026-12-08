@@ -1,3 +1,0 @@
-swban help/zh check/browser/settings  #设置和历史检查
-
-选择子命令：

@@ -1,0 +1,3 @@
+shyc help/en check/http  #HTTP response checks
+
+Choose a child command:

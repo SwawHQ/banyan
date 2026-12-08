@@ -121,7 +121,7 @@ document.addEventListener('keydown', event => {
         event.preventDefault(); results.querySelector('a')?.focus();
     }
 });
-const queryKey = 'banyan:search:' + location.pathname;
+const queryKey = 'shycomet:search:' + location.pathname;
 window.addEventListener('pagehide', () => {
     try {
         const query = input.value.trim();

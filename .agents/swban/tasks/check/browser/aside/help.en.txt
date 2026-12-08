@@ -1,3 +1,0 @@
-swban help/en check/browser/aside  #Document aside checks
-
-Choose a child command:

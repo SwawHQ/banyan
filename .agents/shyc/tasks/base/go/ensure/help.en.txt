@@ -1,0 +1,3 @@
+shyc base/go/ensure [--force]  #Prepare Go SDK
+
+  --force  Install the pinned portable tool

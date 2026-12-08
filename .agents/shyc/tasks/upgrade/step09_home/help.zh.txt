@@ -1,0 +1,8 @@
+shyc upgrade/step09_home  #确保 content/home/ 首页入口（文字、风场或自定义短代码）
+
+期望终态：
+- content/home/ 在每种启用语言下都有对应页面，使用 layout: page-content-only、url: home/，并配置根入口标题（linkTitle）、排序权重（weight）与品牌图标（params.icon）。
+- 按本站需要选择普通 Markdown 文字首页、内置 art-wind 风场（承担整页一级标题时设置 page_heading: true），或通过自定义短代码呈现站点专属首页与艺术效果。
+- 若首页包含风场 signals、自定义短代码或导览链接，确认目标网址指向当前站点的真实栏目、文章或外部地址，各语言链接前缀一致。
+
+完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

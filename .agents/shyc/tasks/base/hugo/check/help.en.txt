@@ -1,0 +1,1 @@
+shyc base/hugo/check  #Check selected Hugo

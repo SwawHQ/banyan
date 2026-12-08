@@ -1,1 +1,0 @@
-swban base/bun/check  #检查所选 Bun

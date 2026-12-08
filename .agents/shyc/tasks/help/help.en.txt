@@ -1,0 +1,56 @@
+shyc help [depth|path [depth]]  #Common commands and help
+
+shyc help                  #List common commands and descriptions
+shyc server/help           #Show server options and defaults
+shyc base/hugo/help        #Show wrapper help. Use shyc base/hugo --help for Hugo's own help
+shyc help 1                #List top-level commands (/ marks categories; other paths are executable)
+shyc help 2                #List commands and categories through level 2; higher numbers are supported
+shyc help check 2          #List commands and categories two levels below check
+shyc help check/browser 3  #List commands and categories three levels below check/browser
+
+Site development and builds:
+shyc server                         #Preview the site and index search
+shyc server/lan                     #Allow LAN previews
+shyc server/pagefind.off            #Skip search indexing
+shyc build                          #Build the site and search index
+shyc build --destination ./preview  #Build into a specified directory
+
+The dev commands use the local Module in a source checkout or development starter. The release starter omits these tools. Use shyc server to preview and shyc build to build.
+shyc dev                            #Start the server with the local Module
+shyc dev/lan                        #Preview the local Module on the LAN
+shyc dev/build                      #Build with the local Module
+
+Tools:
+shyc base/hugo/ensure            #Prepare Hugo
+shyc base/pagefind/ensure        #Prepare Pagefind extended
+shyc base/go/ensure              #Prepare Go
+shyc base/git/ensure             #Prepare Git
+shyc base/gh/ensure              #Prepare gh (GitHub CLI)
+shyc base/node/ensure            #Prepare Node/npm
+shyc base/bun/ensure             #Prepare optional Bun
+shyc base/browser/ensure         #Prepare Playwright/Chromium
+shyc base/<tool> [arguments...]  #Run bun/node/git/gh/go/hugo
+
+Cloud tools: https://github.com/SwawHQ/swaw-clouds
+
+Checks:
+shyc doctor [directory]        #Check tools and the site theme
+shyc check/delivery [dir]      #Check delivery output and fingerprint paths
+shyc check/csp [dir]           #Check CSP and inline hashes
+shyc check/browser/site [dir]  #Run browser checks
+shyc report/size/html [dir]    #Report page size and size on first load
+shyc sync/resources [--force] [id...]  #Download resources, use --force to replace files
+
+Upgrade an existing site from the target starter:
+shyc help/en upgrade                  #Review upgrade rules and stage list
+shyc upgrade/guide                    #Print the full stage-by-stage guide
+shyc upgrade/step00_preflight <site>  #Pre-upgrade compatibility and adaptation assessment
+shyc upgrade/step01_repo <site>       #Inspect Git baseline and prepare branch
+
+Theme developers:
+shyc deploy/release/pack/help                                 #Build the starter ZIP
+shyc deploy/release <version> [--check]                       #Publish tags and build the starter ZIP
+shyc deploy/release/tag/module <version> [--check]            #Publish the Module tag
+shyc deploy/release/tag/project <version> [--check]           #Verify the Module and publish the project tag
+shyc base/gh auth login --web                                 #Sign in to GitHub
+shyc base/gh release create <tag> temp_workspace/shycomet-starter-<tag>.zip --verify-tag --notes <URL>  #Publish the starter ZIP and release notes

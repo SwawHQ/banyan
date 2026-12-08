@@ -1,10 +1,10 @@
-# Swaw Banyan
+# ShyComet
 
 [English](README.md) · 简体中文
 
 **Finder 风格的 Hugo 建站模板，用米勒列与多维分类组织知识库、文档与目录。**
 
-像榕树一样多维分枝、一文多归；零前端框架，纯静态输出，并随包提供 AI Agent 运维工具链。
+一篇文章可以归入多个栏目。零前端框架，纯静态输出，并随包提供 AI Agent 运维工具链。
 
 [参考站点与文档（banyan.swaw.com）](https://banyan.swaw.com/) ·
 [应用展示（swaw.com）](https://swaw.com/)
@@ -23,29 +23,29 @@
 - **内容发现与 AI 友好**：内置 RSS、JSON-LD 结构化数据、社交分享图、sitemap、`robots.txt` 与 `llms.txt`。
 
 ### 3. AI Agent 协同运维
-- **零环境折腾**：根目录 `swban` / `swban.cmd` 按需校验并准备跨平台本地工具（Windows x64、Linux x64、macOS x64/ARM64），无需手动安装 Hugo、Go、Node 或 Pagefind。
-- **随包 Skill**：内置 `swaw-banyan` Skill，覆盖预览、构建、CSP/交付检查、浏览器回归测试与版本升级；可另行配合 [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) 完成云端部署。
+- **零环境折腾**：根目录 `shyc` / `shyc.cmd` 按需校验并准备跨平台本地工具（Windows x64、Linux x64、macOS x64/ARM64），无需手动安装 Hugo、Go、Node 或 Pagefind。
+- **随包 Skill**：内置 `shycomet-helper` Skill，覆盖预览、构建、CSP/交付检查、浏览器回归测试与版本升级；可另行配合 [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) 完成云端部署。
 
-Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后端能力需另行接入。
+ShyComet 专注静态内容发布与边缘交付；账号、支付、评论等后端能力需另行接入。
 
 ## 快速开始（可交由 AI Agent 协助）
 
-1. 从[最新正式版本](https://github.com/SwawHQ/banyan/releases/latest)下载参考站 `banyan-starter-vX.Y.Z.zip`，解压作为站点目录。
+1. 从[最新正式版本](https://github.com/SwawHQ/shycomet/releases/latest)下载参考站 `shycomet-starter-vX.Y.Z.zip`，解压作为站点目录。
 
 2. 在站点根目录启动本地预览（支持 Windows x64、Linux x64、macOS x64/ARM64）：
 
    Windows（PowerShell）：
    ```powershell
-   .\swban.cmd server      #预览草稿并建立搜索索引
-   .\swban.cmd server/lan  #局域网设备预览
-   .\swban.cmd build       #构建正式站点与搜索索引
+   .\shyc.cmd server      #预览草稿并建立搜索索引
+   .\shyc.cmd server/lan  #局域网设备预览
+   .\shyc.cmd build       #构建正式站点与搜索索引
    ```
 
    Linux 与 macOS：
    ```sh
-   sh ./swban server      #预览草稿并建立搜索索引
-   sh ./swban server/lan  #局域网设备预览
-   sh ./swban build       #构建正式站点与搜索索引
+   sh ./shyc server      #预览草稿并建立搜索索引
+   sh ./shyc server/lan  #局域网设备预览
+   sh ./shyc build       #构建正式站点与搜索索引
    ```
 
    命令入口会按需准备本地工具。打开终端显示的网址即可预览；修改内容后重启 `server` 更新搜索索引。Linux 需具备 `sh`、基础系统工具、`curl`、`tar` 和 `sha256sum`，macOS 直接使用系统自带工具。详情见[开始使用](content/articles/docs-start/getting-started/index.zh.md)。
@@ -55,10 +55,10 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
    保留以下核心文件与目录：
    ```text
    hugo.toml                    #站点配置
-   go.mod、go.sum               #固定的 Banyan 主题版本与校验和
-   swban、swban.cmd             #站点命令入口
-   .agents/swban/                    #Banyan 命令工具
-   .agents/skills/swaw-banyan/  #随包提供的 Swaw Banyan Skill
+   go.mod、go.sum               #固定的 ShyComet 主题版本与校验和
+   shyc、shyc.cmd             #站点命令入口
+   .agents/shyc/                    #ShyComet 命令工具
+   .agents/skills/shycomet-helper/  #随包提供的 ShyComet Skill
    assets/deploy/               #部署开关、网址重定向与外部资源清单
    assets/site/                 #品牌资源
    i18n/                        #界面字典
@@ -73,20 +73,20 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
    - **Windows x64（AI Agent 协同部署）**：在站点根目录安装 [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) Skill：
 
      ```powershell
-     .\swban.cmd base/node/npx --yes skills add SwawHQ/swaw-clouds --skill swaw-clouds -y  #安装云部署 Skill
+     .\shyc.cmd base/node/npx --yes skills add SwawHQ/swaw-clouds --skill swaw-clouds -y  #安装云部署 Skill
      ```
 
      用 AI Agent 打开站点根目录，按目标平台发出指令：
 
      Cloudflare Pages：
      ```text
-     使用 .agents/skills/swaw-banyan 在本地构建并检查站点，再使用 .agents/skills/swaw-clouds 部署到 Cloudflare Pages。
+     使用 .agents/skills/shycomet-helper 在本地构建并检查站点，再使用 .agents/skills/swaw-clouds 部署到 Cloudflare Pages。
      需要授权时，运行 .\.agents\skills\swaw-clouds\swcl.cmd auth/setup，提示我在授权管理界面录入凭据。
      ```
 
      腾讯云 EdgeOne Makers：
      ```text
-     使用 .agents/skills/swaw-banyan 在本地构建并检查站点，再使用 .agents/skills/swaw-clouds 的 edgeone/cli 部署到 EdgeOne Makers。
+     使用 .agents/skills/shycomet-helper 在本地构建并检查站点，再使用 .agents/skills/swaw-clouds 的 edgeone/cli 部署到 EdgeOne Makers。
      需要授权时，运行 .\.agents\skills\swaw-clouds\swcl.cmd edgeone/cli login，引导我完成官方登录。
      ```
 
@@ -98,21 +98,21 @@ Banyan 专注静态内容发布与边缘交付；账号、支付、评论等后�
 
 ## 升级已有站点
 
-1. 将目标版本的 `banyan-starter-vX.Y.Z.zip` 解压到旧站仓库以外的目录（推荐放在 `<系统临时目录>/swaw/banyan/upgrade/starter-vX.Y.Z/`）。
-2. 在参考包根目录运行 `swban help/zh upgrade` 或 `swban upgrade/guide`，向用户报告参考包和拉取的 `module/` 目录位置，再从 `swban upgrade/step00_preflight "<旧站目录>"` 开始。使用包内的 Swaw Banyan Skill，在旧站的升级分支上按 `step00` 至 `step18` 逐阶段核对并提交改动。
+1. 将目标版本的 `shycomet-starter-vX.Y.Z.zip` 解压到旧站仓库以外的目录（推荐放在 `<系统临时目录>/swaw/shycomet/upgrade/starter-vX.Y.Z/`）。
+2. 在参考包根目录运行 `shyc help/zh upgrade` 或 `shyc upgrade/guide`，向用户报告参考包和拉取的 `module/` 目录位置，再从 `shyc upgrade/step00_preflight "<旧站目录>"` 开始。使用包内的 ShyComet Skill，在旧站的升级分支上按 `step00` 至 `step18` 逐阶段核对并提交改动。
 
-## 开发 Banyan 主题
+## 开发 ShyComet 主题
 
-在仓库中保留 `module/` 与 `hugo.work`。以下使用[本地开发指南](content/articles/docs-dev/local-development/index.zh.md)中的 `swban` 简称：
+在仓库中保留 `module/` 与 `hugo.work`。以下使用[本地开发指南](content/articles/docs-dev/local-development/index.zh.md)中的 `shyc` 简称：
 
 ```text
-swban dev        #用本地主题源码预览改动
-swban dev/build  #用本地主题源码构建站点
-swban server     #用 go.mod 固定版本预览
-swban build      #用 go.mod 固定版本构建
+shyc dev        #用本地主题源码预览改动
+shyc dev/build  #用本地主题源码构建站点
+shyc server     #用 go.mod 固定版本预览
+shyc build      #用 go.mod 固定版本构建
 ```
 
-发布前用 `swban dev/build` 验证改动。发布流程会更新 `go.mod` 中的主题版本。
+发布前用 `shyc dev/build` 验证改动。发布流程会更新 `go.mod` 中的主题版本。
 
 ## 文档索引
 

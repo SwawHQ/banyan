@@ -1,0 +1,8 @@
+shyc upgrade/step09_home  #Ensure content/home/ welcome entry (text, wind or custom shortcode)
+
+Target state:
+- Maintain content/home/ for every enabled language using layout: page-content-only, url: home/, linkTitle, weight and brand icon (params.icon).
+- Choose plain Markdown, the built-in art-wind shortcode (set page_heading: true when it provides the page's main heading), or a custom shortcode for site-specific home art and layout.
+- Verify all wind signals, custom shortcodes or home links point to valid sections, articles or external URLs with the right language prefixes.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

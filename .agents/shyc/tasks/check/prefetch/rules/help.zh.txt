@@ -1,0 +1,3 @@
+shyc check/prefetch/rules [dir]  #共享预取规则与生成头
+
+默认目录：public。

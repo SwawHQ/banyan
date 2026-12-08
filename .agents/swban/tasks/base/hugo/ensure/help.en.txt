@@ -1,3 +1,0 @@
-swban base/hugo/ensure [--force]  #Prepare Hugo Extended
-
-  --force  Install the pinned portable tool

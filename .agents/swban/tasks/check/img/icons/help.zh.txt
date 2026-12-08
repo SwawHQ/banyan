@@ -1,3 +1,0 @@
-swban check/img/icons [dir]  #图片图标引用与尺寸
-
-默认目录：public。

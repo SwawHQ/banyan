@@ -1,4 +1,4 @@
-# 运行 swban sync/resources 下载资源。加 --force 可替换已有文件。
+# 运行 shyc sync/resources 下载资源。加 --force 可替换已有文件。
 # 每个资源使用一个 [[resources]]。取消下方示例的注释并填写实际地址。
 # validators 可省略。文件必须非空，列出的规则须全部通过。
 #   json                 文件可解析为 JSON。

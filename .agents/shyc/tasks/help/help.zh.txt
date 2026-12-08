@@ -1,0 +1,56 @@
+shyc help [depth|path [depth]]  #常用命令与帮助
+
+shyc help                  #列出常用命令和说明
+shyc server/help           #查看开发服参数和默认值
+shyc base/hugo/help        #查看工具入口说明，shyc base/hugo --help 查看 Hugo 原生帮助
+shyc help 1                #列出一级命令和分类（分类以 / 结尾）
+shyc help 2                #列出前两级命令和分类
+shyc help check 2          #列出 check 下两层命令和分类
+shyc help check/browser 3  #列出 check/browser 下三层命令和分类
+
+站点开发与构建：
+shyc server                         #预览站点并建立搜索索引
+shyc server/lan                     #允许局域网预览
+shyc server/pagefind.off            #跳过搜索索引
+shyc build                          #构建站点和搜索索引
+shyc build --destination ./preview  #构建到指定目录
+
+dev 仅限源码仓库和开发包，正式包请用 shyc server 或 shyc build。
+shyc dev                            #用本地 Module 启动开发服
+shyc dev/lan                        #用本地 Module 供局域网预览
+shyc dev/build                      #用本地 Module 构建站点
+
+工具：
+shyc base/hugo/ensure       #准备 Hugo
+shyc base/pagefind/ensure   #准备 Pagefind extended
+shyc base/go/ensure         #准备 Go
+shyc base/git/ensure        #准备 Git
+shyc base/gh/ensure         #准备 gh (GitHub CLI)
+shyc base/node/ensure       #准备 Node/npm
+shyc base/bun/ensure        #准备可选 Bun
+shyc base/browser/ensure    #准备 Playwright/Chromium
+shyc base/<tool> [参数...]  #运行 bun/node/git/gh/go/hugo
+
+云工具：https://github.com/SwawHQ/swaw-clouds
+
+检测：
+shyc doctor [目录]             #检查工具和站点主题
+shyc check/delivery [dir]      #检查交付产物和指纹路径
+shyc check/csp [dir]           #检查 CSP 与内联哈希
+shyc check/browser/site [dir]  #执行浏览器检查
+shyc report/size/html [dir]    #统计页面与首次加载体积
+shyc sync/resources [--force] [id...]  #下载外部资源，覆盖已有文件需用 --force
+
+升级已有站点（从目标参考包运行）：
+shyc help/zh upgrade                  #查看分阶段升级原则与步骤列表
+shyc upgrade/guide                    #一次性通读全部分阶段升级说明
+shyc upgrade/step00_preflight <目录>  #升级前风险与改造项评估
+shyc upgrade/step01_repo <目录>       #检查旧站 Git 基线并准备升级分支
+
+主题开发者：
+shyc deploy/release/pack/help                                 #生成参考站 ZIP 包
+shyc deploy/release <版本号> [--check]                        #发布标签并生成参考站 ZIP
+shyc deploy/release/tag/module <版本号> [--check]             #发布 Module 标签
+shyc deploy/release/tag/project <版本号> [--check]            #验证正式 Module 并发布整仓标签
+shyc base/gh auth login --web                                 #登录 GitHub
+shyc base/gh release create <tag> temp_workspace/shycomet-starter-<tag>.zip --verify-tag --notes <URL>  #发布参考包及说明

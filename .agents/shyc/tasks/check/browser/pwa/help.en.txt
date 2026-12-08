@@ -1,0 +1,3 @@
+shyc help/en check/browser/pwa  #Service Worker and PWA checks
+
+Choose a child command:

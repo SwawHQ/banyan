@@ -1,3 +1,3 @@
-module github.com/SwawHQ/banyan/module
+module github.com/SwawHQ/shycomet/module
 
 go 1.18

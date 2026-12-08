@@ -1,0 +1,3 @@
+shyc base/node/ensure [--force]  #Prepare Node; portable adds npm
+
+  --force  Install the pinned portable tool

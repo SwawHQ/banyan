@@ -1,3 +1,0 @@
-swban help/zh check/browser/prose  #正文排版检查
-
-选择子命令：

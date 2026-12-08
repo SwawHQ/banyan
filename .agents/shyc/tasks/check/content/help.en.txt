@@ -1,0 +1,3 @@
+shyc help/en check/content  #Content declaration checks
+
+Choose a child command:

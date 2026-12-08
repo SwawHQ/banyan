@@ -1,0 +1,6 @@
+shyc deploy/release/tag <version> [--check]  #Publish the Module, build the site and tag the project
+shyc deploy/release/tag/module <version> [--check]   #Publish the Module tag
+shyc deploy/release/tag/project <version> [--check]  #Verify the Module and publish the project tag
+
+shyc deploy/release/tag 0.1.0 --check  #Check the version, branch and tags
+shyc deploy/release/tag 0.1.0          #Publish or resume this version

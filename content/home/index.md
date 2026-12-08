@@ -1,7 +1,7 @@
 ---
-title: Banyan
+title: ShyComet
 linkTitle: Home
-description: Explore articles, products and documentation in the Banyan wind scene.
+description: Explore articles, products and documentation in the ShyComet wind scene.
 url: home/
 layout: page-content-only
 weight: 10
@@ -38,7 +38,7 @@ params:
     },
     {
       "name": "GitHub",
-      "url": "https://github.com/SwawHQ/banyan"
+      "url": "https://github.com/SwawHQ/shycomet"
     }
   ]
 }

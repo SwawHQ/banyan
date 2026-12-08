@@ -37,4 +37,4 @@ home = ["HTML", "RSS", "LLMS"]
 
 ## 检查结果
 
-运行 `swban build`，打开订阅地址，确认文章标题和链接正确。将地址加入 RSS 阅读器，检查是否出现预期文章。搜索使用 `source: rss` 时，搜索范围也会随 RSS 条目和条数限制变化，见[搜索范围](/zh/p/search-scope/)。
+运行 `shyc build`，打开订阅地址，确认文章标题和链接正确。将地址加入 RSS 阅读器，检查是否出现预期文章。搜索使用 `source: rss` 时，搜索范围也会随 RSS 条目和条数限制变化，见[搜索范围](/zh/p/search-scope/)。

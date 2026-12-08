@@ -1,0 +1,3 @@
+shyc help/en check/browser/canvas  #Canvas and scrolling checks
+
+Choose a child command:

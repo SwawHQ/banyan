@@ -1,3 +1,0 @@
-swban check/csp [dir]  #内联哈希与生成的 CSP
-
-默认目录：public。

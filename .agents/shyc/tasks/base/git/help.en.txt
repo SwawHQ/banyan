@@ -1,0 +1,5 @@
+shyc base/git [arguments...]  #Run Git; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/git --help  #Show native Git help

@@ -1,13 +1,13 @@
-name = "banyan"
+name = "shycomet"
 version = "0.2.0"
 license = "MIT"
-licenselink = "https://github.com/SwawHQ/banyan/blob/main/module/LICENSE"
+licenselink = "https://github.com/SwawHQ/shycomet/blob/main/module/LICENSE"
 description = "A Finder-like Hugo theme."
-homepage = "https://github.com/SwawHQ/banyan/"
+homepage = "https://github.com/SwawHQ/shycomet/"
 tags = ["blog", "minimalist"]
 features = []
 min_version = "0.168.0"
 
 [author]
-  name = "Banyan maintainers"
-  homepage = "https://github.com/SwawHQ/banyan/"
+  name = "ShyComet maintainers"
+  homepage = "https://github.com/SwawHQ/shycomet/"

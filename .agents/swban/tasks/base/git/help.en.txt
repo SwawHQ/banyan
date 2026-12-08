@@ -1,5 +1,0 @@
-swban base/git [arguments...]  #Run Git; use --help for details
-
-Pass arguments to the selected tool.
-
-swban base/git --help  #Show native Git help

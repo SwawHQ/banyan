@@ -1,0 +1,4 @@
+shyc dev/test  #Run the ShyComet repository acceptance tests
+
+shyc base/browser/ensure         #Prepare Chromium
+shyc base/browser/ensure.webkit  #Prepare WebKit

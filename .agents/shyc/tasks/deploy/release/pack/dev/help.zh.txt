@@ -1,0 +1,1 @@
+shyc deploy/release/pack/dev [--output <文件.zip>]  #打包当前工作区，包含本地 Module

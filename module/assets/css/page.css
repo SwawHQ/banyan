@@ -1,5 +1,5 @@
 /* The page-style builder supplies this palette through importContext. */
-@import "banyan-palette.css";
+@import "shycomet-palette.css";
 @import "./base.css";
 @import "./icons.css";
 @import "./page-shell.css";

@@ -1,3 +1,0 @@
-swban check/html/metadata [dir]  #Page metadata and article date rows
-
-Default directory: public.

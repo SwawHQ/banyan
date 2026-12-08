@@ -1,0 +1,5 @@
+shyc base/node/npx [arguments...]  #Run npx; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/node/npx --help

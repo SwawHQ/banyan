@@ -13,7 +13,7 @@ description: 说明浏览来源、排序、章节和历史记录的重要约定�
 `from`、`sorts` 和 `anchor` 放在 URL 片段中，不进入 HTTP 或 SW 缓存地址。真实查询参数仍保留在 `?` 后。
 
 ```text
-/p/banyan/#from=products/themes&sorts=_,name-desc&anchor=installation
+/p/shycomet/#from=products/themes&sorts=_,name-desc&anchor=installation
 ```
 
 ### `from`
@@ -53,4 +53,4 @@ description: 说明浏览来源、排序、章节和历史记录的重要约定�
 | 章节定位 | `document/anchors.js`、`document/toc.js` |
 | 设置页返回与译文选择 | `pages/back.js`、`preferences/language-page.js`、`preferences/language-entry.js` |
 
-列索引与共享片段的构建入口见[面包屑模型](/zh/p/breadcrumb-models/#面包屑模型)。修改协议时，同时核对构建端、浏览器端及[导航检查](https://github.com/SwawHQ/banyan/blob/main/.agents/swban/tasks/dev/test/README.md)。
+列索引与共享片段的构建入口见[面包屑模型](/zh/p/breadcrumb-models/#面包屑模型)。修改协议时，同时核对构建端、浏览器端及[导航检查](https://github.com/SwawHQ/shycomet/blob/main/.agents/shyc/tasks/dev/test/README.md)。

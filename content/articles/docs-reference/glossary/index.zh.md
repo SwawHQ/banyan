@@ -42,8 +42,8 @@ description: 统一项目用语，快速了解页面结构、内容分类、配�
 | 多维分类 | 将同一篇文章放入多个分类路径；正文保存在文章默认归属下，其他栏目通过引用收录。 | `_map.toml`、`refs` |
 | 汇总列表 | 汇集指定栏目及其子栏目中的文章和引用，同一篇文章计入一次。 | `params.aggregate`、`page-collection-*-all` |
 | 汇总时间范围 | 按文章更新时间划分汇总内容的区间，包含起点，截止到终点之前。 | `params.time_range`、`Lastmod` |
-| 内容路径 | 页面在内容树中的逻辑位置，例如 `/articles/product-info/banyan`。 | `_map.toml` 引用路径、Hugo `.Path` |
-| 发布网址 | 用户访问页面的地址，例如 `/zh/p/banyan/`。 | `url`、`.RelPermalink` |
+| 内容路径 | 页面在内容树中的逻辑位置，例如 `/articles/product-info/shycomet`。 | `_map.toml` 引用路径、Hugo `.Path` |
+| 发布网址 | 用户访问页面的地址，例如 `/zh/p/shycomet/`。 | `url`、`.RelPermalink` |
 | 文章浏览来源 | 用户进入文章时所经的栏目路径，用于呈现该次浏览的导航。 | 网址中的 `from` |
 | 导航排序状态 | 浏览路径中各栏目及主列表各自采用的排序方式，随网址保留，不传给子栏目。 | 网址中的 `sorts` |
 | 章节锚点 | 指向正文某一标题或元素的位置标识。 | 元素 `id`、`#标题ID`、`anchor` |
@@ -58,7 +58,7 @@ description: 统一项目用语，快速了解页面结构、内容分类、配�
 | 术语 | 含义 | 对应标识 |
 | --- | --- | --- |
 | 站点层 | 项目中维护网站内容、配置、品牌资源和界面字典的部分。 | 根目录的 `content/`、`hugo.toml`、`assets/site/`、`i18n/` |
-| Banyan 主题 | 提供与页面布局同名的原型、页面模板、脚本、配色、图标库及应用清单和爬虫模板的 Hugo Module，开发时简称 Module。 | `module/`、`github.com/SwawHQ/banyan/module` |
+| ShyComet 主题 | 提供与页面布局同名的原型、页面模板、脚本、配色、图标库及应用清单和爬虫模板的 Hugo Module，开发时简称 Module。 | `module/`、`github.com/SwawHQ/shycomet/module` |
 | 外观模式 | 用户选择的跟随系统、浅色或深色显示方式。 | `auto`、`light`、`dark` |
 | 页面布局 | 决定页面内容如何呈现的模板，例如文章、目录列表或图片墙。 | `layout` |
 | 页面元数据 | 页面文件头部声明的标题、布局及自定义配置。 | front matter、自定义字段 `params` |
@@ -72,7 +72,7 @@ description: 统一项目用语，快速了解页面结构、内容分类、配�
 
 | 术语 | 含义 | 对应标识 |
 | --- | --- | --- |
-| JSON-LD | 用 JSON 表达关联数据的格式；Banyan 用它在页面 HTML 中提供机器可读的结构化数据。 | `script[type="application/ld+json"]` |
+| JSON-LD | 用 JSON 表达关联数据的格式；ShyComet 用它在页面 HTML 中提供机器可读的结构化数据。 | `script[type="application/ld+json"]` |
 | Schema.org 类型 | 描述网站、文章等对象的共享词汇；JSON-LD 中的 `@type` 指定对象类型。 | `https://schema.org`、`@type` |
 | 站点结构化数据 | 描述网站名称和网址，供机器识别站点。 | `WebSite` |
 | 文章结构化数据 | 描述文章标题、日期等信息，供机器识别文章。 | `BlogPosting` |
@@ -89,7 +89,7 @@ JSON-LD 是表达格式，Schema.org 提供类型和字段，页面模板填入�
 | 页面预取 | 在用户打开目标页面前，按规则提前获取页面，缩短后续访问等待。 | `prefetch` |
 | 页面预渲染 | 在预取基础上提前加载资源并渲染目标页面，由浏览器的原生规则执行。 | `prefetch.prerender`、Speculation Rules |
 | 本站 Service Worker（SW） | 在浏览器后台处理本站受管请求、缓存和离线回退的程序。 | `sw.js` |
-| 搜索索引 | Pagefind 在 Hugo 构建后，按搜索页配置的 RSS 范围或文件匹配规则选取页面，再用 HTML 选择器提取内容所生成的全文检索数据。 | `swban build`、`/pagefind/` |
+| 搜索索引 | Pagefind 在 Hugo 构建后，按搜索页配置的 RSS 范围或文件匹配规则选取页面，再用 HTML 选择器提取内容所生成的全文检索数据。 | `shyc build`、`/pagefind/` |
 | 站点构建版本 | 标识站点构建产物的版本，默认按构建时间生成，也可显式指定；用于页面版本显示和 SW 缓存切换。 | `params.build.version`、`sw-version.json` |
 | SW 版本缓存桶 | SW 按站点构建版本保存资源的缓存桶，版本切换后清理旧桶。 | `sw.bucket = "versioned"` |
 | 指纹资源 | 发布网址含内容哈希的资源，内容变化时网址随之变化。 | `fingerprint`、内容哈希文件名 |

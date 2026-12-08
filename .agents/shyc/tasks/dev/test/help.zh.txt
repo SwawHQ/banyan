@@ -1,0 +1,4 @@
+shyc dev/test  #运行 ShyComet 源码仓库验收
+
+shyc base/browser/ensure         #准备 Chromium
+shyc base/browser/ensure.webkit  #准备 WebKit

@@ -1,0 +1,3 @@
+shyc base/gh/ensure [--force]  #Prepare GitHub CLI when needed
+
+  --force  Install the pinned portable tool

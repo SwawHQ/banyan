@@ -1,0 +1,3 @@
+shyc check/img/responsive [dir]  #响应式图片交付
+
+默认目录：public。

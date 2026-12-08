@@ -1,3 +1,0 @@
-swban check/sri [dir]  #Script integrity hashes
-
-Default directory: public.

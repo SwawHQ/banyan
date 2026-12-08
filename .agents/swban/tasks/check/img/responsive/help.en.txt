@@ -1,3 +1,0 @@
-swban check/img/responsive [dir]  #Responsive images
-
-Default directory: public.

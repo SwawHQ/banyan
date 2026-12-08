@@ -1,0 +1,5 @@
+shyc base/node/npm [arguments...]  #Run npm; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/node/npm --help

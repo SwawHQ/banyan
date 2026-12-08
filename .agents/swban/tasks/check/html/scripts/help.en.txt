@@ -1,3 +1,0 @@
-swban check/html/scripts [dir]  #Script references and page controls
-
-Default directory: public.

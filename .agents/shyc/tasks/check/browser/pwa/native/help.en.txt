@@ -1,0 +1,13 @@
+shyc check/browser/pwa/native [dir] [--headed] [--trace] [--out <dir>] [--timeout <ms>] --next <dir> [--page <path>] [--from <path>]  #Links, history, anchors and tabs keep updates waiting; Chromium
+
+  dir             Published site directory; default: public
+  --headed        Show the browser window
+  --trace         Save trace.zip; default output: system temporary directory
+  --out <dir>     Save JSON and screenshot in a new subdirectory
+  --timeout <ms>  Browser launch and individual action timeout; default: 15000
+  --next <dir>    Next SW-enabled build; sw.js must differ
+  --page <path>   Update panel path; default: /powered-by/
+  --from <path>   Source page; defaults to a page in the old build with reciprocal links to the update panel
+
+shyc check/browser/pwa/native ./old --next ./new
+shyc check/browser/pwa/native ./old --next ./new --from /home/ --trace --out ./browser-report

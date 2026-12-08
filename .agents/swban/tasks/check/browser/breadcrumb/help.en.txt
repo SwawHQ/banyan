@@ -1,3 +1,0 @@
-swban help/en check/browser/breadcrumb  #Breadcrumb checks
-
-Choose a child command:

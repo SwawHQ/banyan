@@ -7,7 +7,7 @@ params:
   icon: search
   robots: noindex, follow
   slots: []
-  # Run swban build to update the search index; Hugo alone does not update it.
+  # Run shyc build to update the search index; Hugo alone does not update it.
   index:
     # rss: language homepage RSS entries, including its item limit.
     # "**/*.html": recursive HTML match; "*.html": root files only.

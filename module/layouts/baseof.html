@@ -25,7 +25,7 @@
   "delivery" $delivery
   "inline_scripts" $inlineScripts
 -}}
-{{- with (templates.Defer (dict "key" "banyan.deployment" "data" $deploymentData)) -}}
+{{- with (templates.Defer (dict "key" "shycomet.deployment" "data" $deploymentData)) -}}
   {{- partial "system-delivery/deployment/publish.html" . -}}
 {{- end -}}
 <!DOCTYPE html>
@@ -128,4 +128,4 @@
 </body>
 
 </html>
-{{- .Site.Store.SetInMap "banyan.sitemap.pages" .Path . -}}
+{{- .Site.Store.SetInMap "shycomet.sitemap.pages" .Path . -}}

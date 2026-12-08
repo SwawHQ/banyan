@@ -1,0 +1,1 @@
+shyc base/packages/ensure [--force]  #Prepare Skill parser packages

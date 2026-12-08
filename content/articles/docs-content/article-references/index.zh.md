@@ -12,16 +12,16 @@ description: 在目标栏目引用已有文章，正文只维护一份。
 
 1. 按[创建栏目](/zh/p/directories/)准备目标栏目，例如 `content/articles/notes/`。
 2. 在目标栏目的 `_index.md` 旁创建或编辑 `_map.toml`。每个栏目共用一份，把每篇引用的文章各写一行。
-3. 保存后运行 `swban server`，打开目标栏目。
+3. 保存后运行 `shyc server`，打开目标栏目。
 
 ```toml
 refs = [
-  "/articles/product-info/banyan",
+  "/articles/product-info/shycomet",
   "/articles/docs-content/article-references",
 ]
 ```
 
-已有 `refs` 时，在原数组中添加路径。路径相对于内容树，省略语言、域名和文件扩展名；例如上例对应 `content/articles/product-info/banyan/index.zh.md`。
+已有 `refs` 时，在原数组中添加路径。路径相对于内容树，省略语言、域名和文件扩展名；例如上例对应 `content/articles/product-info/shycomet/index.zh.md`。
 
 ## 检查结果
 

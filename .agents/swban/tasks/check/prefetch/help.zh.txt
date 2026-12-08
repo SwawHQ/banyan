@@ -1,3 +1,0 @@
-swban help/zh check/prefetch  #预取产物检查
-
-选择子命令：

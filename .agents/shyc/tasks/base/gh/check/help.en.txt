@@ -1,0 +1,1 @@
+shyc base/gh/check  #Check selected GitHub CLI

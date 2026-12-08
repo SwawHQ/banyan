@@ -1,0 +1,9 @@
+shyc upgrade/step06_sections  #Ensure content top-level sections and subsections
+
+Target state:
+- Maintain required top-level sections and subsections under content/ (such as content/articles/_index.<lang>.md), aligned with i18n/ languages.
+- Set layout explicitly on top-level sections; check required fields against matching archetypes in the resolved target Module, using archetype field order for new files.
+- Release starters omit module/; locate archetypes in the resolved Hugo Module cache (for example via shyc base/hugo config mounts) after step03_config.
+- Confirm conflicts or unclear section settings with the user.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

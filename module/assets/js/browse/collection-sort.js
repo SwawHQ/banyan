@@ -117,7 +117,7 @@ function initSortableLists() {
         event.preventDefault();
         writeSortToken(nextToken, defaultToken);
         applySortableLists();
-        window.dispatchEvent(new Event('banyan:sortschange'));
+        window.dispatchEvent(new Event('shycomet:sortschange'));
     });
 }
 

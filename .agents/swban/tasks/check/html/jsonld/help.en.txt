@@ -1,3 +1,0 @@
-swban check/html/jsonld [dir]  #JSON-LD syntax
-
-Default directory: public.

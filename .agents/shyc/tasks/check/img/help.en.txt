@@ -1,0 +1,3 @@
+shyc help/en check/img  #Image output checks
+
+Choose a child command:

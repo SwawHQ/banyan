@@ -1,6 +1,6 @@
 export function breadcrumbRequests() {
     // The inline startup and deferred controller must share the same text promises.
-    return document.banyanBreadcrumbRequests ||= new Map();
+    return document.shycometBreadcrumbRequests ||= new Map();
 }
 
 export function requestBreadcrumbText(url, blockRendering = false) {
@@ -20,7 +20,7 @@ export function requestBreadcrumbText(url, blockRendering = false) {
                 script.removeAttribute('blocking');
                 script.remove();
                 script.onload = script.onerror = null;
-                const fragments = document.banyanBreadcrumbFragments;
+                const fragments = document.shycometBreadcrumbFragments;
                 const text = fragments?.get(url.href);
                 fragments?.delete(url.href);
                 // 首屏填充沿 Promise 微任务完成；另加网络等待或定时器会让绘制提前发生。

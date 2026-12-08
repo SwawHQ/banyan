@@ -1,0 +1,3 @@
+shyc check/build-version [dir]  #Build version agreement
+
+Default directory: public.

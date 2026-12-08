@@ -1,0 +1,5 @@
+shyc base/bun [arguments...]  #Run Bun; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/bun --help

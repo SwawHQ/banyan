@@ -6,7 +6,7 @@ url: p/service-worker-regression-checklist/
 description: 定位 SW 源码，检查程序更新、内容版本与停用边界。
 ---
 
-在 Banyan 源码仓库修改 `module/assets/deploy/policy.toml` 或生成 `sw.js` 的逻辑后，运行 [SW 验收夹具](https://github.com/SwawHQ/banyan/blob/main/.agents/swban/tasks/dev/test/README.md#sw-acceptance)。夹具自动构建程序更新和内容更新所需的两组产物。站点配置见[交付与缓存](/zh/p/delivery/)。
+在 ShyComet 源码仓库修改 `module/assets/deploy/policy.toml` 或生成 `sw.js` 的逻辑后，运行 [SW 验收夹具](https://github.com/SwawHQ/shycomet/blob/main/.agents/shyc/tasks/dev/test/README.md#sw-acceptance)。夹具自动构建程序更新和内容更新所需的两组产物。站点配置见[交付与缓存](/zh/p/delivery/)。
 
 ## 源码入口
 
@@ -48,9 +48,9 @@ description: 定位 SW 源码，检查程序更新、内容版本与停用边界
 对已启用 SW 的生产构建运行代表检查；停用另行提供启用与停用两份实际构建：
 
 ```text
-swban check/browser/site <build> --updates                  #检查代表页面与 SW 更新
-swban check/browser/pwa/disable <enabled> --next <disabled>  #检查停用
-swban check/http/security <url>                             #部署后检查响应头
+shyc check/browser/site <build> --updates                  #检查代表页面与 SW 更新
+shyc check/browser/pwa/disable <enabled> --next <disabled>  #检查停用
+shyc check/http/security <url>                             #部署后检查响应头
 ```
 
-准备方式、单项任务、页面要求和报告范围统一见 Skill 的[浏览器检查](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/browser-site.md)。两个实际代码版本的比较应使用实际构建对；临时生成的更新构建只用于检查更新机制。
+准备方式、单项任务、页面要求和报告范围统一见 Skill 的[浏览器检查](https://github.com/SwawHQ/shycomet/blob/main/.agents/skills/shycomet-helper/references/browser-site.md)。两个实际代码版本的比较应使用实际构建对；临时生成的更新构建只用于检查更新机制。

@@ -2,4 +2,4 @@ go 1.18
 
 use .
 
-replace github.com/SwawHQ/banyan/module => ./module
+use ./module

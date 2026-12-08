@@ -1,0 +1,5 @@
+shyc base/go [arguments...]  #Run Go; use help for details
+
+Pass arguments to the selected tool.
+
+shyc base/go --help

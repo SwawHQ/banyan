@@ -1,3 +1,0 @@
-swban check/html/styles [dir]  #样式引用与加载边界
-
-默认目录：public。

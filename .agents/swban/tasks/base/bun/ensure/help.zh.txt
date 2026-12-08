@@ -1,3 +1,0 @@
-swban base/bun/ensure [--force]  #准备 Bun
-
-  --force  安装固定版本的便携工具

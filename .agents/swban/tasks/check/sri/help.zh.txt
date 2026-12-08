@@ -1,3 +1,0 @@
-swban check/sri [dir]  #外部脚本完整性哈希
-
-默认目录：public。

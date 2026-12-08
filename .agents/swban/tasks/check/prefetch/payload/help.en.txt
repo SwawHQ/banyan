@@ -1,3 +1,0 @@
-swban check/prefetch/payload [dir]  #Page prefetch payloads
-
-Default directory: public.

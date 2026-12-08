@@ -26,7 +26,7 @@ params:
   robots: noindex, follow
 ```
 
-此项向搜索引擎发送不索引提示，同时从 Banyan 的 sitemap、`llms.txt` 和其他页面的替代语言链接中排除该页。页面仍可通过网址访问；私有内容应使用托管平台的访问控制。
+此项向搜索引擎发送不索引提示，同时从 ShyComet 的 sitemap、`llms.txt` 和其他页面的替代语言链接中排除该页。页面仍可通过网址访问；私有内容应使用托管平台的访问控制。
 
 `build.list` 控制内容列表。仅将页面从导航隐藏时，可索引的页面仍会进入站点地图。
 
@@ -41,8 +41,8 @@ params:
 按[构建教程](/zh/p/deploying/#构建与检查)生成产物后运行：
 
 ```text
-swban check/sitemap "$build"  #检查站点地图
-swban check/llms "$build"     #检查内容目录
+shyc check/sitemap "$build"  #检查站点地图
+shyc check/llms "$build"     #检查内容目录
 ```
 
 查看产物中的各语言 `sitemap.xml`、`llms.txt` 和页面 robots 元信息，确认目标页面的收录状态。结构化数据的名称和含义见[项目术语表](/zh/p/glossary/#结构化数据)。

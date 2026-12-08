@@ -77,7 +77,7 @@ disableLanguages = ["ar"]
 
 ## 替换本站内容
 
-发布前将 Banyan 产品说明和品牌内容替换为本站内容，并检查以下位置：
+发布前将 ShyComet 产品说明和品牌内容替换为本站内容，并检查以下位置：
 
 | 内容 | 编辑位置 |
 | --- | --- |
@@ -86,7 +86,7 @@ disableLanguages = ["ar"]
 | 关于、GitHub 等页面 | `content/about/`、`content/github/` 等页面的正文 |
 | 文章来源链接 | `hugo.toml` 中的 `params.content_source`；改为自己的仓库或删除该配置 |
 
-Banyan 文档与版本说明可以保留，也可以删除。删除前，把 `content/home/index*.md` 正文中的文档链接、Powered by 中的版本说明链接改为 Banyan 官网对应地址。删除产品说明时，同时处理引用它的 `_map.toml`。
+ShyComet 文档与版本说明可以保留，也可以删除。删除前，把 `content/home/index*.md` 正文中的文档链接、Powered by 中的版本说明链接改为 ShyComet 官网对应地址。删除产品说明时，同时处理引用它的 `_map.toml`。
 
 ## 检查设置
 

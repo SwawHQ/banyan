@@ -1,10 +1,10 @@
-# Swaw Banyan
+# ShyComet
 
 English · [简体中文](README.zh-CN.md)
 
 **A Finder-style Hugo site template for organizing knowledge bases, docs, and catalogs with Miller columns and multi-dimensional categories.**
 
-Like a banyan tree, a single article can branch into multiple categories while keeping one canonical URL — with zero frontend frameworks, pure static output, and a bundled AI Agent toolchain.
+A single article can appear in multiple categories while keeping one canonical URL — with zero frontend frameworks, pure static output, and a bundled AI Agent toolchain.
 
 [Reference site & docs (banyan.swaw.com)](https://banyan.swaw.com/) ·
 [Live showcase (swaw.com)](https://swaw.com/)
@@ -23,29 +23,29 @@ Like a banyan tree, a single article can branch into multiple categories while k
 - **Human & AI discovery**: Built-in RSS, JSON-LD structured data, social share images, sitemap, `robots.txt`, and `llms.txt`.
 
 ### 3. AI Agent-Ready Operations
-- **Self-bootstrapping toolchain**: Root `swban` / `swban.cmd` launchers verify and prepare pinned local tools on demand across Windows x64, Linux x64, and macOS x64/ARM64 without manual Hugo, Go, Node, or Pagefind setup.
-- **Bundled Skill**: Includes the `swaw-banyan` Skill for preview, builds, CSP/delivery checks, browser regression tests, and upgrades, with optional [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) integration for cloud deployment.
+- **Self-bootstrapping toolchain**: Root `shyc` / `shyc.cmd` launchers verify and prepare pinned local tools on demand across Windows x64, Linux x64, and macOS x64/ARM64 without manual Hugo, Go, Node, or Pagefind setup.
+- **Bundled Skill**: Includes the `shycomet-helper` Skill for preview, builds, CSP/delivery checks, browser regression tests, and upgrades, with optional [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) integration for cloud deployment.
 
-Banyan focuses on static publishing and edge delivery. Backend features such as accounts, payments, and comments require separate integration.
+ShyComet focuses on static publishing and edge delivery. Backend features such as accounts, payments, and comments require separate integration.
 
 ## Quick Start (AI Agent Friendly)
 
-1. Download the `banyan-starter-vX.Y.Z.zip` attachment from the [latest stable release](https://github.com/SwawHQ/banyan/releases/latest) and extract it as your site directory.
+1. Download the `shycomet-starter-vX.Y.Z.zip` attachment from the [latest stable release](https://github.com/SwawHQ/shycomet/releases/latest) and extract it as your site directory.
 
 2. Start a local preview from the site root (supports Windows x64, Linux x64, and macOS x64/ARM64):
 
    Windows (PowerShell):
    ```powershell
-   .\swban.cmd server      #Preview drafts and build the search index
-   .\swban.cmd server/lan  #Preview on local network devices
-   .\swban.cmd build       #Build production site and search index
+   .\shyc.cmd server      #Preview drafts and build the search index
+   .\shyc.cmd server/lan  #Preview on local network devices
+   .\shyc.cmd build       #Build production site and search index
    ```
 
    Linux and macOS:
    ```sh
-   sh ./swban server      #Preview drafts and build the search index
-   sh ./swban server/lan  #Preview on local network devices
-   sh ./swban build       #Build production site and search index
+   sh ./shyc server      #Preview drafts and build the search index
+   sh ./shyc server/lan  #Preview on local network devices
+   sh ./shyc build       #Build production site and search index
    ```
 
    The root launchers prepare required local tools on demand. Open the URL shown in the terminal, and restart `server` after content edits to refresh the search index. Linux requires `sh`, standard system utilities, `curl`, `tar`, and `sha256sum`; macOS uses built-in utilities. See [Getting started (Chinese)](content/articles/docs-start/getting-started/index.zh.md) for details.
@@ -55,10 +55,10 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
    Keep these core files and directories:
    ```text
    hugo.toml                    #Site configuration
-   go.mod and go.sum            #Pinned Banyan theme version and checksums
-   swban and swban.cmd          #Site command launchers
-   .agents/swban/                    #Banyan command tools
-   .agents/skills/swaw-banyan/  #Bundled Swaw Banyan Skill
+   go.mod and go.sum            #Pinned ShyComet theme version and checksums
+   shyc and shyc.cmd          #Site command launchers
+   .agents/shyc/                    #ShyComet command tools
+   .agents/skills/shycomet-helper/  #Bundled ShyComet Skill
    assets/deploy/               #Deployment settings, redirects and external resource declarations
    assets/site/                 #Brand assets
    i18n/                        #Interface dictionaries
@@ -73,20 +73,20 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
    - **Windows x64 (AI Agent assisted)**: Install the [Swaw Clouds](https://github.com/SwawHQ/swaw-clouds) Skill from the site root:
 
      ```powershell
-     .\swban.cmd base/node/npx --yes skills add SwawHQ/swaw-clouds --skill swaw-clouds -y  #Install deployment Skill
+     .\shyc.cmd base/node/npx --yes skills add SwawHQ/swaw-clouds --skill swaw-clouds -y  #Install deployment Skill
      ```
 
      Open the site root in your AI Agent and run one of the prompts below:
 
      Cloudflare Pages:
      ```text
-     Use .agents/skills/swaw-banyan to build and check the site locally, then use .agents/skills/swaw-clouds to deploy it to Cloudflare Pages.
+     Use .agents/skills/shycomet-helper to build and check the site locally, then use .agents/skills/swaw-clouds to deploy it to Cloudflare Pages.
      When authorization is needed, run .\.agents\skills\swaw-clouds\swcl.cmd auth/setup and ask me to enter credentials in the authorization interface.
      ```
 
      Tencent Cloud EdgeOne Makers:
      ```text
-     Use .agents/skills/swaw-banyan to build and check the site locally, then use edgeone/cli in .agents/skills/swaw-clouds to deploy it to EdgeOne Makers.
+     Use .agents/skills/shycomet-helper to build and check the site locally, then use edgeone/cli in .agents/skills/swaw-clouds to deploy it to EdgeOne Makers.
      When authorization is needed, run .\.agents\skills\swaw-clouds\swcl.cmd edgeone/cli login and guide me through the official login process.
      ```
 
@@ -98,21 +98,21 @@ Banyan focuses on static publishing and edge delivery. Backend features such as 
 
 ## Upgrade an Existing Site
 
-1. Extract the target `banyan-starter-vX.Y.Z.zip` outside the existing repository (preferably under `<temp>/swaw/banyan/upgrade/starter-vX.Y.Z/`).
-2. From the starter root, run `swban help upgrade` or `swban upgrade/guide`, report the starter and fetched `module/` paths, then start with `swban upgrade/step00_preflight "<site>"`. Use the starter’s Swaw Banyan Skill and follow `step00` through `step18` on an upgrade branch in the existing site, reviewing each changed stage before committing it.
+1. Extract the target `shycomet-starter-vX.Y.Z.zip` outside the existing repository (preferably under `<temp>/swaw/shycomet/upgrade/starter-vX.Y.Z/`).
+2. From the starter root, run `shyc help upgrade` or `shyc upgrade/guide`, report the starter and fetched `module/` paths, then start with `shyc upgrade/step00_preflight "<site>"`. Use the starter’s ShyComet Skill and follow `step00` through `step18` on an upgrade branch in the existing site, reviewing each changed stage before committing it.
 
-## Develop the Banyan Theme
+## Develop the ShyComet Theme
 
-Keep `module/` and `hugo.work` in your checkout. Examples below use the `swban` shorthand from the [local development guide (Chinese)](content/articles/docs-dev/local-development/index.zh.md):
+Keep `module/` and `hugo.work` in your checkout. Examples below use the `shyc` shorthand from the [local development guide (Chinese)](content/articles/docs-dev/local-development/index.zh.md):
 
 ```text
-swban dev        #Preview local theme source changes
-swban dev/build  #Build with local theme source
-swban server     #Preview with the version pinned in go.mod
-swban build      #Build with the version pinned in go.mod
+shyc dev        #Preview local theme source changes
+shyc dev/build  #Build with local theme source
+shyc server     #Preview with the version pinned in go.mod
+shyc build      #Build with the version pinned in go.mod
 ```
 
-Use `swban dev/build` to verify changes before release. The release process updates the theme version in `go.mod`.
+Use `shyc dev/build` to verify changes before release. The release process updates the theme version in `go.mod`.
 
 ## Documentation
 

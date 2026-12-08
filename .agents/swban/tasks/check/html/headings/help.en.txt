@@ -1,3 +1,0 @@
-swban check/html/headings [dir]  #Heading counts
-
-Default directory: public.

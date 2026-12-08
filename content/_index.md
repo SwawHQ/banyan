@@ -1,6 +1,6 @@
 ---
-title: Banyan
-description: A minimal reference site for the Banyan Hugo theme.
+title: ShyComet
+description: A minimal reference site for the ShyComet Hugo theme.
 layout: page-root-navigation
 
 cascade:
@@ -17,5 +17,5 @@ params:
   #   details: title       #title: title opens details; overlay: image dots; overlay-hover: dots on hover, always on touch.
   #   scroll: horizontal   #horizontal or vertical.
   # Browser tab title. The title above supplies the site name.
-  browser_title: Banyan — A Minimal Hugo Publishing Theme
+  browser_title: ShyComet — A Minimal Hugo Publishing Theme
 ---

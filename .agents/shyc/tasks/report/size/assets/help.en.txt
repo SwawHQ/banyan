@@ -1,0 +1,3 @@
+shyc report/size/assets [dir]  #All file counts and bytes
+
+Default directory: public.

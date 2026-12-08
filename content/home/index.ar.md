@@ -1,7 +1,7 @@
 ---
-title: Banyan
+title: ShyComet
 linkTitle: الرئيسية
-description: استكشف مقالات Banyan ومنتجاته وأدلته في مشهد الرياح.
+description: استكشف مقالات ShyComet ومنتجاته وأدلته في مشهد الرياح.
 url: home/
 layout: page-content-only
 weight: 10
@@ -38,7 +38,7 @@ params:
     },
     {
       "name": "GitHub",
-      "url": "https://github.com/SwawHQ/banyan"
+      "url": "https://github.com/SwawHQ/shycomet"
     }
   ]
 }
