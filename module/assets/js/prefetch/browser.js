@@ -15,7 +15,7 @@ export function readPrefetchPayload() {
 }
 
 export function readPrefetchState() {
-    const state = window.banyanPrefetchState;
+    const state = window.shycometPrefetchState;
     return state && typeof state === 'object' ? { ...state } : null;
 }
 

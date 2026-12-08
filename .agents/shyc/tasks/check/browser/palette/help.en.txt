@@ -1,0 +1,3 @@
+shyc help/en check/browser/palette  #Palette checks
+
+Choose a child command:

@@ -7,7 +7,7 @@ params:
   icon: search
   robots: noindex, follow
   slots: []
-  # 使用 swban build 生成搜索索引；单独运行 Hugo 不会更新索引。
+  # 使用 shyc build 生成搜索索引；单独运行 Hugo 不会更新索引。
   index:
     # rss：当前语言首页 RSS 实际条目，包含 RSS 条数限制。
     # "**/*.html"：递归匹配 HTML；"*.html"：仅匹配根目录。

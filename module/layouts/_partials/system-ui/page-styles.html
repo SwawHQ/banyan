@@ -13,7 +13,7 @@
   {{ errorf "Build failed: params.appearance.palette %q must reference a CSS resource, got %q." $palettePath $theme.MediaType.Type }}
   {{ return }}
 {{ end }}
-{{ $palette := resources.FromString "banyan-palette.css" $theme.Content }}
+{{ $palette := resources.FromString "shycomet-palette.css" $theme.Content }}
 {{ $options := dict
   "targetPath" (printf "css/page.%s%s.css" (md5 $palettePath) (cond hugo.IsServer "" ".min"))
   "importContext" (slice $palette)

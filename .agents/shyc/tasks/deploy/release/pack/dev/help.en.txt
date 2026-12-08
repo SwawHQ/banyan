@@ -1,0 +1,1 @@
+shyc deploy/release/pack/dev [--output <file.zip>]  #Pack the working tree with its local Module

@@ -1,0 +1,3 @@
+shyc help/en check/browser/img  #Browser image checks
+
+Choose a child command:

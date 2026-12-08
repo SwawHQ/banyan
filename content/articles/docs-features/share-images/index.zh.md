@@ -33,7 +33,7 @@ params:
 ## 检查结果
 
 ```text
-swban check/content/share-image  #检查分享图声明
+shyc check/content/share-image  #检查分享图声明
 ```
 
 发布后查看页面源码中的 `og:image` 和 `twitter:image`，打开对应图片地址确认可访问。分享平台可能保留旧卡片，需要等待或使用该平台的刷新工具。图片墙封面另见[设置封面](/zh/p/image-wall/#设置封面)。

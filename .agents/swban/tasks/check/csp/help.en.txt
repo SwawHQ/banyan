@@ -1,3 +1,0 @@
-swban check/csp [dir]  #Inline hashes and CSP
-
-Default directory: public.

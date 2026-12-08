@@ -1,0 +1,3 @@
+shyc help/en check/browser  #Browser checks
+
+Choose a child command:

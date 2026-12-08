@@ -1,0 +1,14 @@
+shyc upgrade/step11_layouts <site> [--content <dir>]  #Ensure page layouts in content/ match target archetypes
+
+Run this step from the target starter to check layout and cascade.layout in page front matter, and cascade.layout in the site configuration, against the target Module's archetypes/*.md.
+
+Target state:
+- Verify matched official layouts (known) satisfy the required front matter of their archetypes.
+- Check local templates for compatibility. When an archetype is listed, also check the page front matter against it.
+- For unverified names with template paths, check the page type, language and output format. For other unverified names, use review to identify the target inventory, theme, Module import or mount to check.
+- Replace unknown or removed layouts (unknown, such as legacy page-home) with target layouts.
+- Ensure every top-level section _index sets layout explicitly (missingTopLevelSectionLayout is empty).
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.
+
+Confirm unclear source directories with the owner. Repeat --content for each confirmed root, relative to the site directory.

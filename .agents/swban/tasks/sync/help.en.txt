@@ -1,3 +1,0 @@
-swban help/en sync  #External resource sync
-
-Choose a child command:

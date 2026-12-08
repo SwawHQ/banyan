@@ -1,3 +1,0 @@
-swban deploy/release/pack <vX.Y.Z> [--output <文件.zip>]      #按项目标签的 pack.toml 生成参考站
-
-swban deploy/release/pack/dev [--output <文件.zip>]  #打包当前工作区，包含本地 Module

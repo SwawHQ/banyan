@@ -1,0 +1,11 @@
+shyc help/en deploy  #Deployment preparation and platform workflows
+
+ShyComet builds static output and generates delivery rules. Swaw Clouds guides account authorization, cloud project setup and publication through native platform tools.
+Choose cloudflare or edgeone, then upload for built output or git for platform builds. These guides do not publish.
+Other static hosts, object stores and CDNs can serve the output; configure their headers, redirects and caching separately.
+
+shyc help/en deploy/cloudflare  #Cloudflare Pages
+shyc help/en deploy/edgeone     #EdgeOne Makers
+shyc deploy/release <version> [--check]              #Publish tags and build the starter ZIP
+shyc deploy/release/tag/module <version> [--check]   #Publish the Module tag
+shyc deploy/release/tag/project <version> [--check]  #Verify the Module and publish the project tag

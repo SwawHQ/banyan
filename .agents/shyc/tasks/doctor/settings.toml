@@ -1,0 +1,60 @@
+# Check IDs select built-in checks. Hints are printed only; no commands are executed.
+# 检查 ID 对应内置检查；修复提示仅显示，不执行命令。
+schema_version = 1
+
+[hints.incomplete]
+en = "Enable and declare this check in tasks/doctor/settings.toml, then rerun doctor."
+zh = "在 tasks/doctor/settings.toml 中声明并启用此检查，然后重新运行 doctor。"
+
+[hints.bindings]
+en = "Back up and remove .agents/shyc/.tools/bindings.json and launcher (.tools/cli.cmd on Windows; .tools/cli and .tools/bootstrap-node.txt on Linux/macOS). Then run shyc base/node/ensure and base/<tool>/ensure for the tools you use."
+zh = "备份并删除.agents/shyc/.tools/bindings.json 和启动文件（Windows：.tools/cli.cmd；Linux/macOS：.tools/cli、.tools/bootstrap-node.txt），然后运行 shyc base/node/ensure；其他所需工具分别运行 shyc base/<tool>/ensure。"
+
+[hints.blocked]
+en = "Resolve the listed tool checks with shyc base/<tool>/ensure, then rerun doctor."
+zh = "用 shyc base/<tool>/ensure 处理列出的工具检查项，然后重新运行 doctor。"
+
+[checks."tool.runtime"]
+enabled = true
+hint.en = "Run shyc base/node/ensure to prepare the runtime."
+hint.zh = "运行 shyc base/node/ensure，准备运行时。"
+
+[checks."tool.bun"]
+enabled = true
+hint.en = "Run shyc base/bun/ensure to repair the selected tool."
+hint.zh = "运行 shyc base/bun/ensure，修复所选工具。"
+
+[checks."tool.node"]
+enabled = true
+hint.en = "Run shyc base/node/ensure to repair the selected tool. If it reports unknown_runtime_launcher, back up and remove .agents/shyc/.tools/cli.cmd (Windows) / .tools/cli (Linux/macOS), then retry."
+hint.zh = "运行 shyc base/node/ensure，修复所选工具。若报告 unknown_runtime_launcher，先备份并删除.agents/shyc/.tools/cli.cmd (Windows) / .tools/cli (Linux/macOS)，再重试。"
+
+[checks."tool.git"]
+enabled = true
+hint.en = "Run shyc base/git/ensure to repair the selected tool."
+hint.zh = "运行 shyc base/git/ensure，修复所选工具。"
+
+[checks."tool.go"]
+enabled = true
+hint.en = "Run shyc base/go/ensure to repair the selected tool."
+hint.zh = "运行 shyc base/go/ensure，修复所选工具。"
+
+[checks."tool.hugo"]
+enabled = true
+hint.en = "Run shyc base/hugo/ensure to repair the selected tool."
+hint.zh = "运行 shyc base/hugo/ensure，修复所选工具。"
+
+[checks."tool.gh"]
+enabled = true
+hint.en = "Run shyc base/gh/ensure to repair the selected tool."
+hint.zh = "运行 shyc base/gh/ensure，修复所选工具。"
+
+[checks."site.shycomet"]
+enabled = true
+hint.en = "Use .agents/shyc/ from the theme's project release: https://github.com/SwawHQ/shycomet/releases. Or align the theme with shyc {version}: https://github.com/SwawHQ/shycomet/archive/refs/tags/v{version}.zip (module/). Review local theme edits before replacement. Module: shyc base/hugo mod get {module}@v{version}. If vendored, then shyc base/hugo mod vendor. Align local replacements separately."
+hint.zh = "使用主题对应的 .agents/shyc/：https://github.com/SwawHQ/shycomet/releases。或将主题调整为 shyc {version} 对应的源码：https://github.com/SwawHQ/shycomet/archive/refs/tags/v{version}.zip（取 module/）。替换前处理本地主题改动。Module：shyc base/hugo mod get {module}@v{version}。使用 vendor 时，再运行 shyc base/hugo mod vendor。本地 replace 需调整对应源码。"
+
+[checks."tool.pagefind"]
+enabled = true
+hint.en = "Run shyc base/pagefind/ensure to prepare Pagefind extended."
+hint.zh = "运行 shyc base/pagefind/ensure，准备 Pagefind extended。"

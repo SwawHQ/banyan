@@ -1,9 +1,0 @@
-swban upgrade/step14_deploy  #确保 assets/deploy/settings.toml 站点交付开关
-
-期望终态：
-- 如本站有 assets/deploy/policy.toml，与目标 Module 的 assets/deploy/policy.toml 比对缓存、安全响应头及预取规则，保留所需定制。
-- assets/deploy/settings.toml 存在，包含目标参考包全部必需字段，建议按参考包字段顺序排列以便比对。
-- 单独核对敏感开关：部署平台（platform.cloudflare.pages.enabled、platform.edgeone.makers.enabled）、本站 Service Worker 模式（sw.mode 与 sw.content_check_interval）和页面预取总开关（prefetch.enabled）。
-- 保留本站已有生效设置；若与目标版本默认值或新增字段存在差异，向用户说明影响后再确认。
-
-完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

@@ -1,0 +1,10 @@
+shyc upgrade/step17_custom <site>  #Review remaining site-specific paths and decide migration
+
+Run this step from the target starter to list remaining top-level paths and non-standard assets outside the starter scope without assuming their purpose.
+
+Decision order:
+- Prefer native replacements: step01 through step16 cover ShyComet's native capabilities (layouts, shortcodes, multi-section references, home art, palettes, delivery switches, redirects and external resources). Replace legacy customizations with native mechanisms where possible.
+- For customizations that remain necessary: inspect the site's framework, Hugo override rules and target Module source, then decide with the user how to adapt, migrate or retire each item (run shyc upgrade/version/diff for native Git hints when comparing old and new official Module changes).
+- Account for every listed path explicitly so nothing is silently dropped or broken.
+
+List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

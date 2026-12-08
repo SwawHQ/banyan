@@ -21,7 +21,7 @@ branch = "main"
 此配置用于站点自有内容。页面有 Hugo 源文件且 `params.slots` 包含 `meta` 时，
 文章元信息显示 `GitHub` 链接。不需要显示源码链接时，删除 `params.content_source` 配置。
 `branch` 默认是 `main`，站点可只填写 `repository`。
-来源路径使用 `content/` 下的实际源文件路径。Banyan 的文档与变更记录因此链接到
+来源路径使用 `content/` 下的实际源文件路径。ShyComet 的文档与变更记录因此链接到
 本仓库的 `content/articles/docs-*/` 和 `content/articles/changelog/`。
 链接指向配置的分支；文件尚未推送到该分支时，链接可能返回 404。
 页面的站点构建版本在 Powered by 中查看。
@@ -46,4 +46,4 @@ params:
 
 ## 检查结果
 
-运行 `swban server`，打开文章的目录与信息区域，依次访问 GitHub 和外部发布链接，确认指向当前文章。
+运行 `shyc server`，打开文章的目录与信息区域，依次访问 GitHub 和外部发布链接，确认指向当前文章。

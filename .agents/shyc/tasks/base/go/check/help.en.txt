@@ -1,0 +1,1 @@
+shyc base/go/check  #Check selected Go SDK

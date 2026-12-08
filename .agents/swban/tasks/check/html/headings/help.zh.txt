@@ -1,3 +1,0 @@
-swban check/html/headings [dir]  #可索引页面的标题数量
-
-默认目录：public。

@@ -1,0 +1,4 @@
+shyc upgrade/version/current [目录]  #识别当前官方比对起点
+
+默认检查当前站点目录。输出 JSON：old、source 和 basis；可读取本地 Git 状态时，modified 表示源码是否有改动。
+需要追溯本地定制时，用 old 作为官方比对起点。old 为 null 时退出码为 1，candidate 仅为声明版本。

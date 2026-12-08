@@ -1,0 +1,5 @@
+shyc base/node [arguments...]  #Run Node; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/node --help

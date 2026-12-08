@@ -1,0 +1,23 @@
+shyc upgrade/step18_verify  #验收构建、自动检查与 shyc server 本地预览
+
+在升级后的站点根目录运行以下命令。在系统临时目录的 swaw/shycomet/upgrade/ 下为本次验收新建独立目录，将 <build> 替换为该目录内 build/ 的绝对路径。启动 shyc server 或 shyc dev 前，将预览进程的环境变量 HUGO_PUBLISHDIR 设为同级 preview/ 目录的绝对路径。
+
+shyc base/packages/ensure            #准备站点核心依赖
+shyc build --destination "<build>"   #构建站点和搜索索引
+shyc doctor                          #检查工具与主题版本
+shyc check/delivery "<build>"        #检查交付产物与指纹路径
+shyc base/browser/ensure             #准备 Playwright 和 Chromium
+shyc check/browser/site "<build>"    #检查代表性页面与交互
+shyc server                          #启动本地服务并打开浏览器人工抽查
+
+构建目录含 _headers 或 edgeone.json 时，运行以下检查。由自建服务器设置 CSP 时，发布后核对实际响应的 Content-Security-Policy 头。
+shyc check/csp "<build>"             #检查平台 CSP 与内联哈希
+
+发布前验收本地 Module 时，在待发布工作区用以下命令替换上面的构建和预览命令。对适用的产物检查使用此次构建的 <build>。
+shyc dev/build --destination "<build>"  #用待发布 Module 构建验收产物
+shyc dev                                #预览待发布 Module
+
+站点发布在子目录时，交付检查使用发布网址的路径前缀。
+shyc check/delivery "<build>" --base-path /blog/  #检查发布在 /blog/ 的站点
+
+在本地预览中抽查各语言首页、根入口顺序、搜索、旧发布网址、图片和短代码效果。列出剩余事项，确认无误后准备合并升级分支。

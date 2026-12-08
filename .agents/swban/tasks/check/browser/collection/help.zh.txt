@@ -1,3 +1,0 @@
-swban help/zh check/browser/collection  #集合列表检查
-
-选择子命令：

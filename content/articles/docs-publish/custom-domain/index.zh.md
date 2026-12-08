@@ -42,5 +42,5 @@ Git 托管构建若在命令中传入 `--baseURL`，该参数会覆盖配置文�
 打开新域名的首页、文章和搜索页，检查图片、导航及各语言入口。查看页面的 canonical 地址、RSS 和 sitemap，确认使用新域名；再次访问旧域名，确认跳转符合预期。
 
 ```text
-swban check/http/security "https://www.example.com/"  #检查新网址的响应头
+shyc check/http/security "https://www.example.com/"  #检查新网址的响应头
 ```

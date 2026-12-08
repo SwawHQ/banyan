@@ -1,6 +1,6 @@
 {{- $site := . -}}
 {{- $pages := slice -}}
-{{- range ($site.Store.Get "banyan.sitemap.pages") -}}
+{{- range ($site.Store.Get "shycomet.sitemap.pages") -}}
   {{- with $site.GetPage .Path -}}
     {{- if partial "./eligible.html" . -}}
       {{- $pages = $pages | append . -}}

@@ -1,1 +1,0 @@
-swban help/en base/browser  #Browser preparation

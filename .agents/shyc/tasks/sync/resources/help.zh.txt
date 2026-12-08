@@ -1,0 +1,1 @@
+shyc sync/resources [--force] [id...]  #下载外部资源，覆盖已有文件需用 --force

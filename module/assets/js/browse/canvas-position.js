@@ -1,6 +1,6 @@
 import { readAnchor } from './navigation-state.contract.js';
 
-const CANVAS_NAVIGATION_KEY = 'banyan:canvas-navigation';
+const CANVAS_NAVIGATION_KEY = 'shycomet:canvas-navigation';
 
 export function saveCanvasPosition(href, clipped = false) {
     try {

@@ -1,8 +1,8 @@
 ###############################################################################
-# Banyan build settings
+# ShyComet build settings
 # Keep these values during normal site setup.
-# Change them only when adapting Banyan's templates or build rules.
-module.imports = [{ path = "github.com/SwawHQ/banyan/module" }]
+# Change them only when adapting ShyComet's templates or build rules.
+module.imports = [{ path = "github.com/SwawHQ/shycomet/module" }]
 panicOnWarning = true
 printPathWarnings = true
 build.noJSConfigInAssets = true
@@ -41,7 +41,7 @@ manifest.enabled = true
 appearance.palette = "site/theme.css"
 # The largest width caps generated variants; smaller source images are not enlarged.
 media.responsive_images.widths = [768, 1200, 1600]
-content_source.repository = "https://github.com/SwawHQ/banyan"
+content_source.repository = "https://github.com/SwawHQ/shycomet"
 content_source.branch = "main"
 
 [languages]

@@ -1,0 +1,3 @@
+shyc check/prefetch/rules [dir]  #Shared speculation rules
+
+Default directory: public.

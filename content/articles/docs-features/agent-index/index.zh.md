@@ -28,7 +28,7 @@ home = ["HTML", "RSS", "LLMS"]
 按[构建教程](/zh/p/deploying/#构建与检查)生成产物后运行：
 
 ```text
-swban check/llms "$build"  #检查内容目录和链接
+shyc check/llms "$build"  #检查内容目录和链接
 ```
 
 打开各语言首页路径下的 `llms.txt`。参考站英语地址为 `/llms.txt`，中文为 `/zh/llms.txt`。确认栏目、文章和语言链接完整。

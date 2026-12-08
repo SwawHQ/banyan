@@ -1,3 +1,0 @@
-swban check/content/share-image [site]  #Share-image fields
-
-Default: current site.

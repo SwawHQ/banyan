@@ -8,7 +8,7 @@ description: 保留 CSP 所需配置，接入自定义脚本并检查部署响�
 
 ## 生成与配置
 
-Banyan 为已启用的平台生成 CSP 响应头，并为外链脚本提供完整性信息。站点根 `hugo.toml` 须保留：
+ShyComet 为已启用的平台生成 CSP 响应头，并为外链脚本提供完整性信息。站点根 `hugo.toml` 须保留：
 
 ```toml
 [minify]
@@ -30,10 +30,10 @@ disableJS = true
 ## 验证
 
 ```text
-swban check/delivery <build>                  #检查交付配置与指纹发布路径
-swban check/csp <build>                       #检查哈希、integrity 和响应头
-swban check/browser/csp <build> --page <path>  #检查浏览器实际 CSP 违规
-swban check/http/security <url>               #检查已部署的响应头
+shyc check/delivery <build>                  #检查交付配置与指纹发布路径
+shyc check/csp <build>                       #检查哈希、integrity 和响应头
+shyc check/browser/csp <build> --page <path>  #检查浏览器实际 CSP 违规
+shyc check/http/security <url>               #检查已部署的响应头
 ```
 
-部署后可用真实 HTTP 响应验证线上 CSP。检查范围和准备步骤见[浏览器检查](/zh/p/browser-regression/)及 Skill 的[交付检查](https://github.com/SwawHQ/banyan/blob/main/.agents/skills/swaw-banyan/references/delivery.md)。
+部署后可用真实 HTTP 响应验证线上 CSP。检查范围和准备步骤见[浏览器检查](/zh/p/browser-regression/)及 Skill 的[交付检查](https://github.com/SwawHQ/shycomet/blob/main/.agents/skills/shycomet-helper/references/delivery.md)。

@@ -57,12 +57,12 @@ swcl cloudflare/wrangler pages deploy "$build" --project-name <项目名> --bran
 | 设置 | 值 |
 | --- | --- |
 | 根目录 | 站点所在目录；参考站为 `./` |
-| 构建命令 | `sh swban build --baseURL "$CF_PAGES_URL"` |
+| 构建命令 | `sh shyc build --baseURL "$CF_PAGES_URL"` |
 | 输出目录 | `public` |
 | 构建镜像 | v3 |
 | 环境变量 | `SKIP_DEPENDENCY_INSTALL=1` |
 
-`swban` 会准备匹配的工具，并构建页面和搜索索引。平台提供的 `CF_PAGES_URL` 是本次部署网址；正式站使用固定域名时，将命令中的网址改为该域名。参见 [Pages 构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/)和[构建镜像](https://developers.cloudflare.com/pages/configuration/build-image/)。
+`shyc` 会准备匹配的工具，并构建页面和搜索索引。平台提供的 `CF_PAGES_URL` 是本次部署网址；正式站使用固定域名时，将命令中的网址改为该域名。参见 [Pages 构建配置](https://developers.cloudflare.com/pages/configuration/build-configuration/)和[构建镜像](https://developers.cloudflare.com/pages/configuration/build-image/)。
 
 保存设置后触发构建。以后推送到关联分支，Pages 会按项目设置自动部署。Windows 的命令行管理步骤见：
 

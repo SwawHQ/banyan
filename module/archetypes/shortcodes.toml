@@ -63,6 +63,6 @@ description = "输出当前语言首页的完整网址。"
 examples = ['{{< site-root >}}']
 
 [theme-version]
-description = "显示本站使用的 Banyan 主题版本，可为本地开发版指定显示文字。"
+description = "显示本站使用的 ShyComet 主题版本，可为本地开发版指定显示文字。"
 named = ["local?"]
 examples = ['{{< theme-version local="Local development" >}}']

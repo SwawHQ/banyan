@@ -1,0 +1,68 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {toolExecutable} from '../../../_shared/tools/operations.mjs';
+import {gitEnvironment} from '../../../base/git/environment.mjs';
+import {inspectGit} from '../git.mjs';
+
+test('inspect identifies a usable Git baseline and keeps tracking information distinct from live remote verification',t=>{
+  const parent=path.join(fs.realpathSync(os.tmpdir()),'swaw/shycomet/upgrade-inspect');
+  fs.mkdirSync(parent,{recursive:true});
+  const work=fs.mkdtempSync(path.join(parent,'git-'));
+  t.after(()=>{assert.equal(path.dirname(fs.realpathSync(work)),parent);fs.rmSync(work,{recursive:true});});
+  const site=path.join(work,'site'),remote=path.join(work,'upstream.git');
+  const globalConfig=process.env.GIT_CONFIG_GLOBAL;
+  process.env.GIT_CONFIG_GLOBAL=path.join(work,'fixture.gitconfig');
+  t.after(()=>{if(globalConfig===undefined)delete process.env.GIT_CONFIG_GLOBAL;else process.env.GIT_CONFIG_GLOBAL=globalConfig;});
+  fs.writeFileSync(process.env.GIT_CONFIG_GLOBAL,'[safe]\n'+[site,remote].map(p=>'directory = '+JSON.stringify(p.replaceAll('\\','/'))+'\n').join(''));
+  fs.mkdirSync(site);
+  function git(cwd,...args) {
+    return execFileSync(toolExecutable('git'),['-c','user.name=Fixture','-c','user.email=fixture@example.test','-c','commit.gpgSign=false',...args],
+      {cwd,env:gitEnvironment(),windowsHide:true,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+  }
+  assert.equal(inspectGit(site).state,'outside-repository');
+  git(site,'init','--initial-branch=main');
+  assert.equal(inspectGit(site).state,'unborn');
+  git(site,'commit','--allow-empty','-m','Baseline');
+  const baseline=git(site,'rev-parse','HEAD');
+  assert.equal(inspectGit(site).state,'ready');
+  fs.mkdirSync(path.join(site,'nested'));
+  assert.equal(inspectGit(path.join(site,'nested')).state,'nested-site');
+  const page=path.join(site,'page.md');
+  fs.writeFileSync(page,'Draft');
+  assert.equal(inspectGit(site).state,'dirty');
+  git(site,'add','page.md');
+  assert.equal(inspectGit(site).clean,false);
+  git(site,'commit','-m','Page');
+  git(site,'checkout','-b','side',baseline);
+  git(site,'commit','--allow-empty','-m','Side');
+  git(site,'checkout','main');
+  git(site,'merge','--no-commit','--no-ff','side');
+  const merging=inspectGit(site);
+  assert.equal(merging.clean,true);
+  assert.equal(merging.state,'in-progress');
+  assert.equal(merging.operation,'merge');
+  git(site,'merge','--abort');
+  git(site,'remote','add','origin',remote);
+  assert.equal(inspectGit(site).state,'no-upstream');
+  git(site,'update-ref','refs/remotes/origin/main','HEAD');
+  git(site,'branch','--set-upstream-to','origin/main','main');
+  const synced=inspectGit(site);
+  assert.equal(synced.state,'verify-upstream');
+  assert.equal(synced.upstream,'origin/main');
+  assert.equal(synced.ahead,0);
+  assert.equal(synced.behind,0);
+  git(site,'update-ref','refs/remotes/origin/main',baseline);
+  const changed=inspectGit(site);
+  assert.equal(changed.state,'diverged');
+  assert.equal(changed.ahead,1);
+  assert.equal(changed.behind,0);
+  assert.equal(git(site,'rev-parse','refs/remotes/origin/main'),baseline);
+  git(site,'update-ref','-d','refs/remotes/origin/main');
+  assert.equal(inspectGit(site).state,'remote-unverified');
+  git(site,'checkout','--detach',baseline);
+  assert.equal(inspectGit(site).state,'detached');
+});

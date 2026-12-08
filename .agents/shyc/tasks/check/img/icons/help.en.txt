@@ -1,0 +1,3 @@
+shyc check/img/icons [dir]  #Image icon resources
+
+Default directory: public.

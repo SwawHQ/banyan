@@ -1,9 +1,0 @@
-swban upgrade/step08_maps  #Ensure _map.toml multi-section article references
-
-Target state:
-- Keep one copy of each article in its primary section; list it in additional sections via refs in each target section's _map.toml.
-- Match the _map.toml format from the target Module archetype.
-- Verify reference targets and list output in every enabled language while keeping original article URLs unchanged.
-- If the site does not need multi-section listings, continue to the next step.
-
-List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

@@ -1,0 +1,3 @@
+shyc check/img/share [dir]  #Generated share images
+
+Default directory: public.

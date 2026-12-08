@@ -1,1 +1,0 @@
-swban base/gh/check  #检查所选 GitHub CLI

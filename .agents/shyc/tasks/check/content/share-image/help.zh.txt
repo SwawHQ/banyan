@@ -1,0 +1,3 @@
+shyc check/content/share-image [site]  #分享图字段声明
+
+默认检查当前站点。

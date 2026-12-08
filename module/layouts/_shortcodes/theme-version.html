@@ -1,7 +1,7 @@
 {{- $themeVersion := "" -}}
 {{- $themeFound := false -}}
 {{- range hugo.Deps -}}
-  {{- if or (eq .Path "github.com/SwawHQ/banyan/module") (eq .Path "banyan") -}}
+  {{- if or (eq .Path "github.com/SwawHQ/shycomet/module") (eq .Path "shycomet") -}}
     {{- $themeFound = true -}}
     {{- $themeVersion = .Version -}}
     {{- with .Replace -}}{{- $themeVersion = .Version -}}{{- end -}}

@@ -1,0 +1,1 @@
+shyc check/http/speculation <url>  #Inline speculation rules

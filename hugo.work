@@ -2,4 +2,7 @@ go 1.18
 
 use .
 
-replace github.com/SwawHQ/banyan/module => ./module
+use ./module
+
+// The site's published pin stays local until the first ShyComet Module release.
+replace github.com/SwawHQ/banyan/module v0.2.0 => ./module

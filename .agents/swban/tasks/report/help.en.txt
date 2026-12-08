@@ -1,3 +1,0 @@
-swban help/en report  #Output reports
-
-Choose a child command:

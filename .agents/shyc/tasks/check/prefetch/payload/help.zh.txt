@@ -1,0 +1,3 @@
+shyc check/prefetch/payload [dir]  #页面预取数据与脚本
+
+默认目录：public。

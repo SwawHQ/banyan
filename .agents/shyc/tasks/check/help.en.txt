@@ -1,0 +1,3 @@
+shyc help/en check  #Site checks
+
+Choose a child command:

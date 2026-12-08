@@ -1,7 +1,7 @@
 ---
 title: 短代码参考
 url: p/shortcodes/
-description: 查阅 Banyan 正文短代码的用途、参数和调用示例。
+description: 查阅 ShyComet 正文短代码的用途、参数和调用示例。
 date: 2026-11-24
 lastmod: 2026-11-24
 ---

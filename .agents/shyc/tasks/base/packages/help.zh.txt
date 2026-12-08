@@ -1,0 +1,1 @@
+shyc help/zh base/packages  #技能依赖包

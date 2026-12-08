@@ -1,8 +1,0 @@
-swban upgrade/step16_resources  #确保 assets/deploy/external-resources.toml 外部资源声明
-
-期望终态：
-- assets/deploy/external-resources.toml 格式符合目标参考包规范，保留本站所需的全部外部资源条目与校验信息。
-- 逐项核对目标路径和下载地址。需要验证下载时，在站点的独立临时副本根目录运行 swban sync/resources --force <id>，并检查副本中写入的文件。
-- 若本站未声明外部资源，确认后直接进入下一步。
-
-完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

@@ -1,8 +1,0 @@
-swban upgrade/step13_assets  #Ensure assets/site branding resources, palette and overrides
-
-Target state:
-- Preserve existing site icons and brand media, and supply required files for enabled features (favicon.ico or favicon.link.*, apple-touch-icon.png, plus pwa-192.png, pwa-256.png and pwa-512.png when manifest is enabled).
-- Verify the palette path in params.appearance.palette, any custom robots.txt.tmpl and home art resources.
-- Review custom site overrides outside assets/site/ and assets/deploy/ (such as custom CSS, JS or layouts/) for compatibility with the target Module.
-
-List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

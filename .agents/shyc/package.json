@@ -1,0 +1,11 @@
+{
+  "name": "shyc",
+  "version": "0.2.0",
+  "shycometModule": "github.com/SwawHQ/shycomet/module",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@iarna/toml": "2.2.5",
+    "yaml": "2.9.1"
+  }
+}

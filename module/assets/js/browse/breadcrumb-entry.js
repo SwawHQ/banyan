@@ -5,7 +5,7 @@ import { readFieldValue } from './navigation-state.contract.js';
 
 initializeBreadcrumbNavigation();
 initBreadcrumbSort();
-window.addEventListener('banyan:sortschange', () => refreshBreadcrumbColumns());
+window.addEventListener('shycomet:sortschange', () => refreshBreadcrumbColumns());
 
 window.addEventListener('hashchange', async (event) => {
     const previous = new URL(event.oldURL);

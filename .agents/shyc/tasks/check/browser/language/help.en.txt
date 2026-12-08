@@ -1,0 +1,3 @@
+shyc help/en check/browser/language  #Language navigation checks
+
+Choose a child command:

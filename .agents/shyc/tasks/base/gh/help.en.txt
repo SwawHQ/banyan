@@ -1,0 +1,5 @@
+shyc base/gh [arguments...]  #Run GitHub CLI; use --help for details
+
+Pass arguments to the selected tool.
+
+shyc base/gh --help

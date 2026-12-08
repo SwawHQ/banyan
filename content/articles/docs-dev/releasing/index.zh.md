@@ -8,11 +8,11 @@ description: 整理版本说明，依次发布 Go Module 和项目标签，并�
 
 ## 变更记录
 
-在 Banyan 仓库的 `content/articles/changelog/unreleased/index.md`
+在 ShyComet 仓库的 `content/articles/changelog/unreleased/index.md`
 及其中文译文记录用户可见的变化、配置要求和实际修复。
 合并同类条目，不记录内部重构、测试细节或仅属于消费站点的变化。首次发布说明主要能力、使用要求和已知限制，不列开发期旧格式的迁移历史。后续版本只记录相对上一发布版的用户变化；需要操作时，说明受影响配置和处理步骤。
 
-发布时将该 bundle 移至 Banyan 仓库的
+发布时将该 bundle 移至 ShyComet 仓库的
 `content/articles/changelog/vX.Y.Z/`，把 `title` 设为 `vX.Y.Z`、
 `url` 设为 `p/vX.Y.Z/`，把 `date` 和 `lastmod` 设为发布日期。
 新建 unreleased bundle，将 `date` 和 `lastmod` 设为新页面的首次发布日期；“未发布”指软件版本状态。集合布局会自动列出版本页面。
@@ -21,11 +21,11 @@ description: 整理版本说明，依次发布 Go Module 和项目标签，并�
 
 ## 发布主题版本
 
-在待发布工作区运行 `swban deploy/release/pack/dev`，将生成的开发包解压到参考站仓库之外的独立目录。从解压目录运行升级步骤，以参考站为旧站，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。回到待发布工作区，用 `swban dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 Banyan 发布分支。在发布仓库的根目录或子目录调用该工作区自带的 swban，使用不带前缀 v 的版本号。
+在待发布工作区运行 `shyc deploy/release/pack/dev`，将生成的开发包解压到参考站仓库之外的独立目录。从解压目录运行升级步骤，以参考站为旧站，按[更新步骤](/zh/p/upgrading/)核对上一发布版到待发布提交的差异，补齐站点配置、内容和本地覆盖。回到待发布工作区，用 `shyc dev/build` 验证本地主题，完成版本说明和功能检查，将待发布改动提交到 ShyComet 发布分支。在发布仓库的根目录或子目录调用该工作区自带的 shyc，使用不带前缀 v 的版本号。
 
 ```text
-swban deploy/release 0.1.0 --check  #查看分支、待更新文件和标签计划
-swban deploy/release 0.1.0          #发布或继续该版本
+shyc deploy/release 0.1.0 --check  #查看分支、待更新文件和标签计划
+shyc deploy/release 0.1.0          #发布或继续该版本
 ```
 
 1. 命令更新 Skill 和 Theme 版本，用本地 Module 构建参考站，再一起推送发布分支和 `module/v0.1.0`。
@@ -37,22 +37,22 @@ Module 已发布时，重跑同一命令会核对主题源码并继续验证站�
 也可以分开运行两个阶段。先运行 Module 命令，确认正式版本可用后再运行整仓命令。两个命令都接受 `--check`。
 
 ```text
-swban deploy/release/tag/module 0.1.0   #发布 Module 标签
-swban deploy/release/tag/project 0.1.0  #固定正式 Module、验证构建并发布整仓标签
+shyc deploy/release/tag/module 0.1.0   #发布 Module 标签
+shyc deploy/release/tag/project 0.1.0  #固定正式 Module、验证构建并发布整仓标签
 ```
 
 用项目标签的提交部署参考站并核对版本页面。
 
 ## 生成参考站包
 
-单独补包时，切换到项目标签对应的提交，保持 swban 工具目录和入口脚本干净。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
+单独补包时，切换到项目标签对应的提交，保持 shyc 工具目录和入口脚本干净。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
 
 ```text
-swban deploy/release/pack/dev            #打包当前工作区，含本地 Module
-swban deploy/release/pack vX.Y.Z         #使用该项目标签中的文件和 pack.toml
+shyc deploy/release/pack/dev            #打包当前工作区，含本地 Module
+shyc deploy/release/pack vX.Y.Z         #使用该项目标签中的文件和 pack.toml
 ```
 
-解压后运行 `swban base/packages/ensure`。开发包用 `swban dev/build` 构建，正式包用 `swban build` 构建。
+解压后运行 `shyc base/packages/ensure`。开发包用 `shyc dev/build` 构建，正式包用 `shyc build` 构建。
 
 ## GitHub Release
 
@@ -66,7 +66,7 @@ ghbw.cmd auth login --web      #登录 GitHub
 使用已发布的项目标签创建 Release：
 
 ```text
-ghbw.cmd release create v0.1.0 temp_workspace/banyan-starter-v0.1.0.zip --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #发布参考包及说明
+ghbw.cmd release create v0.1.0 temp_workspace/shycomet-starter-v0.1.0.zip --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #发布参考包及说明
 ```
 
 ## 版本显示

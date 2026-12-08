@@ -41,11 +41,11 @@ params:
 在站点根目录运行：
 
 ```text
-swban build  #构建页面和搜索索引
-swban server    #启动本地预览并建立搜索索引
+shyc build  #构建页面和搜索索引
+shyc server    #启动本地预览并建立搜索索引
 ```
 
-两条命令按用途选择。预览中修改内容后，重启 `swban server` 更新搜索索引。正式发布时上传完整构建产物，其中包含 `pagefind/`。
+两条命令按用途选择。预览中修改内容后，重启 `shyc server` 更新搜索索引。正式发布时上传完整构建产物，其中包含 `pagefind/`。
 
 ## 检查结果
 

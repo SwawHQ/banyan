@@ -1,0 +1,3 @@
+shyc help/en check/prefetch  #Prefetch output checks
+
+Choose a child command:

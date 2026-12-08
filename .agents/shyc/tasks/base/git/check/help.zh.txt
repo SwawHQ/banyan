@@ -1,0 +1,1 @@
+shyc base/git/check  #检查所选 Git

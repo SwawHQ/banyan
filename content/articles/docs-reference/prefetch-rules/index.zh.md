@@ -56,7 +56,7 @@ tail = "eager"
 # 需要按左侧深度配置时，可追加：
 # "root+1" = "moderate"
 
-# 原生增强；Banyan 根参考配置对尾列文件夹使用 moderate，可改为 off。
+# 原生增强；ShyComet 根参考配置对尾列文件夹使用 moderate，可改为 off。
 [prefetch.prerender]
 default = "off"
 
@@ -64,8 +64,8 @@ default = "off"
 tail = "moderate"
 ```
 
-Banyan 根参考配置关闭预取。开启后，前端自动选择一个机制：
-原生 Speculation Rules → 已活动且匹配本站脚本和范围的 Banyan SW → link prefetch。
+ShyComet 根参考配置关闭预取。开启后，前端自动选择一个机制：
+原生 Speculation Rules → 已活动且匹配本站脚本和范围的 ShyComet SW → link prefetch。
 没有可用机制时停止。浏览器支持原生规则但因设置或资源限制拒绝预取时，
 不额外用另一套机制强制请求。
 
@@ -84,7 +84,7 @@ SW／link 使用上表的触发方式。节省流量或 2G 连接关闭批量、
 悬停和可见预取，明确交互仍可预取。
 
 `prerender` 表沿用图标和列范围，未单独指定的范围使用 `off`。
-Banyan 根参考配置将尾列文件夹设为 `moderate`；站点可将其改为 `off`。
+ShyComet 根参考配置将尾列文件夹设为 `moderate`；站点可将其改为 `off`。
 仅在基础规则开启且选择原生机制时生效。它增加原生预渲染，
 不会改变 SW/link 的基础预取强度。总开关关闭时两者都关闭。
 原生 prefetch 请求页面 HTML；prerender 加载资源并运行页面脚本。

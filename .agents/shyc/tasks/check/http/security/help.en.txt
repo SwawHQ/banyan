@@ -1,0 +1,1 @@
+shyc check/http/security <url>  #Security response headers

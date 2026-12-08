@@ -1,3 +1,0 @@
-swban deploy/release/pack <vX.Y.Z> [--output <file.zip>]       #Build the starter from the project tag's pack.toml
-
-swban deploy/release/pack/dev [--output <file.zip>]  #Pack the working tree with its local Module

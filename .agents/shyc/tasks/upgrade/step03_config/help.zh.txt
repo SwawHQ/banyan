@@ -1,0 +1,13 @@
+shyc upgrade/step03_config <旧站目录>  #确保 go.mod 主题依赖与 hugo.toml
+
+从目标参考包运行本步，比对旧站 go.mod 与 hugo.toml。 modulePin 列出旧站和参考包固定的 Module 版本、比对结果及旧站的 replace 声明。
+
+期望终态：
+- 先核对本地 replace 并保存 _vendor/ 中的定制，再在 go.mod 固定目标 Module 版本。保留本站模块名和其他依赖，由 Hugo 更新 go.sum。
+- 使用 _vendor/ 的旧站：在旧站根目录运行 shyc base/hugo mod vendor 重新生成副本，再用 shyc base/hugo mod graph 核对实际使用的 ShyComet 版本。
+- 从旧站根目录运行 shyc base/hugo config mounts，报告旧站使用的 Module 目录。paths.moduleDir 显示参考包使用的目录。
+- 站点根目录存在 hugo.toml，包含参考包内所需配置字段，并建议按参考包字段顺序排列以便比对。
+- 保留本站域名、语言、URL 规则及明确有效的自有配置；拆分配置先看生效值；非 Hugo 源站提取原配置转换新建。
+- 冲突、用途不明或清单以外的定制先与用户对齐。
+
+完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

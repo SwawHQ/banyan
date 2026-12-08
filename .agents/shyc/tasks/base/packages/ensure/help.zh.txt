@@ -1,0 +1,1 @@
+shyc base/packages/ensure [--force]  #准备技能解析依赖

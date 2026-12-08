@@ -37,7 +37,7 @@ swcl edgeone/cli whoami --json  #核对身份与工作区
 swcl edgeone/cli makers deploy "$build" -n <项目名> -e production -a overseas --skip-ai-gateway-sync --json  #发布静态站点
 ```
 
-已有上传项目使用原项目名和区域。新项目完成首次生产部署后，可将环境改为 `preview` 发布预览。Banyan 生成的 `edgeone.json` 只含交付规则，直接随产物上传。
+已有上传项目使用原项目名和区域。新项目完成首次生产部署后，可将环境改为 `preview` 发布预览。ShyComet 生成的 `edgeone.json` 只含交付规则，直接随产物上传。
 
 其他系统可通过控制台上传；平台入口见 [Makers 文档](https://pages.edgeone.ai/document)。
 
@@ -64,10 +64,10 @@ cp "$build/edgeone.json" ./edgeone.json  #复制交付规则
 | --- | --- |
 | 根目录 | 站点所在目录；参考站为 `./` |
 | 安装命令 | `true`，工具由构建命令准备 |
-| 构建命令 | `sh swban build` |
+| 构建命令 | `sh shyc build` |
 | 输出目录 | `public` |
 
-`swban build` 同时构建页面和搜索索引。构建日志中应有 Hugo 和 Pagefind 的完成记录。平台支持自定义安装、构建命令和输出目录，见 [Makers 构建指南](https://pages.edgeone.ai/document/build-guide)。
+`shyc build` 同时构建页面和搜索索引。构建日志中应有 Hugo 和 Pagefind 的完成记录。平台支持自定义安装、构建命令和输出目录，见 [Makers 构建指南](https://pages.edgeone.ai/document/build-guide)。
 
 Makers 从项目根目录读取 `edgeone.json`。修改部署开关、路由、重定向或 CSP 后，重新构建并复制生成文件。本地和平台使用相同源码、工具版本和构建参数，以保持 CSP 一致。配置位置见 [edgeone.json 说明](https://pages.edgeone.ai/document/edgeone-json)。
 

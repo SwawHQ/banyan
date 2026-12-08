@@ -1,9 +1,0 @@
-swban upgrade/step07_articles  #Ensure article sections, front matter, languages and page bundles
-
-Target state:
-- Place each article under its primary section as a page bundle with its images and attachments, aligned with enabled languages.
-- Preserve existing paths, public URLs and translations; record any changed public URLs for redirects.toml in step15_redirects.
-- Apply parent cascades before filling missing required front matter fields against the matching archetype; for non-Hugo sources, confirm a field-mapping table before batch conversion.
-- Verify images and attachments alongside the pages that use them (layouts and shortcodes are scanned across content/ in step11_layouts and step12_shortcodes); group affected articles by issue and confirm exceptions with the user.
-
-List changes, retained items and open decisions for the user. Commit after the user approves the changes, then continue with a clean working tree.

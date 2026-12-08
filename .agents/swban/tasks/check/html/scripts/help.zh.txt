@@ -1,3 +1,0 @@
-swban check/html/scripts [dir]  #脚本引用、加载边界与页面控件
-
-默认目录：public。

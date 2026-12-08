@@ -1,0 +1,10 @@
+shyc server/pagefind.off [Hugo arguments...]  #Preview the site without indexing search
+
+hugo server --buildDrafts --disableFastRender --noHTTPCache --port 5678 --bind 127.0.0.1 --renderToMemory=false --cleanDestinationDir=false
+Preview includes drafts and live reload. Output stays in Hugo’s publishDir (default public/). Additional arguments go to Hugo.
+Pagefind is skipped. Existing indexes are kept.
+
+shyc server/pagefind.off -p 8080         #Use port 8080
+shyc server/pagefind.off -D=false        #Exclude drafts
+shyc server/pagefind.off --bind 0.0.0.0  #Listen on all IPv4 addresses
+shyc base/hugo server --help             #Show Hugo server options

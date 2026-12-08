@@ -1,0 +1,4 @@
+shyc upgrade/guide [en|zh]  #Print the full stage-by-stage upgrade guide at once
+
+Outputs the top-level upgrade rules followed by all step00 through step18 guides in order for upfront assessment.
+When executing the upgrade, run each step command individually.

@@ -1,3 +1,0 @@
-swban check/sitemap [dir]  #sitemap 与索引状态
-
-默认目录：public。

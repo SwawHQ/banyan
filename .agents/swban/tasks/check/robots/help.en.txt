@@ -1,3 +1,0 @@
-swban check/robots [dir]  #robots.txt Sitemap URLs
-
-Default directory: public.

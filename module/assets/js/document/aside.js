@@ -1,6 +1,6 @@
 import { readStorage, writeStorage } from '../preferences/storage.js';
 
-const PREFERENCE_KEY = 'banyan:document-aside-expanded';
+const PREFERENCE_KEY = 'shycomet:document-aside-expanded';
 const toggle = document.getElementById('document-aside-toggle');
 const aside = document.getElementById('document-aside');
 

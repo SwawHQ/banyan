@@ -118,7 +118,7 @@ import {
         }
     }
 
-    window.addEventListener('banyan:prefetch-state', refresh);
+    window.addEventListener('shycomet:prefetch-state', refresh);
     if (supportsServiceWorkerApi()) navigator.serviceWorker.addEventListener('controllerchange', inspectWorker);
     document.addEventListener('DOMContentLoaded', function () {
         // The later runtime listener opens the shared readiness gate first.

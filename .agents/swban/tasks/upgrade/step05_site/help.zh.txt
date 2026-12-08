@@ -1,9 +1,0 @@
-swban upgrade/step05_site  #核对各语言站点根页与页面配置继承
-
-期望终态：
-- 按各启用语言的 contentDir 和内容挂载定位已有根页。独立语言目录可用 _index.md；共用目录时，默认语言可用 _index.md，其他语言用 _index.<lang>.md。
-- 各语言站点根页的站名（title）、描述（description）、浏览器标题（params.browser_title）和页面布局（layout，默认 page-root-navigation）准确无误。
-- 页面配置继承（cascade，例如默认文章布局 page-article-rss）已按本站需要确定，为后续栏目与文章提供统一继承基准。
-- 按参考包 content/_index.<lang>.md 的字段顺序整理新建文件；冲突或用途不明的字段先与用户对齐。
-
-完成本步后，列出改动项、保留项和待定项，请用户核对。获准后提交，保持工作区干净再进入下一步。

@@ -1,3 +1,0 @@
-swban check/build-version [dir]  #页面与 SW 构建版本
-
-默认目录：public。

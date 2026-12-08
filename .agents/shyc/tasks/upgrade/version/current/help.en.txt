@@ -1,0 +1,4 @@
+shyc upgrade/version/current [directory]  #Identify the current official comparison base
+
+Default: current site directory. Output JSON: old, source and basis; modified reports local Git changes when available.
+Use old as the official base when tracing a local customization. A null old gives exit code 1; candidate is the declared version.

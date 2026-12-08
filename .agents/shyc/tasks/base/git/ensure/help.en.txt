@@ -1,0 +1,3 @@
+shyc base/git/ensure [--force]  #Prepare Git
+
+  --force  Install the pinned portable tool
