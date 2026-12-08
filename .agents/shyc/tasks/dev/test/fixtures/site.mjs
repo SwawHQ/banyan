@@ -1,7 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import {hugoEnvironment} from '../../../base/hugo/run.mjs';
-import {readRelease} from '../../../_shared/shycomet.mjs';
 import {loadDependency} from '../../../_shared/dependencies.mjs';
 
 export const fixtureSiteMounts='\n[[module.mounts]]\nsource = "assets"\ntarget = "assets"\n'+
@@ -44,9 +43,9 @@ export function writeDelivery(assets,text) {
 }
 
 export function previewWorkspace(source) {
-  const {module,version}=readRelease();
-  fs.copyFileSync(new URL('../../../../../../hugo.work',import.meta.url),path.join(source,'hugo.work'));
-  fs.writeFileSync(path.join(source,'go.mod'),'module example.test/preview\n\ngo 1.18\n\nrequire '+module+' v'+version+'\n');
+  for (const name of ['go.mod','go.sum','hugo.work']) {
+    fs.copyFileSync(new URL('../../../../../../'+name,import.meta.url),path.join(source,name));
+  }
 }
 
 export function fixtureEnvironment(work) {
