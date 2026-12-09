@@ -185,9 +185,9 @@ test('robots templates follow the native switch and render site context',()=>{
       assert.equal(result.status,0,log);
       const file=path.join(root,'public/robots.txt');
       assert.equal(fs.existsSync(file),variant!=='disabled');
-      if(variant==='default')assert.equal(fs.readFileSync(file,'utf8').trim(),
+      if(variant==='default')assert.equal(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n').trim(),
         'User-agent: *\nAllow: /\n\nSitemap: https://example.test/base/sitemap.xml');
-      if(variant==='custom')assert.equal(fs.readFileSync(file,'utf8').trim(),
+      if(variant==='custom')assert.equal(fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n').trim(),
         '# My site\nUser-agent: ExampleBot\nDisallow: /private/\nSitemap: https://example.test/base/sitemap.xml');
       assert.equal(fs.existsSync(path.join(root,'public/site/robots.txt.tmpl')),false,'Template source stays unpublished');
     }
