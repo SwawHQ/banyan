@@ -25,6 +25,7 @@ done
     assert.equal(binding.source,"managed",name);
   }
 '
+sh shyc base/packages/ensure
 SHYC_TEST_DEV=1 "$node" --test "$skill"/tasks/_shared/tools/_tests/linux*.test.mjs \
   "$skill"/tasks/_shared/tools/_tests/mac.test.mjs \
   "$skill"/tasks/help/_tests/help.test.mjs \
@@ -33,7 +34,6 @@ SHYC_TEST_DEV=1 "$node" --test "$skill"/tasks/_shared/tools/_tests/linux*.test.m
   "$skill"/tasks/server/_tests/*.test.mjs
 sh shyc base/node/ensure --force
 sh shyc base/node/npm --version
-sh shyc base/packages/ensure
 HUGO_MODULE_WORKSPACE=hugo.work sh shyc doctor
 output=${RUNNER_TEMP:?}/shycomet-macos-arm64-output
 sh shyc dev/build --destination "$output"

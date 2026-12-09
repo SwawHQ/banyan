@@ -3,7 +3,7 @@ title: Unreleased
 url: p/unreleased/
 description: Changes for the next ShyComet release.
 date: 2026-11-22
-lastmod: 2026-12-05
+lastmod: 2026-12-08
 ---
 
 - The project is now ShyComet. Use the `shyc` command and the `shycomet-helper` site maintenance Skill.
@@ -23,3 +23,4 @@ lastmod: 2026-12-05
 - Replace each `home-art` bundle call with `art-wind` and move the translated wind settings into its JSON body. Use ordinary Markdown for a text-only home.
 - Replace `page-home` with `page-root-navigation` at each language root and `page-content-only` for the Home entry. The root opens with only navigation. In `content/home/index*.md`, set `page_heading: true` on the wind scene that supplies the page heading.
 - Activate a selected navigation entry to return to its list. A partially visible column slides into alignment when the shorter canvas reaches its end. Opening the link in a new tab still opens the entry.
+- Starter packaging prepares its tools on first use. Windows tool installation can extract files under long paths.

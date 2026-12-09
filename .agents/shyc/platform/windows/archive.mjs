@@ -25,6 +25,7 @@ export async function extractZip(archive, destination, tool) {
       if (end < 0) return;
       try {
         const plan = extractionPlan(JSON.parse(output.slice(0,end)).entries, destination, tool);
+        for (const entry of plan) entry.target = path.toNamespacedPath(entry.target);
         planned = true;
         child.stdin.end(JSON.stringify(plan) + '\n');
       } catch (error) { failure = error; child.kill(); }
