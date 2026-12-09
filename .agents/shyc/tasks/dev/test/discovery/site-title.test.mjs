@@ -67,7 +67,7 @@ test('homepage titles supply localized site metadata independently of navigation
       assert.equal(titleOf(read(output,prefix,'custom/index.html')),'Custom '+label+' - '+title);
       assert.equal(titleOf(read(output,prefix,'index.xml')),title);
       assert.equal(titleOf(read(output,prefix,'articles/index.xml')),'Collection '+label+' on '+title);
-      assert.equal(read(output,prefix,'llms.txt').split('\n')[0],'# '+title+' - '+label);
+      assert.equal(read(output,prefix,'llms.txt').split(/\r?\n/)[0],'# '+title+' - '+label);
       const rssLink=extractStartTags(html,'link').find(tag=>extractTagAttribute(tag,'type')==='application/rss+xml');
       assert.equal(extractTagAttribute(rssLink,'title'),title);
       const manifestLink=extractStartTags(html,'link').find(tag=>extractTagAttribute(tag,'rel')==='manifest');
@@ -126,7 +126,7 @@ test('the default language controls shared metadata while language weights only 
       const choices=extractStartTags(languagePage,'a').filter(tag=>extractTagAttribute(tag,'data-language-choice'));
       assert.deepEqual(choices.map(tag=>extractTagAttribute(tag,'data-language-choice')),['zh','en'],'Language choices retain weight order.');
       const llms=read(output,prefix,'llms.txt');
-      assert.equal(llms.split('\n')[0],'# '+title+' - '+label);
+      assert.equal(llms.split(/\r?\n/)[0],'# '+title+' - '+label);
       assert.ok(llms.includes(language.prefix?'- [English](<https://example.test/'+defaultPrefix+'llms.txt>)':'- [中文](<https://example.test/zh/llms.txt>)'));
     }
     assert.equal(manifests.size,1,'All languages share the default-language manifest.');

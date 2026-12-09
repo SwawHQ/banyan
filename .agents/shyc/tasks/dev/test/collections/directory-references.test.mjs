@@ -134,7 +134,7 @@ test('page descriptions override localized home defaults and missing defaults fa
       const articlePath=home.prefix==='/zh'?'p/translated-item':'p/item';
       assert.equal(extractMetaContent(read(home.prefix+'/'+articlePath,'index.html',destination),'description'),
         'Description for Shared '+(home.prefix?'.'+home.prefix.slice(1):'')+'.');
-      assert.ok(read(home.prefix,'llms.txt',destination).includes('\n> '+home.description+'\n'));
+      assert.ok(read(home.prefix,'llms.txt',destination).split(/\r?\n/).includes('> '+home.description));
     }
     write(homes[0].file,homes[0].original.replace(/^description:.*\r?\n/m,''));
     const result=build(source,path.join(work,'missing-home-description'));

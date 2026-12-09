@@ -1,3 +1,4 @@
+import {ensureDependencies} from '../../../_shared/dependencies.mjs';
 import {parseArguments} from '../../../_shared/arguments.mjs';
 import path from 'node:path';
 import {releaseRoot} from '../workspace.mjs';
@@ -11,6 +12,7 @@ try {
   },process.argv.slice(2));
   await prepareTools(['git']);
   const cwd=releaseRoot();
+  await ensureDependencies();
   if (options.output) options.output=path.resolve(options.output);
   console.log(pack({...options,cwd}));
 } catch (error) {

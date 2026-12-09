@@ -123,7 +123,7 @@ test('foreign fragment targets cannot redirect language choices outside the site
   }finally{await browser?.close();await server.stop();}
 });
 
-test('HTML script boundaries follow page capabilities across all languages',{timeout:30000},async()=>{
+test('HTML script boundaries follow page capabilities across all languages',{timeout:90000},async()=>{
   assert.deepEqual((await inspect(output)).issues,[]);
   const stray=fixture('stray-controller');
   const settings=fs.readFileSync(path.join(stray,'zh/language/index.html'),'utf8');

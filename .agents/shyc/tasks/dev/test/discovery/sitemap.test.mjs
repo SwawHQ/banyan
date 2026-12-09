@@ -90,12 +90,12 @@ test('sitemap and grouped LLMS share rendered HTML pages, exclusions and metadat
     assert.ok(locs.includes(`https://example.test${prefix}/sitemap-parent/sitemap-parent-child/`),'A disabled parent must not hide an eligible child');
     const llms=fs.readFileSync(path.join(output,prefix,'llms.txt'),'utf8');
     assertLlmsMatchesSitemap(llms,locs);
-    const special=llms.split('\n').find(line=>line.includes('/d/llms-special/'));
+    const special=llms.split(/\r?\n/).find(line=>line.includes('/d/llms-special/'));
     assert.ok(special,'The article permalink must follow its physical directory');
     assert.ok(special.includes('[LLMS \\[brackets\\] \\*stars\\* \\`code\\`]'),special);
     assert.ok(special.endsWith(': First \\[detail\\] Second \\_value\\_'),special);
     assert.equal([...llms.slice(0,llms.indexOf(special)).matchAll(/^## (.+)$/gm)].at(-1)[1],'LLMS Group','Group by Hugo hierarchy');
-    const undescribed=llms.split('\n').find(line=>line.includes('/d/llms-undescribed/'));
+    const undescribed=llms.split(/\r?\n/).find(line=>line.includes('/d/llms-undescribed/'));
     assert.match(undescribed,/^\- \[LLMS undescribed\]\(<https:\/\/example\.test(?:\/zh|\/ar)?\/d\/llms-undescribed\/>\)$/);
     const groups=llms.split(/^## /m).slice(1);
     const shared='https://example.test'+prefix+'/d/llms-special/';

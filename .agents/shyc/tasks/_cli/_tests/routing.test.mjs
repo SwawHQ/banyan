@@ -8,7 +8,7 @@ import {installCliFixture} from './fixture.mjs';
 
 let work,skill,site;
 before(() => {
-  const parent = path.join(os.tmpdir(),'swaw/shycomet/dispatch-tests');
+  const parent = path.join(fs.realpathSync.native(os.tmpdir()),'swaw/shycomet/dispatch-tests');
   fs.mkdirSync(parent,{recursive:true});
   work = fs.mkdtempSync(path.join(parent,'run-'));
   skill = path.join(work,'shyc with spaces 树');
