@@ -1,6 +1,6 @@
 {
   "name": "shyc",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "shycometModule": "github.com/SwawHQ/shycomet/module",
   "private": true,
   "type": "module",

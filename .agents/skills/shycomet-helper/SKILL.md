@@ -3,7 +3,7 @@ name: shycomet-helper
 description: 协助安装、定制、升级、开发、测试和部署基于 ShyComet Hugo Theme 的站点，并准备所需的本地工具。
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   module: "github.com/SwawHQ/shycomet/module"
 ---
 

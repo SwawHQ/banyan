@@ -1,5 +1,5 @@
 name = "shycomet"
-version = "0.2.0"
+version = "0.3.0"
 license = "MIT"
 licenselink = "https://github.com/SwawHQ/shycomet/blob/main/module/LICENSE"
 description = "A Finder-like Hugo theme."
