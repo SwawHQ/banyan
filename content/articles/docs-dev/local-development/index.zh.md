@@ -102,9 +102,9 @@ shyc help/zh deploy          #查看各平台的部署准备方案
 EdgeOne 部署方式见
 [EdgeOne 说明](https://github.com/SwawHQ/shycomet/blob/main/.agents/skills/shycomet-helper/references/edgeone.md)。
 
-ShyComet 参考站点部署在 `https://banyan.swaw.com/`；文档入口为
-`https://banyan.swaw.com/articles/docs-start/`，版本说明入口为
-`https://banyan.swaw.com/articles/changelog/`。构建时保留各站点自己的 `baseURL`。
+ShyComet 参考站点部署在 `https://shycomet.com/`；文档入口为
+`https://shycomet.com/articles/docs-start/`，版本说明入口为
+`https://shycomet.com/articles/changelog/`。构建时保留各站点自己的 `baseURL`。
 
 ## 下一步
 

@@ -25,7 +25,7 @@ outputFormats.LLMS.notAlternative = true
 ###############################################################################
 
 # Site settings (edit below)
-baseURL = "https://banyan.swaw.com/"
+baseURL = "https://shycomet.com/"
 # Optional Hugo cache directory for downloaded modules and other cached files. Windows default: %LOCALAPPDATA%/hugo_cache
 # cacheDir = ""
 timeZone = "UTC"

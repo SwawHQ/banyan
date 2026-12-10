@@ -16,8 +16,8 @@ description: 整理版本说明，依次发布 Go Module 和项目标签，并�
 `content/articles/changelog/vX.Y.Z/`，把 `title` 设为 `vX.Y.Z`、
 `url` 设为 `p/vX.Y.Z/`，把 `date` 和 `lastmod` 设为发布日期。
 新建 unreleased bundle，将 `date` 和 `lastmod` 设为新页面的首次发布日期；“未发布”指软件版本状态。集合布局会自动列出版本页面。
-版本说明发布在 `https://banyan.swaw.com/p/vX.Y.Z/`，中文在
-`https://banyan.swaw.com/zh/p/vX.Y.Z/`；内容目录移动不改变这些正文网址。
+版本说明发布在 `https://shycomet.com/p/vX.Y.Z/`，中文在
+`https://shycomet.com/zh/p/vX.Y.Z/`；内容目录移动不改变这些正文网址。
 
 ## 发布主题版本
 
@@ -66,7 +66,7 @@ ghbw.cmd auth login --web      #登录 GitHub
 使用已发布的项目标签创建 Release：
 
 ```text
-ghbw.cmd release create v0.1.0 temp_workspace/shycomet-starter-v0.1.0.zip --verify-tag --notes https://banyan.swaw.com/p/v0.1.0/  #发布参考包及说明
+ghbw.cmd release create v0.1.0 temp_workspace/shycomet-starter-v0.1.0.zip --verify-tag --notes https://shycomet.com/p/v0.1.0/  #发布参考包及说明
 ```
 
 ## 版本显示

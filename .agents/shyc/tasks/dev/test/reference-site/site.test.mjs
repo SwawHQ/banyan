@@ -25,7 +25,7 @@ import {createStaticSiteServer} from '../../../check/browser/_shared/server.mjs'
 import {loadChromium} from '../../../_shared/browser/runtime.mjs';
 import {check as checkHome} from '../../../check/browser/home/check.mjs';
 
-const root=fileURLToPath(new URL('../../../../../../',import.meta.url)),origin='https://banyan.swaw.com';
+const root=fileURLToPath(new URL('../../../../../../',import.meta.url)),origin='https://shycomet.com';
 const languages=['en','zh','ar'],prefixes=['','zh/','ar/'],suffixes=['','.zh','.ar'];
 const docSections=['docs-start','docs-content','docs-appearance','docs-publish','docs-features','docs-dev','docs-reference'];
 let work,output,documentation;

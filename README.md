@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md)
 
 A single article can appear in multiple categories while keeping one canonical URL — with zero frontend frameworks, pure static output, and a bundled AI Agent toolchain.
 
-[Reference site & docs (banyan.swaw.com)](https://banyan.swaw.com/) ·
+[Reference site & docs (shycomet.com)](https://shycomet.com/) ·
 [Live showcase (swaw.com)](https://swaw.com/)
 
 ## Key Features
@@ -118,14 +118,14 @@ Use `shyc dev/build` to verify changes before release. The release process updat
 
 - [Project glossary (Chinese)](content/articles/docs-reference/glossary/index.zh.md)
 - [Getting started (Chinese)](content/articles/docs-start/getting-started/index.zh.md)
-- [Site configuration (Chinese)](https://banyan.swaw.com/zh/p/site-configuration/)
-- [Lists and products (Chinese)](https://banyan.swaw.com/zh/p/collection-lists/)
-- [Page regions (Chinese)](https://banyan.swaw.com/zh/p/layout-slots/)
-- [Delivery and caching (Chinese)](https://banyan.swaw.com/zh/p/delivery/)
-- [Security policies and CSP (Chinese)](https://banyan.swaw.com/zh/p/security-csp/)
-- [Site discovery and source links (Chinese)](https://banyan.swaw.com/zh/p/discovery/)
-- [Web App Manifest and icons (Chinese)](https://banyan.swaw.com/zh/p/web-app/)
-- [Development and release guide (Chinese)](https://banyan.swaw.com/zh/articles/docs-dev/)
+- [Site configuration (Chinese)](https://shycomet.com/zh/p/site-configuration/)
+- [Lists and products (Chinese)](https://shycomet.com/zh/p/collection-lists/)
+- [Page regions (Chinese)](https://shycomet.com/zh/p/layout-slots/)
+- [Delivery and caching (Chinese)](https://shycomet.com/zh/p/delivery/)
+- [Security policies and CSP (Chinese)](https://shycomet.com/zh/p/security-csp/)
+- [Site discovery and source links (Chinese)](https://shycomet.com/zh/p/discovery/)
+- [Web App Manifest and icons (Chinese)](https://shycomet.com/zh/p/web-app/)
+- [Development and release guide (Chinese)](https://shycomet.com/zh/articles/docs-dev/)
 
 ## License
 

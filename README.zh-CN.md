@@ -6,7 +6,7 @@
 
 一篇文章可以归入多个栏目。零前端框架，纯静态输出，并随包提供 AI Agent 运维工具链。
 
-[参考站点与文档（banyan.swaw.com）](https://banyan.swaw.com/) ·
+[参考站点与文档（shycomet.com）](https://shycomet.com/) ·
 [应用展示（swaw.com）](https://swaw.com/)
 
 ## 核心特性
@@ -118,14 +118,14 @@ shyc build      #用 go.mod 固定版本构建
 
 - [项目术语表](content/articles/docs-reference/glossary/index.zh.md)
 - [开始使用](content/articles/docs-start/getting-started/index.zh.md)
-- [站点配置](https://banyan.swaw.com/zh/p/site-configuration/)
-- [列表与产品](https://banyan.swaw.com/zh/p/collection-lists/)
-- [页面区域](https://banyan.swaw.com/zh/p/layout-slots/)
-- [交付与缓存](https://banyan.swaw.com/zh/p/delivery/)
-- [安全策略与 CSP](https://banyan.swaw.com/zh/p/security-csp/)
-- [站点发现与来源链接](https://banyan.swaw.com/zh/p/discovery/)
-- [Web App Manifest 与图标](https://banyan.swaw.com/zh/p/web-app/)
-- [开发与发布指南](https://banyan.swaw.com/zh/articles/docs-dev/)
+- [站点配置](https://shycomet.com/zh/p/site-configuration/)
+- [列表与产品](https://shycomet.com/zh/p/collection-lists/)
+- [页面区域](https://shycomet.com/zh/p/layout-slots/)
+- [交付与缓存](https://shycomet.com/zh/p/delivery/)
+- [安全策略与 CSP](https://shycomet.com/zh/p/security-csp/)
+- [站点发现与来源链接](https://shycomet.com/zh/p/discovery/)
+- [Web App Manifest 与图标](https://shycomet.com/zh/p/web-app/)
+- [开发与发布指南](https://shycomet.com/zh/articles/docs-dev/)
 
 ## 许可证
 
