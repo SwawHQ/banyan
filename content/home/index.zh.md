@@ -1,6 +1,5 @@
 ---
 title: ShyComet
-linkTitle: 首页
 description: 在风场中浏览 ShyComet 的文章、产品和使用文档。
 url: home/
 layout: page-content-only

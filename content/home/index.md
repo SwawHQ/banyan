@@ -1,6 +1,5 @@
 ---
 title: ShyComet
-linkTitle: Home
 description: Explore articles, products and documentation in the ShyComet wind scene.
 url: home/
 layout: page-content-only

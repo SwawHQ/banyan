@@ -1,6 +1,5 @@
 ---
 title: ShyComet
-linkTitle: الرئيسية
 description: استكشف مقالات ShyComet ومنتجاته وأدلته في مشهد الرياح.
 url: home/
 layout: page-content-only
