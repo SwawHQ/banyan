@@ -6,4 +6,4 @@ params:
   default_sort: name-asc
 ---
 
-Follow the [installation guide (Chinese)](/zh/p/getting-started/) to download and run ShyComet locally. Browse [all getting-started guides (Chinese)](/zh/articles/docs-start/) for site configuration and your first article.
+Follow the [installation guide](/p/getting-started/) to download and run ShyComet locally. Browse [all getting-started guides (Chinese)](/zh/articles/docs-start/) for site configuration and your first article.

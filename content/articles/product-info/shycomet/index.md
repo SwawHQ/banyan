@@ -38,7 +38,7 @@ ShyComet is free to use and modify under the MIT license.
 
 ## Get started
 
-1. Download the starter ZIP from the [latest release](https://github.com/SwawHQ/shycomet/releases/latest), then follow the [installation guide (Chinese)](/zh/p/getting-started/) to preview the site locally.
+1. Download the starter ZIP from the [latest release](https://github.com/SwawHQ/shycomet/releases/latest), then follow the [installation guide](/p/getting-started/) to preview the site locally.
 2. Set the site identity and write your first article.
 3. Follow the [publishing guide (Chinese)](/zh/p/deploying/) to build and deploy.
 
