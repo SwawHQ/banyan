@@ -17,7 +17,7 @@ layout: page-content-only
 weight: 10
 ---
 
-{{< art-wind >}}{"page_heading":true,"brand_line":"Start here","signals":[{"name":"Guides","url":"https://banyan.swaw.com/articles/docs-start/"}]}{{< /art-wind >}}
+{{< art-wind >}}{"page_heading":true,"brand_line":"Start here","signals":[{"name":"Guides","url":"https://shycomet.com/articles/docs-start/"}]}{{< /art-wind >}}
 ```
 
 `page-content-only` renders the body of a display page at any URL. Supply its heading in Markdown or let one wind scene provide it with `page_heading: true`.
