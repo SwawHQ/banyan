@@ -12,6 +12,3 @@
 # 本机共享技能
 /.agents/skills/swaw-clouds/
 /.agents/skills/gidd/
-
-# 本地参考站打包试作脚本
-/scripts/build-starter.ps1

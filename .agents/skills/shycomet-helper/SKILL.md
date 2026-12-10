@@ -1,6 +1,6 @@
 ---
 name: shycomet-helper
-description: 协助安装、定制、升级、开发、测试和部署基于 ShyComet Hugo Theme 的站点，并准备所需的本地工具。
+description: 协助安装、定制、升级、开发和测试 ShyComet 站点，支持站点部署和迁移，并按需准备 Git、GitHub CLI、Hugo、Node.js、Bun、Go 和浏览器工具。
 license: MIT
 metadata:
   version: "0.3.0"
@@ -9,30 +9,28 @@ metadata:
 
 # ShyComet
 
-Windows x64 使用站点根目录中的 `shyc.cmd`；Linux x64 和 macOS x64/ARM64 使用 `sh shyc`。以下命令简称为 `shyc`。Linux 需有 sh、基础系统工具、curl、tar、sha256sum；macOS 使用系统自带工具。Git 等工具按需复用或下载到本地目录，无需 Python、Homebrew 或 Xcode。
+Windows x64 使用站点根目录中的 `shyc.cmd`；Linux x64 和 macOS x64/ARM64 使用 `sh shyc`。以下命令简称为 `shyc`。Linux 需有 sh、基础系统工具、curl、tar、sha256sum；macOS 使用系统自带工具。
 
 项目对话和文档用语见[项目术语表](https://github.com/SwawHQ/shycomet/blob/main/content/articles/docs-reference/glossary/index.zh.md)。
 
 ```text
-shyc dev                 #用本地 Module 启动开发服
-shyc dev/lan             #用本地 Module 供局域网预览
-shyc dev/build           #用本地 Module 构建站点
-shyc server              #预览站点并建立搜索索引
-shyc server/lan          #允许局域网预览
-shyc build               #构建站点和搜索索引
-shyc doctor [目录]       #检查工具和站点主题
-shyc help/zh upgrade              #查看分阶段升级流程（step00 至 step18）
-shyc upgrade/guide                #一次性通读全部升级步骤说明
-shyc upgrade/step00_preflight <目录>  #从目标参考包做升级前适用性检查
-shyc help                #查看常用命令
-shyc help/zh 1           #查看一级分类
-shyc help/zh check 2     #查看 check 下两层命令
-shyc <command>/help      #查看入口说明，包括原生工具入口
+shyc dev              #用本地 Module 启动开发服
+shyc dev/lan          #用本地 Module 供局域网预览
+shyc dev/build        #用本地 Module 构建站点
+shyc server           #预览站点并生成 Pagefind 搜索索引
+shyc server/lan       #允许局域网预览
+shyc build            #构建站点并生成 Pagefind 搜索索引
+shyc doctor [目录]    #检查工具和站点主题
+shyc help/zh upgrade  #查看站点升级与迁移步骤（step00 至 step18）
+shyc help[/en|zh]     #查看帮助（支持中英文）
+shyc help 1           #查看一级命令和分类
+shyc help check 2     #查看 check 下两层命令和分类
+shyc <command>/help   #查看入口说明，包括原生工具入口
 ```
 
 ## 站点与 Module 的边界
 
-- 站点在根目录的 `content/` 维护全部页面，在 `assets/site/` 维护品牌资源，在 `assets/deploy/external-resources.toml` 声明外部资源，在 `i18n/` 维护界面字典。Module 提供布局、脚本、同名页面原型、图标库、三套配色，以及应用清单和 robots.txt 模板。站点可用同路径文件覆盖默认文件。
+- 站点在根目录的 `content/` 维护全部页面及全部菜单入口，在 `assets/site/` 维护品牌资源，在 `assets/deploy/external-resources.toml` 声明外部资源，在 `i18n/` 维护界面字典。Module 提供布局、脚本、同名页面原型、图标库、三套配色，以及应用清单和 robots.txt 模板。站点可用同路径文件覆盖默认文件。
 - Hugo 原生 front matter 字段保留在顶层。自定义字段放在 `params` 中，继承默认值放在 `cascade.params` 中；模板通过 `.Params` 读取自定义字段。
 - 公共导航路径的每级栏目都使用 `_index.md`，并输出 HTML。需要内部页时，可建立 `content/_res/_index.md`，用级联配置隐藏其导航和站点发现入口。
 - 面包屑列由浏览器加载共享的 `.js` 导航片段；支持原生绘制阻塞的浏览器在正常加载路径中等待填充后首绘。根导航、栏目主列表和正文保留在页面 HTML 中。
