@@ -34,7 +34,7 @@ Hugo 预生成页面，配套 shycomet-helper Skill 提供预览、搜索索引�
 
 ShyComet 适合知识库、项目文档、个人文章、产品介绍和资源导航。产品列表用于展示产品信息与价格；账号、支付和评论等后端功能需另行接入。
 
-项目采用 MIT 许可证，可免费使用和修改。目前正在准备首次正式发布。
+项目采用 MIT 许可证，可免费使用和修改。可从[最新发布页](https://github.com/SwawHQ/shycomet/releases/latest)下载参考包。
 
 ## 开始使用
 

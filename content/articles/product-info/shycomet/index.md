@@ -34,11 +34,11 @@ Publish to Cloudflare Pages, EdgeOne Makers or another static host. ShyComet gen
 
 Use ShyComet for knowledge bases, project documentation, personal writing, product information and resource directories. Product lists display information and prices. Accounts, payments and comments require separate backend services.
 
-ShyComet is free to use and modify under the MIT license. The first official release is in preparation.
+ShyComet is free to use and modify under the MIT license.
 
 ## Get started
 
-1. Follow [Getting started (Chinese)](/zh/p/getting-started/) to obtain and preview the site.
+1. Download the starter ZIP from the [latest release](https://github.com/SwawHQ/shycomet/releases/latest), then follow the [installation guide (Chinese)](/zh/p/getting-started/) to preview the site locally.
 2. Set the site identity and write your first article.
 3. Follow the [publishing guide (Chinese)](/zh/p/deploying/) to build and deploy.
 
