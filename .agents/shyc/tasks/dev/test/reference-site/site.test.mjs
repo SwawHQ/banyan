@@ -212,7 +212,8 @@ test('the reference site owns its columns and links to its local documentation',
 
 test('documentation and release notes publish article dates, sources and feeds',()=>{
   assert.ok(documentation.some(page=>page.href==='/zh/p/getting-started/'));
-  assert.ok(documentation.some(page=>page.href==='/p/unreleased/'));
+  assert.ok(documentation.some(page=>page.href==='/p/v0.3.0/'));
+  assert.ok(documentation.some(page=>page.href==='/zh/p/v0.3.0/'));
   assert.deepEqual([...new Set(documentation.map(page=>page.language))].sort(),['en','zh']);
   for(const page of documentation) {
     const html=fs.readFileSync(path.join(output,page.href,'index.html'),'utf8');

@@ -1,21 +1,16 @@
 ---
 title: 发布：主题版本
 date: 2026-11-06
-lastmod: 2026-12-05
+lastmod: 2026-12-10
 url: p/releasing/
 description: 整理版本说明，依次发布 Go Module 和项目标签，并发布 GitHub Release。
 ---
 
 ## 变更记录
 
-在 ShyComet 仓库的 `content/articles/changelog/unreleased/index.md`
-及其中文译文记录用户可见的变化、配置要求和实际修复。
-合并同类条目，不记录内部重构、测试细节或仅属于消费站点的变化。首次发布说明主要能力、使用要求和已知限制，不列开发期旧格式的迁移历史。后续版本只记录相对上一发布版的用户变化；需要操作时，说明受影响配置和处理步骤。
+从上一正式项目标签到待发布提交的提交说明中提取条目，再用两端的差异核对实际变化。合并同类条目，只记录用户可见的变化、配置要求和实际修复。需要站长操作时，说明受影响的配置和操作步骤。首次发布概述主要能力、使用要求和已知限制。
 
-发布时将该 bundle 移至 ShyComet 仓库的
-`content/articles/changelog/vX.Y.Z/`，把 `title` 设为 `vX.Y.Z`、
-`url` 设为 `p/vX.Y.Z/`，把 `date` 和 `lastmod` 设为发布日期。
-新建 unreleased bundle，将 `date` 和 `lastmod` 设为新页面的首次发布日期；“未发布”指软件版本状态。集合布局会自动列出版本页面。
+在 `content/articles/changelog/vX.Y.Z/` 创建 `index.md` 和 `index.zh.md`。将 `title` 设为 `vX.Y.Z`，将 `url` 设为 `p/vX.Y.Z/`，将 `date` 和 `lastmod` 设为发布日期。在运行发布命令前提交这两页。变更记录栏目会自动列出版本页面。
 版本说明发布在 `https://shycomet.com/p/vX.Y.Z/`，中文在
 `https://shycomet.com/zh/p/vX.Y.Z/`；内容目录移动不改变这些正文网址。
 
