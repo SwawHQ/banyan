@@ -81,7 +81,8 @@ find_node() {
     [ -f "$root/.tools/node/install.json" ] && [ -f "$root/.tools/node-receipt.txt" ] || return 1
     { IFS= read -r managed_schema; IFS= read -r managed_version; IFS= read -r managed_hash; IFS= read -r receipt_hash; } < "$root/.tools/node-receipt.txt" || return 1
     [ "$managed_schema" = shycomet.bootstrap-node/v1 ] || return 1
-    digest=$(checksum "$candidate") || return 1
+    printf '[shyc] Verifying Node %s\n' "$version" >&2
+digest=$(checksum "$candidate") || return 1
     [ "${digest%% *}" = "$managed_hash" ] || return 1
     digest=$(checksum "$root/.tools/node/install.json") || return 1
     [ "${digest%% *}" = "$receipt_hash" ] || return 1
@@ -122,7 +123,7 @@ cleanup() { rm -f -- "$temporary/node" "$temporary/download.tar.gz"; rmdir -- "$
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-printf 'ShyComet bootstrap: Node %s\n' "$version" >&2
+printf '[shyc] Downloading Node %s from %s (this may take a while)\n' "$version" "$url" >&2
 curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-redirs 5 --connect-timeout 30 --max-time 120 --max-filesize 268435456 --output "$temporary/download.tar.gz" "$url"
 digest=$(checksum "$temporary/download.tar.gz")
 [ "${digest%% *}" = "$hash" ] || fail download_hash_mismatch

@@ -59,8 +59,8 @@ export async function ensureDependencies(root = skillRoot,{force = false} = {}) 
     if (!force && dependencyState(root).state === 'ready') return;
     const {dependencies,fingerprint} = project(root);
     fs.rmSync(marker,{force:true});
-    console.error('[shyc] Preparing packages: '+(path.relative(skillRoot,root)||'.'));
     const env = withPath([path.dirname(binding.path)],process.env);
+    console.error('[shyc] Installing npm packages in '+(path.relative(skillRoot,root)||'.')+' (this may take a while)');
     if (await execute(binding.path,args,{cwd:root,env,stdio:['inherit',2,2]}) !== 0) throw new Error('Dependency installation failed: '+root);
     const issues = installed(root,dependencies);
     if (issues.length) throw new Error('Dependency installation is incomplete: '+issues.join('; '));

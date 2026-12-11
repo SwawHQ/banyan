@@ -126,7 +126,7 @@ try {
     $archive = Join-Path $temporary 'download.zip'
     $engine = Join-Path $temporary 'node.exe'
     try {
-        [Console]::Error.WriteLine("ShyComet bootstrap: Node $($definition.version)")
+        [Console]::Error.WriteLine("[shyc] Downloading Node $($definition.version) from $($definition.url) (this may take a while)")
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $url = [uri]$definition.url
         $response = $null
@@ -155,6 +155,7 @@ try {
             }
             $output.Flush($true)
         } finally { if ($inputStream) { $inputStream.Dispose() }; if ($output) { $output.Dispose() }; $response.Dispose() }
+        [Console]::Error.WriteLine("[shyc] Verifying Node $($definition.version)")
         if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $definition.sha256) { throw 'download_hash_mismatch' }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $zip = [IO.Compression.ZipFile]::OpenRead($archive)

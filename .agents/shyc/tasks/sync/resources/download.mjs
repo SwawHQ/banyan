@@ -1,6 +1,7 @@
 const timeoutMs = 20_000;
 
 export async function downloadResource(source, id) {
+  console.error('[shyc] Downloading resource '+id+' (this may take a while)');
   try {
     const response = await fetch(source,{
       signal:AbortSignal.timeout(timeoutMs),

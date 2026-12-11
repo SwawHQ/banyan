@@ -2,10 +2,12 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fail, plainPath } from './filesystem.mjs';
 
-export async function download(url, destination, expectedHash) {
+export async function download(url, destination, expectedHash, label='tool archive') {
   if (!/^[a-f0-9]{64}$/.test(expectedHash)) fail('invalid_expected_hash');
   if (new URL(url).protocol !== 'https:') fail('https_required');
   plainPath(destination);
+  let total = 0;
+  console.error('[shyc] Downloading '+label+' from '+url+' (this may take a while)');
   const signal = AbortSignal.timeout(120000);
   let response;
   for (let redirects = 0; redirects <= 5; redirects++) {
@@ -17,7 +19,6 @@ export async function download(url, destination, expectedHash) {
   }
   if (!response.ok || !response.body) { await response.body?.cancel(); fail(`download_http_status:${response.status}`); }
   const fd = fs.openSync(destination, 'wx'), hash = createHash('sha256');
-  let total = 0;
   try {
     for await (const chunk of response.body) {
       total += chunk.length;

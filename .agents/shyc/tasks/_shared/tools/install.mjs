@@ -56,13 +56,13 @@ export async function install(root, tool, {force = false, archivePath, receive =
     if (tool.name !== 'node' || sha256(archivePath) !== tool.sha256) fail('download_hash_mismatch');
     fs.copyFileSync(archivePath, archive, fs.constants.COPYFILE_EXCL);
   } else {
-    process.stderr.write(`ShyComet download: ${tool.name} ${tool.version} ${tool.url}\n`);
-    await receive(tool.url, archive, tool.sha256);
+    await receive(tool.url, archive, tool.sha256, tool.name+' '+tool.version);
+    console.error('[shyc] Extracting '+tool.name+' '+tool.version);
   }
   await runtime.extract(archive,payload,tool);
   for (const extra of tool.supplements || []) {
     if (!/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/.test(extra.name)) fail('invalid_supplement_name');
-    await receive(extra.url, inside(payload, extra.name), extra.sha256);
+    await receive(extra.url, inside(payload, extra.name), extra.sha256, tool.name+' / '+extra.name);
   }
   for (const file of tool.requiredFiles) if (!stat(inside(payload, file))?.isFile()) fail(`required_file_missing:${file}`);
   if (!await versionMatches(payload, tool)) fail('installed_version_mismatch');

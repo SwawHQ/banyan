@@ -220,7 +220,7 @@ test('an active managed Node cannot replace itself through the direct JS entry',
   const before=fs.readFileSync(path.join(root,'bindings.json'),'utf8');
   const result=spawnSync(path.join(root,'node/node.exe'),[path.join(skill,'tasks/_cli/main.mjs'),'base/node/ensure','--force'],{encoding:'utf8',timeout:15000});
   expect(result.status).toBe(1);expect(result.stderr).toContain('active_runtime_requires_bootstrap');
-  expect(result.stderr).not.toContain('ShyComet download:');
+  expect(result.stderr).not.toContain('[shyc] Downloading');
   expect(fs.readFileSync(path.join(root,'bindings.json'),'utf8')).toBe(before);
 });
 
@@ -473,12 +473,12 @@ test('temporary Node installs and force repairs from the one verified bootstrap 
   const run=(args)=>spawnSync(executable,[path.join(skill,'tasks/_cli/bootstrap-node.mjs'),path.join(work,'node.zip'),'base/node/ensure',...args],
     {env:{...process.env,PATH:''},encoding:'utf8',timeout:15000});
   const installed=run([]);
-  expect(installed.status).toBe(0);expect(installed.stderr).not.toContain('ShyComet download:');
+  expect(installed.status).toBe(0);expect(installed.stderr).not.toContain('[shyc] Downloading');
   expect(JSON.parse(installed.stdout)).toMatchObject({tool:'node',source:'managed',action:'installed'});
   expect(readBindings(root).runtime).toBe('node');expect(node.downloads).toBe(0);
   fs.writeFileSync(path.join(root,'node/node.exe'),'damaged');
   const repaired=run(['--force']);
-  expect(repaired.status).toBe(0);expect(repaired.stderr).not.toContain('ShyComet download:');
+  expect(repaired.status).toBe(0);expect(repaired.stderr).not.toContain('[shyc] Downloading');
   expect(receipt(path.join(root,'node'),node.tool)).not.toBeNull();
   expect(stat(path.join(root,'bun'))).toBeNull();expect(node.downloads).toBe(0);
   fs.appendFileSync(path.join(work,'node.zip'),'damaged');
