@@ -1,5 +1,5 @@
 ---
-title: الأرشيف حتى 20 نوفمبر 2026
+title: حتى 2026-11-20
 layout: page-collection-directory-all
 params:
   aggregate: /articles

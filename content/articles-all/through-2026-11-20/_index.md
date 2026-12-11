@@ -1,5 +1,5 @@
 ---
-title: Archive through 20 November 2026
+title: Through 2026-11-20
 layout: page-collection-directory-all
 params:
   aggregate: /articles

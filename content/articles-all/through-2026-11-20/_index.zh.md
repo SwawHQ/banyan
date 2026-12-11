@@ -1,5 +1,5 @@
 ---
-title: 截至 2026-11-20 的归档
+title: 截至 2026-11-20
 layout: page-collection-directory-all
 params:
   aggregate: /articles
