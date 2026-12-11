@@ -3,59 +3,43 @@ title: 01 Run the site locally
 date: 2026-12-10
 lastmod: 2026-12-10
 url: p/getting-started/
-description: Download the ShyComet starter, prepare the tools, and preview and build your site locally.
+description: Preview the ShyComet starter locally, then build your site for publication.
 ---
 
-Start here to set up a new site. You maintain its content and configuration. The ShyComet theme supplies the layouts, and the companion Skill provides the tools and checks.
+## Open the site folder
 
-## Before installation
+If you have extracted the starter, open a terminal in the folder that contains `hugo.toml`. On Windows, use PowerShell.
 
-ShyComet supports Windows x64, Linux x64, and macOS on Intel and Apple silicon. Keep an internet connection for the first run. The launcher reuses compatible tools, downloads missing ones, and prepares a supported version of Hugo (minimum 0.168.0). On Linux, you need `sh`, basic system utilities, `curl`, `tar`, and `sha256sum`. On macOS, the built-in tools are sufficient to get started.
+Need the starter? Download `shycomet-starter-vX.Y.Z.zip` under **Assets** on the [latest release page](https://github.com/SwawHQ/shycomet/releases/latest). Extract the whole ZIP into a new folder, including the hidden `.agents/` folder.
 
-## Download the starter
+## Preview the home page
 
-1. Open the [latest release](https://github.com/SwawHQ/shycomet/releases/latest). Under **Assets**, download `shycomet-starter-vX.Y.Z.zip`. X.Y.Z is the release version.
-2. Extract the entire ZIP into a new folder, including the hidden `.agents/` directory. If you use more than one operating system, extract a separate copy on each so it has its own tools directory.
-3. Open a terminal in the folder that contains `hugo.toml`. On Windows, use PowerShell. Run the remaining commands from this folder.
+Stay online for the first run. The launcher downloads missing tools as needed, such as Hugo, Node.js, Git, or GitHub CLI.
 
-To upgrade an existing site, extract the starter outside the existing repository. From the starter folder, run `.\shyc.cmd help/en upgrade` on Windows or `sh ./shyc help/en upgrade` on Linux and macOS. Follow the [upgrade guide (Chinese)](/zh/p/upgrading/) on an upgrade branch in the existing repository.
+| System | Command |
+| --- | --- |
+| Windows PowerShell | `.\shyc.cmd server` |
+| macOS / Linux | `sh ./shyc server` |
 
-## Prepare the tools
+Open the URL printed in the terminal (default `http://localhost:5678/`) to see the home page. Each language has its own home page file. Try editing the English welcome message in `content/home/index.md`. Save it and open the English home page to see the change.
 
-Define the `shyc` shortcut in your current terminal. In Windows PowerShell, use:
+Visit [Swaw](https://swaw.com/) or [ShyComet](https://shycomet.com/) to see the author’s sites.
 
-```powershell
-function shyc { & .\shyc.cmd @args }
-```
-
-On Linux and macOS, use:
-
-```sh
-shyc() { sh ./shyc "$@"; }
-```
-
-Define the shortcut again when you open a new terminal. Run these commands in order to check the Hugo version, prepare the Skill dependencies, and check the site:
-
-```text
-shyc base/hugo version
-shyc base/packages/ensure
-shyc doctor
-```
-
-## Preview the site
-
-Run `shyc server` and open the URL printed in the terminal (default `http://localhost:5678/`). Check the home page and navigation, then open the search page. A fresh starter has no articles to search yet.
-
-The preview includes drafts. Hugo rebuilds the pages when you save content. The search index is generated at startup, so restart the preview after editing articles to update the results. Press **Ctrl+C** to stop the preview.
-
-If the default port is busy, run `shyc server -p 13241`. To preview the site on a phone on the same network, run `shyc server/lan`.
+Press **Ctrl+C** to stop the preview.
 
 ## Build the site
 
-Run `shyc build` to generate the production site and search index. The production build skips drafts. Open the output folder, `public/`, and check that it contains `index.html`. For deployment steps, see [Publish the site (Chinese)](/zh/p/deploying/).
+| System | Command |
+| --- | --- |
+| Windows PowerShell | `.\shyc.cmd build` |
+| macOS / Linux | `sh ./shyc build` |
 
-Both `shyc server` and `shyc build` use the theme version pinned in `go.mod`. To edit the theme source, use the full repository and follow [Local development (Chinese)](/zh/p/local-development/).
+The built site is in the `public/` folder at the project root. See [Publish the site (Chinese)](https://shycomet.com/zh/p/deploying/) for deployment steps.
 
 ## Next steps
 
-Continue with [02 Configure your site (Chinese)](/zh/p/site-configuration/), then add content with [03 Write your first article (Chinese)](/zh/p/first-article/).
+For a new site, continue with [02 Configure your site (Chinese)](https://shycomet.com/zh/p/site-configuration/), then follow [03 Write your first article (Chinese)](https://shycomet.com/zh/p/first-article/). To upgrade an existing site, follow the [upgrade guide (Chinese)](https://shycomet.com/zh/p/upgrading/).
+
+To edit the theme source, clone the [ShyComet repository](https://github.com/SwawHQ/shycomet) and follow the [local development guide (Chinese)](https://shycomet.com/zh/p/local-development/).
+
+The `shyc` command supports Windows x64, Linux x64, and macOS x64/ARM64. On Linux, you need `sh`, basic system utilities, `curl`, `tar`, and `sha256sum`.

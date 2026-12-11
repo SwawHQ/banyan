@@ -103,7 +103,7 @@ ShyComet focuses on static publishing and edge delivery. Backend features such a
 
 ## Develop the ShyComet Theme
 
-Keep `module/` and `hugo.work` in your checkout. Examples below use the `shyc` shorthand from the [local development guide (Chinese)](content/articles/docs-dev/local-development/index.zh.md):
+Keep `module/` and `hugo.work` in your checkout. For commands shown as `shyc`, use `.\shyc.cmd` in Windows PowerShell or `sh ./shyc` on Linux and macOS. See the [local development guide (Chinese)](content/articles/docs-dev/local-development/index.zh.md) for more examples.
 
 ```text
 shyc dev        #Preview local theme source changes

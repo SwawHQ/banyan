@@ -1,12 +1,12 @@
 ---
 title: 检查：浏览器检查
 date: 2026-11-06
-lastmod: 2026-11-17
+lastmod: 2026-12-10
 url: p/browser-regression/
 description: 使用 Skill 对已完成的站点构建运行代表页面和专项检查。
 ---
 
-在目标站点根目录使用[开始使用](/zh/p/getting-started/#取得站点)中定义的 `shyc` 简称，适用于 Windows、Linux 和 macOS。参数、默认值和页面要求以任务的
+在目标站点根目录运行检查。下文的 `shyc` 在 Windows PowerShell 中写作 `.\shyc.cmd`，在 Linux 和 macOS 中写作 `sh ./shyc`。参数、默认值和页面要求以任务的
 `<command>/help` 为准，检查范围见 Skill 的[浏览器说明](https://github.com/SwawHQ/shycomet/blob/main/.agents/skills/shycomet-helper/references/browser-site.md)。
 
 ```text

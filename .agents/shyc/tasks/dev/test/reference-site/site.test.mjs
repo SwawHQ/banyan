@@ -42,10 +42,12 @@ before(async()=>{
     if(!file.endsWith('.md'))continue;
     const source=path.relative(root,file).replaceAll('\\','/'),section=path.basename(file).startsWith('_index');
     const fields=parseYaml(fs.readFileSync(file,'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
-    const language=file.endsWith('.zh.md')?'zh':'en';
+    const index=suffixes.indexOf(path.basename(file).replace(/^_?index/, '').replace(/\.md$/, ''));
+    assert.notEqual(index,-1,'Unknown documentation filename: '+source);
+    const language=languages[index];
     const route=section?path.posix.dirname(source).slice('content/'.length)+'/':fields.url;
     assert.ok(route,'Documentation articles declare their public URL: '+source);
-    documentation.push({source,section,language,fields,href:'/'+(language==='zh'?'zh/':'')+route});
+    documentation.push({source,section,language,fields,href:'/'+prefixes[index]+route});
   }
 });
 after(()=>{if(work){assert.equal(path.basename(path.dirname(fs.realpathSync(work))),'reference-site-tests');fs.rmSync(work,{recursive:true,force:true});}});
@@ -202,7 +204,8 @@ test('the reference site owns its columns and links to its local documentation',
     assert.equal(roots.includes('/'+prefix+'github/'),true,'GitHub is available in every enabled language.');
     for(const name of ['notes','notes-all','discover','all','catalog','catalog-all','changelog'])
       assert.equal(fs.existsSync(path.join(output,prefix,name)),false,'No retired or unconfigured column is published: '+name);
-    const docs=(prefix==='zh/'?'/zh/':'/')+'articles/docs-start/';
+    const docs='/'+prefix+'articles/docs-start/';
+    assert.ok(extractStartTags(landing,'a').some(tag=>tag.includes('data-home-art-wind-signal') && extractTagAttribute(tag,'href')===docs),'Localized homepage documentation link: '+docs);
     assert.match(landing,/data-art=(?:"wind"|wind)/);
     assert.doesNotMatch(home,/data-wall-width=/);
     assert.ok(fs.existsSync(path.join(output,docs,'index.html')));
@@ -217,7 +220,7 @@ test('documentation and release notes publish article dates, sources and feeds',
   assert.ok(documentation.some(page=>page.href==='/zh/p/getting-started/'));
   assert.ok(documentation.some(page=>page.href==='/p/v0.3.0/'));
   assert.ok(documentation.some(page=>page.href==='/zh/p/v0.3.0/'));
-  assert.deepEqual([...new Set(documentation.map(page=>page.language))].sort(),['en','zh']);
+  assert.deepEqual([...new Set(documentation.map(page=>page.language))].sort(),[...languages].sort());
   for(const page of documentation) {
     const html=fs.readFileSync(path.join(output,page.href,'index.html'),'utf8');
     assert.equal(extractCanonicalHref(html),origin+page.href,page.source);
@@ -257,7 +260,8 @@ test('documentation and release notes publish article dates, sources and feeds',
     for(const item of feed.matchAll(/<item>([\s\S]*?)<\/item>/g))
       assert.ok(Number.isFinite(Date.parse(item[1].match(/<pubDate>([^<]+)<\/pubDate>/)?.[1])),'Every RSS article has a valid publication date.');
     assert.equal(fs.existsSync(path.join(output,prefix,'articles/changelog/index.xml')),['en','zh'].includes(language),'Release notes publish a feed in each available language.');
-    assert.equal(fs.existsSync(path.join(output,prefix,'articles/docs-start/index.html')),['en','zh'].includes(language),'Documentation exists only in its available languages.');
+    assert.ok(fs.existsSync(path.join(output,prefix,'articles/docs-start/index.html')),'Getting-started section: '+language);
+    assert.ok(documentation.some(page=>page.href==='/'+prefix+'p/getting-started/'),'Getting-started article: '+language);
   }
 });
 
@@ -280,14 +284,14 @@ test('content links resolve pages and attachments across deployment and language
     const siteURL='https://example.test/'+basePath,baseHref='/'+basePath,defaultPrefix=inSubdir?'en/':'';
     const pageHref=baseHref+defaultPrefix+'p/link-probe/',build=path.join(work,'links-build-'+index+'-'+inSubdir);
     const cases=[
-      ['root','/zh/p/getting-started/?a=1&b=2#安装前',baseHref+'zh/p/getting-started/?a=1&b=2#安装前'],
+      ['root','/zh/p/getting-started/?a=1&b=2#预览首页',baseHref+'zh/p/getting-started/?a=1&b=2#预览首页'],
       ['prefixed',baseHref+'zh/p/getting-started/'],['home','/',baseHref+defaultPrefix],
       ['encoded','/zh/p/a%20b/',baseHref+'zh/p/a%20b/'],['unsafe','javascript:alert(1)','#ZgotmplZ'],
       ['encoded-delimiters','/zh/p/a%23b%3Fc/?a=1#local',baseHref+'zh/p/a%23b%3Fc/?a=1#local'],
       ['https','https://example.org/guide/?a=1&b=2#local'],['network','//example.org/link-target/'],
       ['percent-https','https://example.org/100%.pdf','https://example.org/100%25.pdf'],
       ['mail','mailto:user@example.org'],['anchor','#local',pageHref+'#local'],['query','?a=1&b=2'],
-      ['relative','../getting-started/#安装前'],['page','../link-target.md?a=1&b=2#target',baseHref+defaultPrefix+'p/link-target/?a=1&b=2#target'],
+      ['relative','../getting-started/#预览首页'],['page','../link-target.md?a=1&b=2#target',baseHref+defaultPrefix+'p/link-target/?a=1&b=2#target'],
       ['empty-query','../link-target.md?',baseHref+defaultPrefix+'p/link-target/?'],['empty-anchor','../link-target.md#',baseHref+defaultPrefix+'p/link-target/#'],
       ['encoded-anchor','#a%3Db',pageHref+'#a%3Db'],['state','#from=products%26tools&anchor=a%3Db',pageHref+'#from=products%26tools&anchor=a%3Db'],
       ['percent-anchor','#100%',pageHref+'#100%25'],['percent-query','?value=100%','?value=100%25'],

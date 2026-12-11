@@ -33,7 +33,7 @@ params:
     },
     {
       "name": "التوثيق",
-      "url": "/articles/docs-start/"
+      "url": "/ar/articles/docs-start/"
     },
     {
       "name": "GitHub",

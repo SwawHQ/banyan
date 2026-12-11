@@ -103,7 +103,7 @@ ShyComet 专注静态内容发布与边缘交付；账号、支付、评论等�
 
 ## 开发 ShyComet 主题
 
-在仓库中保留 `module/` 与 `hugo.work`。以下使用[本地开发指南](content/articles/docs-dev/local-development/index.zh.md)中的 `shyc` 简称：
+在仓库中保留 `module/` 与 `hugo.work`。下文的 `shyc` 在 Windows PowerShell 中写作 `.\shyc.cmd`，在 Linux 和 macOS 中写作 `sh ./shyc`。更多示例见[本地开发指南](content/articles/docs-dev/local-development/index.zh.md)。
 
 ```text
 shyc dev        #用本地主题源码预览改动

@@ -1,17 +1,17 @@
 ---
 title: 03 写第一篇文章
 date: 2026-11-17
-lastmod: 2026-11-24
+lastmod: 2026-12-10
 url: p/first-article/
 description: 创建一篇中文文章，添加图片并检查发布状态。
 ---
 
 ## 创建文章
 
-在站点根目录使用[开始使用](/zh/p/getting-started/#取得站点)中定义的 `shyc` 简称。正在预览时，先按 **Ctrl+C** 停止预览。
+在站点根目录打开终端。下文的 `shyc` 在 Windows PowerShell 中写作 `.\shyc.cmd`，在 Linux 和 macOS 中写作 `sh ./shyc`。正在预览时，先按 **Ctrl+C** 停止预览。
 
 ```powershell
-shyc base/hugo new content --kind page-article-rss articles/my-post/index.zh.md  #创建中文文章
+.\shyc.cmd base/hugo new content --kind page-article-rss articles/my-post/index.zh.md  #创建中文文章
 ```
 
 打开生成的 `content/articles/my-post/index.zh.md`：

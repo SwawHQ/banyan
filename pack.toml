@@ -1,6 +1,6 @@
 # ShyComet 参考站打包规则
 # 路径相对仓库根目录。开发包同时收录工作区内未被 Git 忽略的新文件。
-# 包内 README 和欢迎页正文由打包命令生成。
+# 下列规则之外，收录的文件按原样复制。
 
 include = [
   ".agents/skills/shycomet-helper/",
@@ -47,3 +47,25 @@ development_include = [
   "module/",
   "hugo.work",
 ]
+
+# 使用文章标题和正文生成包内说明。
+[readme]
+"README.en.md" = "content/articles/docs-start/getting-started/index.md"
+"README.ar.md" = "content/articles/docs-start/getting-started/index.ar.md"
+"README.zh.md" = "content/articles/docs-start/getting-started/index.zh.md"
+
+[toml."hugo.toml"]
+set = { baseURL = "https://example.org/" }
+remove = ["params.content_source"]
+
+[toml."assets/deploy/settings.toml"]
+set = { "sw.mode" = "off" }
+
+[go_module]
+"go.mod" = "example.org/my-site"
+
+# 每句欢迎语同时用作页面描述和正文。
+[welcome]
+"content/home/index.md" = "Welcome to my notebook."
+"content/home/index.zh.md" = "欢迎阅读我的手记。"
+"content/home/index.ar.md" = "مرحبًا بكم في دفتري."

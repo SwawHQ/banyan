@@ -1,12 +1,12 @@
 ---
 title: 01 怎么构建和检查站点？
 date: 2026-11-14
-lastmod: 2026-11-17
+lastmod: 2026-12-10
 url: p/deploying/
 description: 构建正式产物，检查后交给托管平台发布。
 ---
 
-先完成[第一篇文章](/zh/p/first-article/)。本页命令在站点根目录运行，使用[开始使用](/zh/p/getting-started/#取得站点)中定义的 `shyc` 简称。
+先完成[第一篇文章](/zh/p/first-article/)。本页命令在站点根目录运行。下文的 `shyc` 在 Windows PowerShell 中写作 `.\shyc.cmd`，在 Linux 和 macOS 中写作 `sh ./shyc`。
 
 ## 选择发布平台
 

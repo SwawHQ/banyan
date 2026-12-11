@@ -40,12 +40,16 @@ shyc deploy/release/tag/project 0.1.0  #固定正式 Module、验证构建并发
 
 ## 生成参考站包
 
+根目录的 `pack.toml` 列出收录路径、README 的文章来源、配置改写项和各语言欢迎语。参考包的 `sw.mode` 设为 `"off"`，其余部署设置沿用站点配置。
+
 单独补包时，切换到项目标签对应的提交，保持 shyc 工具目录和入口脚本干净。默认输出到 `temp_workspace/`，可用 `--output <文件.zip>` 指定位置。
 
 ```text
 shyc deploy/release/pack/dev            #打包当前工作区，含本地 Module
 shyc deploy/release/pack vX.Y.Z         #使用该项目标签中的文件和 pack.toml
 ```
+
+开发包主要用于内部测试打包流程，与正式包共用 README；GitHub Release 只上传按项目标签生成的正式包。
 
 解压后运行 `shyc base/packages/ensure`。开发包用 `shyc dev/build` 构建，正式包用 `shyc build` 构建。
 

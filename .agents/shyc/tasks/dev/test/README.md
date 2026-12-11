@@ -1,8 +1,6 @@
 # Source tests
 
-Run from the ShyComet repository root. Use `.\shyc.cmd` on Windows or
-`sh ./shyc` on Linux x64 and macOS x64/ARM64. The commands below use the
-[`shyc` shorthand](../../../../../content/articles/docs-start/getting-started/index.zh.md#取得站点).
+Run the commands from the ShyComet repository root. For commands shown as `shyc`, use `.\shyc.cmd` in Windows PowerShell or `sh ./shyc` on Linux and macOS.
 Run `shyc base/packages/ensure` and prepare Hugo, Go and Git first.
 Browser suites also need shyc's Chromium and WebKit. Tests use system
 temporary directories and remove their fixtures;

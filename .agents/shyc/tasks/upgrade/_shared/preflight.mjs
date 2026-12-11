@@ -9,7 +9,7 @@ import {shycometHeaders,contentInventory,findArchetypesDir} from './content.mjs'
 
 const ignoredTopLevel=new Set(['.git','.tools','node_modules']);
 const standardTopLevel=new Set([
-  '.agents','.gitattributes','.gitignore','LICENSE','README.md','README.zh-CN.md',
+  '.agents','.gitattributes','.gitignore','LICENSE','README.md','README.zh-CN.md','README.en.md','README.zh.md','README.ar.md',
   'assets','content','go.mod','go.sum','hugo.toml','i18n','shyc','shyc.cmd'
 ]);
 

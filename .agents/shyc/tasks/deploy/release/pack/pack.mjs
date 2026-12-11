@@ -7,7 +7,7 @@ import {toolExecutable} from '../../../_shared/tools/operations.mjs';
 import {parseToml} from '../../../_shared/parsers.mjs';
 import {versionPattern} from '../../../_shared/shycomet.mjs';
 import {zip} from '../../../_shared/zip.mjs';
-import {prepareStarter} from './starter.mjs';
+import {prepareStarter,articleSources} from './starter.mjs';
 
 import {matches,packPaths,validPath} from '../../../_shared/pack-paths.mjs';
 
@@ -37,12 +37,14 @@ export function createPack({tag,development=false,output,cwd=process.cwd()},revi
   }
   const manifest = parseToml((development ? fs.readFileSync(path.join(root,'pack.toml')) : git(['show',commit+':pack.toml'])).toString());
   const {include,selected}=packPaths(manifest,development);
+  const sources=articleSources(manifest);
+  const needed=name=>selected(name) || sources.has(name);
   const outputName = path.relative(root,destination).split(path.sep).join('/');
-  if (development && selected(outputName)) throw new Error('Choose an output outside the selected package paths.');
+  if (development && needed(outputName)) throw new Error('Choose an output outside the selected package paths.');
   const files = new Map();
   if (development) {
     const names = git(['ls-files','--cached','--others','--exclude-standard','-z']).toString().split('\0');
-    for (const name of new Set(names.filter(selected))) {
+    for (const name of new Set(names.filter(needed))) {
       if (!validPath(name)) throw new Error('Invalid archive path: '+name);
       const file = path.join(root,name);
       const stat = fs.lstatSync(file,{throwIfNoEntry:false});
@@ -55,7 +57,7 @@ export function createPack({tag,development=false,output,cwd=process.cwd()},revi
     const entries = [];
     for (const row of rows) {
       const tab = row.indexOf('\t'), name = row.slice(tab+1);
-      if (!selected(name)) continue;
+      if (!needed(name)) continue;
       const [mode,type,id] = row.slice(0,tab).split(' ');
       if (!validPath(name) || type !== 'blob' || !['100644','100755'].includes(mode))
         throw new Error('Expected a regular source file: '+name);
@@ -75,7 +77,7 @@ export function createPack({tag,development=false,output,cwd=process.cwd()},revi
   for (const rule of include) {
     if (![...files.keys()].some(name=>matches(name,rule))) throw new Error('Missing pack.toml input: '+rule);
   }
-  prepareStarter(files,edition,development);
+  prepareStarter(files,manifest,selected);
   const archive = zip([...files.values()].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))));
   return {destination,archive};
 }
