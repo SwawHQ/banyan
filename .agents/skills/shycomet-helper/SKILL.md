@@ -14,8 +14,9 @@ Windows x64 使用站点根目录中的 `shyc.cmd`；Linux x64 和 macOS x64/ARM
 项目对话和文档用语见[项目术语表](https://github.com/SwawHQ/shycomet/blob/main/content/articles/docs-reference/glossary/index.zh.md)。
 
 ```text
-shyc dev              #用本地 Module 启动开发服
-shyc dev/lan          #用本地 Module 供局域网预览
+shyc dev              #用本地 Module 启动开发服，停用本站 SW
+shyc dev/lan          #供局域网预览，停用本站 SW
+shyc dev/sw           #用本地 Module 按站点 SW 配置预览
 shyc dev/build        #用本地 Module 构建站点
 shyc server           #预览站点并生成 Pagefind 搜索索引
 shyc server/lan       #允许局域网预览

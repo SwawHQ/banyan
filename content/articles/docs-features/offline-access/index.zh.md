@@ -8,6 +8,8 @@ description: 启用本站 Service Worker，验证断网浏览并检查停用结�
 
 离线访问使用本站 Service Worker（SW）缓存已访问的受管资源。首次启用后先联网访问页面，使缓存就绪。
 
+参考包默认关闭离线访问（`off`）。开发主题时，用 `shyc dev/sw` 验证站点配置。
+
 ## 启用离线访问
 
 1. 打开 `assets/deploy/settings.toml`。

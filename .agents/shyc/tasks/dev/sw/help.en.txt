@@ -1,0 +1,1 @@
+shyc dev/sw [Hugo arguments...]  #Preview the local Module with the configured SW mode

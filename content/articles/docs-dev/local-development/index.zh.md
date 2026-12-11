@@ -1,7 +1,7 @@
 ---
 title: 01 本地开发
 date: 2026-11-06
-lastmod: 2026-11-17
+lastmod: 2026-12-10
 url: p/local-development/
 description: 预览最小演示和文档站点，并按改动选择检查。
 ---
@@ -33,13 +33,14 @@ shycomet/
 ```
 
 根 `go.mod` 固定正式 Module 版本，`shyc server` 和 `shyc build` 默认加载该版本。修改主题时，在 ShyComet 根目录用 `shyc dev` 在本机预览，用 `shyc dev/lan` 在局域网预览，或运行 `shyc dev/build` 构建。这些命令通过 `hugo.work` 加载 `./module`。
+日常预览（`shyc dev`、`shyc dev/lan`）使用 `disable`，访问预览页面后会注销本站 SW 并清理受管缓存。测试离线访问时，用 `shyc dev/sw` 按站点配置预览。这些命令保留站点配置文件。
+
 站点定制留在各站点根目录，可复用主题行为放入 ShyComet 的 `module/`。
 
 ## 预览
 
 进入要预览的站点根目录。命令行支持 Windows x64、Linux x64 和 macOS x64/ARM64。
-Windows 使用根目录 `.\shyc.cmd`，Linux 和 macOS 使用 `sh ./shyc`。
-下文使用 `shyc` 简称；定义方式和首次工具准备见[开始使用](/zh/p/getting-started/#取得站点)。
+下文的 `shyc` 在 Windows PowerShell 中写作 `.\shyc.cmd`，在 Linux 和 macOS 中写作 `sh ./shyc`。
 已有站点先从同一项目标签复制 `shyc`、`shyc.cmd` 和 `.agents/shyc/`，保留相同的目录结构。
 
 ```text

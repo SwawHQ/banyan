@@ -84,3 +84,37 @@ test('missing development workspace reports the site commands',{skip:!process.en
     else process.env.HUGO_MODULE_WORKSPACE=previous;
   }
 });
+
+test('development previews select the SW mode without writing site settings',{skip:!process.env.SHYC_TEST_DEV,timeout:120000},async t=>{
+  const parent=path.join(os.tmpdir(),'swaw/shycomet/dev-tests');fs.mkdirSync(parent,{recursive:true});
+  const site=fs.mkdtempSync(path.join(parent,'sw-'));
+  t.after(()=>fs.rmSync(site,{recursive:true,force:true}));
+  function write(name,text) {
+    const target=path.join(site,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,text);
+  }
+  const partial='layouts/_partials/system-delivery/pwa/config.html';
+  write(partial,fs.readFileSync(new URL('../../../../../module/'+partial,import.meta.url)));
+  write('go.mod','module example.org/test\n\ngo 1.18\n');
+  write('hugo.work','go 1.18\n\nuse .\n');
+  write('hugo.toml','baseURL="http://example.org/"\n');
+  write('layouts/home.html','<html lang="en"><body><article>{{ $delivery := (resources.Get "deploy/settings.toml").Content | transform.Unmarshal (dict "format" "toml") }}{{ (partial "system-delivery/pwa/config.html" (dict "delivery" $delivery)).sw_mode }}</article></body></html>');
+  write('static/site/search-index.json',JSON.stringify({base:'http://example.org/',groups:[{source:'**/*.html',root:'/',selector:'article'}]}));
+  for (const [command,configured,expected] of [['dev','enable','disable'],['dev/lan','off','disable'],['dev/sw','enable','enable'],['dev/sw','off','off'],['server','enable','enable']]) {
+    const settings='[sw]\nmode="'+configured+'"\ncontent_check_interval=21\n';
+    write('assets/deploy/settings.toml',settings);
+    const reserve=net.createServer();await new Promise(resolve=>reserve.listen(0,'127.0.0.1',resolve));
+    const port=reserve.address().port;await new Promise(resolve=>reserve.close(resolve));
+    const entry=new URL('../../'+command+'/entry.mjs',import.meta.url).href;
+    const code="process.on('message',()=>process.emit('SIGINT'));process.argv=['node','preview','--port','"+port+"','--bind','127.0.0.1'];try {await import("+JSON.stringify(entry)+");} finally {process.disconnect();}";
+    const child=spawn(process.execPath,['--input-type=module','-e',code],{cwd:site,stdio:['ignore','pipe','pipe','ipc']});
+    let output='';for(const stream of [child.stdout,child.stderr])stream.on('data',chunk=>output+=chunk);
+    const exit=new Promise(resolve=>child.once('exit',resolve));
+    try {
+      for(let i=0;i<200 && !output.includes('Search index ready');i++){assert.equal(child.exitCode,null,output);await delay(100);}
+      assert.ok(output.includes('Search index ready'),output);
+      const html=await (await fetch('http://127.0.0.1:'+port+'/')).text();
+      assert.ok(html.includes('<article>'+expected+'</article>'),command+': '+html);
+      assert.equal(fs.readFileSync(path.join(site,'assets/deploy/settings.toml'),'utf8'),settings);
+    } finally {if(child.connected)child.send('stop');await exit;}
+  }
+});

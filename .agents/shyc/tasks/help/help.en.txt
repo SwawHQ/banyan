@@ -16,8 +16,9 @@ shyc build                          #Build the site and search index
 shyc build --destination ./preview  #Build into a specified directory
 
 The dev commands use the local Module in a source checkout or development starter. The release starter omits these tools. Use shyc server to preview and shyc build to build.
-shyc dev                            #Start the server with the local Module
-shyc dev/lan                        #Preview the local Module on the LAN
+shyc dev                            #Preview the local Module with the site SW disabled
+shyc dev/lan                        #Preview on the LAN with the site SW disabled
+shyc dev/sw                         #Preview the local Module with the configured SW mode
 shyc dev/build                      #Build with the local Module
 
 Tools:

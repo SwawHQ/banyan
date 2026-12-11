@@ -1,4 +1,4 @@
-shyc dev/lan [Hugo arguments...]  #Preview the local Module on the LAN
+shyc dev/lan [Hugo arguments...]  #Preview on the LAN with the site SW disabled
 
 Open the computer’s LAN address on another device on the same network. The default port is 5678.
 

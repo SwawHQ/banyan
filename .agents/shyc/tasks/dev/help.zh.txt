@@ -1,4 +1,4 @@
-shyc dev [Hugo 参数...]  #用本地 Module 启动开发服并建立搜索索引
+shyc dev [Hugo 参数...]  #用本地 Module 预览并停用本站 SW
 
 本地 Module 使用 HUGO_MODULE_WORKSPACE=hugo.work 和 HUGO_IGNOREVENDORPATHS=github.com/SwawHQ/shycomet/module。
 

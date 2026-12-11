@@ -16,8 +16,9 @@ shyc build                          #构建站点和搜索索引
 shyc build --destination ./preview  #构建到指定目录
 
 dev 仅限源码仓库和开发包，正式包请用 shyc server 或 shyc build。
-shyc dev                            #用本地 Module 启动开发服
-shyc dev/lan                        #用本地 Module 供局域网预览
+shyc dev                            #用本地 Module 预览并停用本站 SW
+shyc dev/lan                        #供局域网预览并停用本站 SW
+shyc dev/sw                         #用本地 Module 按站点 SW 配置预览
 shyc dev/build                      #用本地 Module 构建站点
 
 工具：

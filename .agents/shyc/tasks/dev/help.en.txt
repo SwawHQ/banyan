@@ -1,4 +1,4 @@
-shyc dev [Hugo arguments...]  #Preview and index search with the local Module
+shyc dev [Hugo arguments...]  #Preview the local Module with the site SW disabled
 
 The local Module uses HUGO_MODULE_WORKSPACE=hugo.work and HUGO_IGNOREVENDORPATHS=github.com/SwawHQ/shycomet/module.
 

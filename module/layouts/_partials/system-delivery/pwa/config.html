@@ -8,6 +8,8 @@
   {{- errorf "Build failed: delivery.sw.mode only supports enable/disable/off; got %q." $swModeRaw -}}
 {{- end -}}
 
+{{- if and hugo.IsServer (eq (os.Getenv "HUGO_SHYC_DISABLE_SW") "1") -}}{{- $swMode = "disable" -}}{{- end -}}
+
 {{- $contentCheckInterval := index $swConfig "content_check_interval" -}}
 {{- if not (and (in (slice "int" "int64") (printf "%T" $contentCheckInterval)) (gt $contentCheckInterval 0)) -}}
   {{- errorf "Build failed: delivery.sw.content_check_interval must be a positive integer in minutes; got %v." $contentCheckInterval -}}
