@@ -19,6 +19,7 @@ description: 替换浏览器和安装图标，设置应用名称、启动地址�
 | `favicon.link.ico` | 没有上述 SVG 时使用的 ICO 图标 |
 | `apple-touch-icon.png` | 180 × 180 的 Apple touch 图标 |
 | `pwa-192.png`、`pwa-256.png`、`pwa-512.png` | 对应尺寸的安装图标 |
+| `pwa-maskable-512.png` | 可选，供系统裁成圆形等形状的安装图标 |
 
 参考站使用 SVG 页面图标，并提供表中的浏览器图标和安装图标。替换其中实际使用的文件，再检查浅色、深色和浏览器标签上的显示。SVG 可使用原有尺寸或只声明 `viewBox`。
 

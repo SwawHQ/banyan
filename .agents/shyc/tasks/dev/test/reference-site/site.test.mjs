@@ -87,6 +87,12 @@ test('the reference site owns its brand images',()=>{
   assert.equal(fs.existsSync(path.join(root,'static')),false);
   const icon=extractStartTags(home,'link').find(tag=>extractTagAttribute(tag,'rel')==='icon');
   assert.match(extractTagAttribute(icon,'href'),/^\/site\/favicon\.link\.[a-f0-9]{64}\.svg$/);
+  for(const file of [path.join(root,'assets/site/favicon.link.svg'),path.join(output,extractTagAttribute(icon,'href'))]) {
+    const svg=extractStartTags(fs.readFileSync(file,'utf8'),'svg')[0];
+    assert.ok(svg,file);
+    for(const dimension of ['width','height'])assert.equal(extractTagAttribute(svg,dimension),'32',file+' '+dimension);
+    assert.equal(extractTagAttribute(svg,'viewBox'),'0 0 9 9',file+' artwork coordinates');
+  }
 });
 
 test('GitHub pages link only to the organization and its avatar',()=>{
@@ -103,9 +109,6 @@ test('GitHub pages link only to the organization and its avatar',()=>{
     assert.equal(extractTagAttribute(images[0],'height'),'64');
     assert.ok(fs.existsSync(path.join(output,src)));
   }
-  const source=fs.readFileSync(path.join(root,'assets/site/favicon.link.svg'),'utf8');
-  assert.match(source,/width="32" height="32"/);
-  assert.match(source,/viewBox="0 0 1024 1024"/);
 });
 
 test('the reference site owns its delivery data and interface translations',()=>{

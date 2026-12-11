@@ -9,16 +9,8 @@
 {{- $icon512 = $icon512 | fingerprint -}}
 {{- $siteTitle := partial "system-metadata/site/title.html" .Site -}}
 {{- $root := (urls.Parse .Site.BaseURL).EscapedPath | default "/" -}}
-{{- dict
-  "id" $root
-  "name" $siteTitle
-  "short_name" $siteTitle
-  "start_url" $root
-  "scope" $root
-  "display" "standalone"
-  "theme_color" "#000000"
-  "background_color" "#ffffff"
-  "icons" (slice
+{{- $maskable := resources.Get "site/pwa-maskable-512.png" -}}
+{{- $icons := (slice
     (dict
       "src" $icon192.RelPermalink
       "sizes" "192x192"
@@ -33,7 +25,19 @@
       "src" $icon512.RelPermalink
       "sizes" "512x512"
       "type" "image/png"
-      "purpose" "any maskable"
     )
-  )
+  ) -}}
+{{- with $maskable -}}
+  {{- $icons = $icons | append (dict "src" (. | fingerprint).RelPermalink "sizes" "512x512" "type" "image/png" "purpose" "maskable") -}}
+{{- end -}}
+{{- dict
+  "id" $root
+  "name" $siteTitle
+  "short_name" $siteTitle
+  "start_url" $root
+  "scope" $root
+  "display" "standalone"
+  "theme_color" "#000000"
+  "background_color" "#ffffff"
+  "icons" $icons
 | jsonify -}}

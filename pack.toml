@@ -13,6 +13,7 @@ include = [
   "assets/site/pwa-192.png",
   "assets/site/pwa-256.png",
   "assets/site/pwa-512.png",
+  "assets/site/pwa-maskable-512.png",
 
   "content/appearance/",
   "content/home/",
