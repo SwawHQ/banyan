@@ -1,0 +1,26 @@
+<nav class="document-meta__row document-meta__row--breadcrumb" aria-label="{{ i18n "article_meta_directory" }}"{{ with .reference }} data-directory-reference="{{ . }}"{{ end }}>
+  <span class="item-icon">{{ partial "system-ui/icon/render.html" (dict "name" "folder-tree") }}</span>
+  <span class="document-meta__breadcrumb">
+  {{- $homeLabel := i18n "goHome" -}}
+  {{- partial "system-ui/link.html" (dict
+    "href" .home
+    "text" "/"
+    "class" "document-meta__label"
+    "title" $homeLabel
+    "label" $homeLabel
+  ) -}}
+  {{- range $index, $item := .items -}}
+    {{- if eq $index 0 -}}{{ " " }}{{- end -}}
+    {{- if gt $index 0 -}}<span class="document-meta__separator" aria-hidden="true">/</span>{{- end -}}
+    {{- $itemText := index $item "text" -}}
+    {{- if eq $index 0 -}}
+      {{- $itemText = index $item "title" | default $itemText -}}
+    {{- end -}}
+    {{- partial "system-ui/link.html" (dict
+      "href" (index $item "href")
+      "text" $itemText
+      "title" (index $item "title")
+    ) -}}
+  {{- end -}}
+  </span>
+</nav>

@@ -1,15 +1,11 @@
 {{- $appendix := .appendix -}}
 {{- with .page -}}
-{{- $contentHTML := printf "%s" .Content -}}
-{{- $content := trim $contentHTML " \r\n\t" -}}
 {{- partial "./validate-heading.html" . -}}
 {{- $aside := partialCached "./aside-model.html" . .RelPermalink -}}
 <article class="article">
   <div class="prose">
     {{ partial "./heading.html" (dict "page" . "aside" $aside) }}
-    {{- if ne $content "" -}}
-    {{- $contentHTML | safeHTML -}}
-    {{- end -}}
+    {{- partial "./body.html" . -}}
     {{ $appendix }}
   </div>
 </article>

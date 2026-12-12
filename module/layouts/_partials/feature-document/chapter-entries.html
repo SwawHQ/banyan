@@ -1,0 +1,10 @@
+{{- $entries := slice -}}
+{{- range . -}}
+  {{- if and .ID (in (slice 2 3) .Level) -}}
+    {{- $entries = $entries | append (dict "href" (printf "#%s" (replace (urlquery .ID) "+" "%20")) "level" .Level "text" (.Title | plainify | htmlUnescape)) -}}
+  {{- end -}}
+  {{- range partial "./chapter-entries.html" .Headings -}}
+    {{- $entries = $entries | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $entries -}}

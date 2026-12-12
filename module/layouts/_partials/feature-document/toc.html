@@ -1,7 +1,0 @@
-{{- $items := trim (printf "%s" (partial "./toc-items.html" .Fragments.Headings)) " \r\n\t" -}}
-{{- with $items -}}
-<a class="item-control document-toc" href="#main" aria-label="{{ i18n "document_chapters" }}">
-  <span class="item-title">{{ i18n "document_chapters" }}</span>
-</a>
-{{ . | safeHTML }}
-{{- end -}}

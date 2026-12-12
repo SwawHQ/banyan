@@ -10,7 +10,7 @@ const toggle='<button id=document-aside-toggle type=button aria-controls=documen
 const close='<button id=document-aside-close type=button aria-controls=document-aside>Hide</button>';
 
 test('shared controls distinguish metadata-only and chapter-only asides',()=>{
-  const toc='<a class=document-toc href=#main>Chapters</a><a class=document-toc href=#chapter>Chapter</a>';
+  const toc='<h2 class=document-toc-heading><a class=document-toc href=#main>Chapters</a></h2><a class=document-toc href=#chapter>Chapter</a>';
   const aside=inner=>'<aside id=document-aside>'+inner+'</aside>';
   const metaOnly=toggle+aside('<div class=document-meta__row></div>'+close)+asideScript;
   const tocOnly=toggle+aside(toc+close)+asideScript+tocScript;

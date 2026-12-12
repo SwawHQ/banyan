@@ -7,19 +7,36 @@ export async function check({page,baseUrl,options}) {
   const results=[],url=baseUrl+options.page;
   for(const width of options.widths.split(',').map(Number)) {
     await page.setViewportSize({width,height:800});await openArticle(page,url);
-    const structure=await page.evaluate(()=>({
-      label:document.querySelector('.document-toc')?.getAttribute('aria-label'),
-      headings:[...document.querySelectorAll('.prose :is(h2,h3)[id]')].map(node=>({id:node.id,text:node.textContent.trim()})),
-      entries:[...document.querySelectorAll('a.document-toc[href]')].map(node=>({id:new URLSearchParams(node.hash.slice(1)).get('anchor')||decodeURIComponent(node.hash.slice(1)),text:node.querySelector('.item-title').textContent.trim()})),
-      nested:document.querySelectorAll('.document-toc:not(#document-aside > a)').length
-    }));
-    assert.ok(structure.headings.length>=2,'Chapter checks need at least two h2/h3 headings.');
-    assert.deepEqual(structure.entries[0],{id:'main',text:structure.label},'The chapter list must begin with the article-start link.');
-    assert.deepEqual(structure.entries.slice(1),structure.headings,'Chapter entries must match published headings in order.');
-    assert.equal(structure.nested,0,'H2 and H3 must form one flat chapter list.');
     await openAside(page);
-    const id=structure.headings[Math.floor(structure.headings.length/2)].id;
-    const link=page.locator('a.document-toc').filter({has:page.locator('.item-title')}).nth(Math.floor(structure.headings.length/2)+1);
+    const title=page.locator('#document-aside > h2.document-toc-heading');
+    assert.equal(await title.count(),1,'The chapter list needs one heading.');
+    const name=(await title.innerText()).trim();
+    assert.ok(name,'The chapter heading needs a visible name.');
+    const start=title.getByRole('link',{name,exact:true});
+    assert.equal(await start.count(),1,'The article-start link must be named after the chapter heading.');
+    const structure=await start.evaluate(link=>{
+      const anchor=node=>new URLSearchParams(node.hash.slice(1)).get('anchor')||decodeURIComponent(node.hash.slice(1));
+      const links=[...document.querySelectorAll('#document-aside a.document-toc')];
+      const entries=links.slice(1);
+      return {
+        startsAtMain:links[0]===link&&anchor(link)==='main',
+        flat:entries.every(node=>node.parentElement.id==='document-aside'),
+        headings:[...document.querySelectorAll('.prose :is(h2,h3)[id]')].map(node=>({
+          id:node.id,text:node.textContent.trim(),level:node.localName
+        })),
+        entries:entries.map(node=>({
+          id:anchor(node),text:node.querySelector('.item-title').textContent.trim(),
+          level:node.classList.contains('document-toc__h2')?'h2':node.classList.contains('document-toc__h3')?'h3':null
+        }))
+      };
+    });
+    assert.ok(structure.headings.length>=2,'Chapter checks need at least two h2/h3 headings.');
+    assert.ok(structure.startsAtMain,'The chapter list must begin with the article-start link.');
+    assert.ok(structure.flat,'H2 and H3 must form one flat chapter list.');
+    assert.deepEqual(structure.entries,structure.headings,'Chapter entries must match published headings in order.');
+    const middle=Math.floor(structure.headings.length/2);
+    const id=structure.headings[middle].id;
+    const link=page.locator('#document-aside > a.document-toc').nth(middle);
     const assertTarget=async(document=page)=>{
       await document.waitForFunction(id=>{
         const target=document.getElementById(id),content=document.querySelector('.page-content');
@@ -60,7 +77,7 @@ export async function check({page,baseUrl,options}) {
     await page.goto(direct.href,{waitUntil:'load'});await waitForBrowse(page);await assertTarget();
     await openAside(page);
     assert.ok(await page.locator('#document-aside').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Long chapter titles must wrap inside the aside.');
-    await activate(page,page.locator('a.document-toc').first());await page.waitForURL(target=>target.hash==='#main'||new URLSearchParams(target.hash.slice(1)).get('anchor')==='main');
+    await activate(page,start);await page.waitForURL(target=>target.hash==='#main'||new URLSearchParams(target.hash.slice(1)).get('anchor')==='main');
     await page.waitForFunction(()=>document.querySelector('.page-content').scrollTop===0);
     await page.reload({waitUntil:'load'});await page.waitForFunction(()=>document.querySelector('.page-content').scrollTop===0);
     results.push({width,headings:structure.headings.length,chapter:id});

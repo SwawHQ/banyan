@@ -1,16 +1,13 @@
-{{- /* Shared by the article controls and the aside; cached per page by both callers. */ -}}
-{{- $slotFlags := partial "system-ui/page-slots.html" (dict "ctx" .) -}}
-{{- $metaHTML := "" -}}
-{{- if index $slotFlags "meta" -}}
-  {{- $metaHTML = trim (printf "%s" (partial "./meta.html" .)) " \r\n\t" -}}
-{{- end -}}
-{{- $isArticle := in (slice "page-article-norss" "page-article-rss" "page-powered-by") .Layout -}}
-{{- $tocHTML := "" -}}
-{{- if and $isArticle (index $slotFlags "meta") -}}
-  {{- $tocHTML = trim (printf "%s" (partial "./toc.html" .)) " \r\n\t" -}}
-{{- end -}}
+{{- $slots := partial "system-ui/page-slots.html" (dict "ctx" .) -}}
+{{- if not (index $slots "meta") -}}{{- return (dict "visible" false "collapsible" false) -}}{{- end -}}
+{{- $article := in (slice "page-article-norss" "page-article-rss" "page-powered-by") .Layout -}}
+{{- $paths := partial "./directory-paths.html" . -}}
+{{- $links := partial "./external-links.html" . -}}
+{{- $chapters := slice -}}
+{{- if $article -}}{{- $chapters = partial "./chapter-entries.html" .Fragments.Headings -}}{{- end -}}
+{{- $meta := or .Date $paths $links -}}
+{{- $visible := or $meta $chapters -}}
 {{- $label := "document_aside" -}}
-{{- if $tocHTML -}}
-  {{- $label = cond (ne $metaHTML "") "document_aside_toggle" "document_chapters" -}}
-{{- end -}}
-{{- return (dict "meta" $metaHTML "toc" $tocHTML "collapsible" (and $isArticle (or (ne $metaHTML "") (ne $tocHTML ""))) "label" $label) -}}
+{{- if $chapters -}}{{- $label = cond (not $meta) "document_chapters" "document_aside_toggle" -}}{{- end -}}
+{{- return (dict "visible" $visible "collapsible" (and $article $visible) "label" $label
+  "updated" (and .Date .Lastmod) "published" .Date "paths" $paths "links" $links "chapters" $chapters) -}}

@@ -1,0 +1,21 @@
+{{- $ctx := . -}}
+{{- $breadcrumbModel := partial "feature-browse/navigation/breadcrumb/model.html" (dict "ctx" $ctx) -}}
+{{- $directoryItems := slice -}}
+{{- range $breadcrumbModel.schema_items -}}
+  {{- if ne (index . "current") true -}}
+    {{- $directoryItems = $directoryItems | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $directoryBreadcrumbs := slice -}}
+{{- if gt (len $directoryItems) 0 -}}
+  {{- $directoryBreadcrumbs = $directoryBreadcrumbs | append (dict "items" $directoryItems "reference" "" "home" $ctx.Site.Home.RelPermalink) -}}
+{{- end -}}
+{{- if $ctx.IsPage -}}
+  {{- $directoryIndex := partialCached "feature-browse/directory/index.html" $ctx.Site $ctx.Site.Language.Lang -}}
+  {{- range index $directoryIndex.incoming $ctx.Path | default slice -}}
+    {{- if not (partial "feature-browse/is-rendered-html.html" .) -}}{{- continue -}}{{- end -}}
+    {{- $breadcrumb := partial "feature-browse/navigation/breadcrumb/model.html" (dict "ctx" .) -}}
+    {{- $directoryBreadcrumbs = $directoryBreadcrumbs | append (dict "items" $breadcrumb.schema_items "reference" .Path "home" $ctx.Site.Home.RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $directoryBreadcrumbs -}}

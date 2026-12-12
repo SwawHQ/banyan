@@ -1,13 +1,18 @@
-{{- if or .meta .toc -}}
+{{- if .visible -}}
 <aside id="document-aside" class="page-column document-aside{{ if .collapsible }} document-aside--collapsible{{ end }}" tabindex="0" aria-label="{{ i18n .label }}">
-  {{- with .meta -}}{{ . | safeHTML }}{{- end -}}
-  {{- .toc | safeHTML -}}
-  {{- if .collapsible -}}
-  <button id="document-aside-close" class="item-control" type="button" aria-controls="document-aside"><span class="item-title">{{ i18n "document_aside_close" }}</span></button>
+  {{- with .updated -}}{{ partial "./aside-items/date.html" (dict "value" . "label" "label_updated") }}{{- end -}}
+  {{- with .published -}}{{ partial "./aside-items/date.html" (dict "value" . "label" "label_published") }}{{- end -}}
+  {{- range .paths -}}{{ partial "./aside-items/path.html" . }}{{- end -}}
+  {{- /* 资源和章节条目直接参与辅助列的 flex 排版，共用同一行间距。
+         两组均省去独立的 nav 地标。屏幕阅读器可按标题定位章节目录，按链接名称查找资源。 */ -}}
+  {{- range .links -}}{{ partial "./aside-items/resource.html" . }}{{- end -}}
+  {{- with .chapters -}}
+    {{- $title := i18n "document_chapters" -}}
+    <h2 class="document-toc-heading">{{ partial "./aside-items/chapter.html" (dict "href" "#main" "text" $title) }}</h2>
+    {{- range . -}}{{ partial "./aside-items/chapter.html" . }}{{- end -}}
   {{- end -}}
+  {{- if .collapsible -}}{{ partial "./aside-items/close.html" . }}{{- end -}}
 </aside>
-{{- if .toc -}}{{ partial "system-assets/script.html" (dict "path" "js/document/toc.js") }}{{- end -}}
-{{- if .collapsible -}}
-  {{- partial "system-assets/script.html" (dict "path" "js/document/aside.js") -}}
-{{- end -}}
+{{- if .chapters -}}{{ partial "system-assets/script.html" (dict "path" "js/document/toc.js") }}{{- end -}}
+{{- if .collapsible -}}{{ partial "system-assets/script.html" (dict "path" "js/document/aside.js") }}{{- end -}}
 {{- end -}}

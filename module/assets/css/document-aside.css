@@ -63,12 +63,18 @@
     white-space: normal;
 }
 
+.document-toc-heading {
+    margin: 0;
+    font: inherit;
+}
+
 .document-toc__h3 .item-title {
     padding-inline-start: 1em;
 }
 
 @media print {
-    .document-toc {
+    .document-toc,
+    .document-toc-heading {
         display: none;
     }
 }

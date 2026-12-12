@@ -5,8 +5,10 @@
     {{- partial "./item-link.html" . -}}
   {{- else if eq $control "button" -}}
     {{- partial "./item-button.html" . -}}
+  {{- else if eq $control "search" -}}
+    {{- partial "./item-search.html" . -}}
   {{- else -}}
-    {{- errorf "List item has unsupported control %q; use link or button." $control -}}
+    {{- errorf "List item has unsupported control %q; use link, button or search." $control -}}
   {{- end -}}
   {{- with .fields -}}{{ . | safeHTML }}{{- end -}}
 </div>

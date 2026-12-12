@@ -1,4 +1,4 @@
-{{- $content := trim (printf "%s" .Content) " \r\n\t" -}}
+{{- $content := trim (printf "%s" (partial "feature-document/body.html" .)) " \r\n\t" -}}
 {{- $config := partial "./config.html" (dict "page" .) -}}
 <article class="article">
   {{- if eq $config.view "choice" -}}
@@ -8,7 +8,7 @@
   {{- end -}}
   {{- with $content -}}
   <div class="prose {{ if eq $config.view "choice" }}preferences-body{{ else }}collection-body{{ end }}">
-    {{- if ne $config.view "choice" -}}<h1 class="column-heading">{{ $.Title }}</h1>{{- end -}}
+    {{- if ne $config.view "choice" -}}{{ partial "system-ui/column-heading.html" $.Title }}{{- end -}}
     {{ . | safeHTML }}
   </div>
   {{- end -}}

@@ -4,7 +4,7 @@ import {extractStartTags,extractTagAttribute,hasClassToken} from '../../../_shar
 
 export function inspectDocumentMetadata(html) {
   try {
-    const metadata=extractBlocks(html,'div',tag=>hasClassToken(tag,'document-meta'));
+    const metadata=extractBlocks(html,'aside',tag=>extractTagAttribute(tag,'id')==='document-aside');
     assert.ok(metadata.length<=1,'Document metadata must occur at most once.');
     for(const meta of metadata) {
       const times=extractStartTags(meta.inner,'time');
