@@ -2,7 +2,7 @@
 title: Language
 layout: page-collection-language
 outputs: [HTML] #Disable this section's RSS feed.
-weight: 70
+weight: 15
 
 params:
   labels: #Translate values for this language; keep the keys.

@@ -96,6 +96,15 @@ stroke = "currentColor"
 stroke_linecap = "round"
 stroke_linejoin = "round"
 stroke_width = "2"
+body = '<path d="M2 5.5h14M9 2v3.5m4 0c-1 6-5 10.5-10 13m2-10c1.5 3.5 4 6 7 8"/><path d="m12 22 5-13 5 13m-8-5h6"/>'
+
+[globe]
+viewBox = "0 0 24 24"
+fill = "none"
+stroke = "currentColor"
+stroke_linecap = "round"
+stroke_linejoin = "round"
+stroke_width = "2"
 body = '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c5 6 5 14 0 20m0-20c-5 6-5 14 0 20"/>'
 
 [info]

@@ -2,7 +2,7 @@
 title: اللغة
 layout: page-collection-language
 outputs: [HTML]
-weight: 70
+weight: 15
 
 params:
   labels:

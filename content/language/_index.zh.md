@@ -2,7 +2,7 @@
 title: 语言
 layout: page-collection-language
 outputs: [HTML] #不生成此栏目的 RSS 订阅源。
-weight: 70
+weight: 15
 
 params:
   labels: #按当前语言翻译值；保留键名。
