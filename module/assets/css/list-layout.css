@@ -24,11 +24,7 @@
 }
 
 .page-rail .item-list,
-.breadcrumb-column :is(.item-list, .document-aside) > * {
-    flex: none;
-}
-
-.item-list {
+.breadcrumb-column .item-list {
     --list-field-tracks: 100%;
     inline-size: 100%;
 }

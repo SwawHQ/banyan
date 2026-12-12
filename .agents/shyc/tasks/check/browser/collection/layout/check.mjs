@@ -24,6 +24,8 @@ async function readList(list) {
     const breadcrumbColumn=node.closest('.breadcrumb-column'),rail=rootLink.closest('.page-rail');
     const children=[...node.children],fields=[...heading.children].map(cell=>cell.dataset.itemField);
     const readFields=row=>({display:getComputedStyle(row).display,columns:getComputedStyle(row).gridTemplateColumns,
+      // Chromium resolves an unadopted subgrid to none under a flex parent.
+      columnDefinition:row.computedStyleMap?.().get('grid-template-columns')?.toString(),
       template:getComputedStyle(row).getPropertyValue('--list-field-tracks'),
       fields:[...row.children].map(cell=>({field:cell.dataset.itemField,x:cell.getBoundingClientRect().left-box.left,width:cell.getBoundingClientRect().width,contentWidth:cell.scrollWidth}))});
     return {top:box.top,nameWidth:header.getBoundingClientRect().width,headerX:header.getBoundingClientRect().left-box.left,declaredWidth,
@@ -50,7 +52,7 @@ function checkList(state) {
   assert.ok(state.declaredWidth>0&&Math.abs(state.nameWidth+state.breadcrumbScrollbar-state.declaredWidth)<=1,
     'Name column must match --navigation-column-inline after scrollbar space.');
   for(const row of [state.heading,...state.items]) {
-    assert.ok(row.display==='grid'&&!row.columns.includes('subgrid'),'Each collection row must use an independent Grid.');
+    assert.ok(row.display==='grid'&&!(row.columnDefinition??row.columns).includes('subgrid'),'Each collection row must use an independent Grid.');
     assert.ok(row.template.trim()&&!/max-content|min-content|subgrid|\bauto\b|[\d.]fr\b/.test(row.template),'Collection field tracks must have determined widths.');
     assert.deepEqual(row.fields.map(cell=>cell.field),state.fields,'Each row must contain every declared field in order.');
     assert.ok(row.fields.every((cell,index)=>cell.width>0&&Math.abs(cell.x-state.heading.fields[index].x)<=.1&&Math.abs(cell.width-state.heading.fields[index].width)<=.1),
