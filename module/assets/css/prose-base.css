@@ -1,11 +1,24 @@
 .prose {
+    --prose-paragraph-gap: 0.8rem;
+    --prose-h2-before: calc(44rem / 15);
+    --prose-h2-after: calc(44rem / 15);
+    --prose-h3-before: calc(16rem / 15);
+    --prose-h3-after: calc(16rem / 15);
+    --prose-edge-compensation: 0.4rem;
+    --prose-block-gap: calc(var(--prose-paragraph-gap) + var(--prose-edge-compensation));
     --prose-max-inline: 88ch;
     max-inline-size: min(100%, var(--prose-max-inline));
     overflow-wrap: break-word;
 }
 
+.article > .prose {
+    --prose-h2-before: calc(16rem / 15);
+    --prose-h2-after: calc(16rem / 15);
+    --prose-h3-after: calc(4rem / 15);
+}
+
 .prose p {
-    margin: 0 0 12px 0;
+    margin: 0 0 var(--prose-paragraph-gap);
 }
 
 .prose code {
@@ -15,7 +28,7 @@
 }
 
 .prose hr {
-    margin: 18px 0 108px;
+    margin: 1.2rem 0 7.2rem;
     border: 0;
     border-top: 1px solid var(--prose-rule-border);
 }
@@ -36,7 +49,7 @@
 
 .prose h1 {
     font-weight: normal;
-    margin: 0 0 52px 0;
+    margin: 0 0 calc(52rem / 15);
     border-bottom: var(--prose-heading-border);
 }
 
@@ -49,7 +62,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    margin-block-end: 8px;
+    margin-block-end: calc(8rem / 15);
     border-bottom: var(--prose-heading-border);
 }
 
@@ -61,49 +74,50 @@
 }
 
 .prose h2 {
-    margin: var(--prose-h2-before, 44px) 0 var(--prose-h2-after, 44px);
+    margin: var(--prose-h2-before) 0 var(--prose-h2-after);
 }
 
 .prose h3 {
-    margin: var(--prose-h3-before, 16px) 0 var(--prose-h3-after, 16px);
+    margin: var(--prose-h3-before) 0 var(--prose-h3-after);
 }
 
 .prose h4 {
-    margin: 16px 0 2px;
+    margin: calc(16rem / 15) 0 calc(2rem / 15);
 }
 
+.article > .prose h4,
 .prose h5,
 .prose h6 {
-    margin: 16px 0 4px;
+    margin: calc(16rem / 15) 0 calc(4rem / 15);
     font-weight: normal;
 }
 
 /* Blocks need the space that text already has inside its line box. */
 .prose h2 + :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image))) {
-    margin-block-start: calc(var(--prose-h2-after, 44px) + 0.4rem);
+    margin-block-start: calc(var(--prose-h2-after) + var(--prose-edge-compensation));
 }
 
 .prose :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image))) + h2 {
-    margin-block-start: calc(var(--prose-h2-before, 44px) + 0.4rem);
+    margin-block-start: calc(var(--prose-h2-before) + var(--prose-edge-compensation));
 }
 
 .prose h3 + :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image))) {
-    margin-block-start: calc(var(--prose-h3-after, 16px) + 0.4rem);
+    margin-block-start: calc(var(--prose-h3-after) + var(--prose-edge-compensation));
 }
 
 .prose :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image))) + h3 {
-    margin-block-start: calc(var(--prose-h3-before, 16px) + 0.4rem);
+    margin-block-start: calc(var(--prose-h3-before) + var(--prose-edge-compensation));
 }
 
 .prose :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image)))
     + :is(blockquote, table, pre, .highlight, figure, p:has(img:not(.md-inline-image))) {
-    margin-block-start: 24px;
+    margin-block-start: calc(var(--prose-block-gap) + var(--prose-edge-compensation));
 }
 
 .prose .md-caption {
     display: block;
-    margin-top: -18px;
-    margin-bottom: 12px;
+    margin-top: calc(0rem - var(--prose-block-gap));
+    margin-bottom: var(--prose-paragraph-gap);
     font-size: 0.8rem;
     text-align: start;
     color: var(--muted);
@@ -111,8 +125,8 @@
 
 .prose .md-spacer {
     display: block;
-    margin-top: -24px;
-    margin-bottom: 12px;
+    margin-top: calc(0rem - var(--prose-block-gap) - var(--prose-edge-compensation));
+    margin-bottom: var(--prose-paragraph-gap);
     padding: 0;
     overflow: hidden;
     clear: both;

@@ -1,5 +1,5 @@
 .prose blockquote {
-    margin: 18px 0 18px 0;
+    margin: var(--prose-block-gap) 0;
     padding: 8px 8px 8px;
     border-inline-start: 4px solid var(--quote-border);
 

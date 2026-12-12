@@ -1,5 +1,5 @@
 :root {
-    --column-line-height: 1.7;
+    --column-line-height: calc(5 / 3);
     --page-edge-inline: 8px;
     --page-edge-block-start: 12px;
     --page-edge-block-end: 6rem;
@@ -38,7 +38,7 @@ body {
     container-type: inline-size;
     max-width: 100%;
     margin-inline: 0;
-    line-height: 1.6667;
+    line-height: var(--column-line-height);
 }
 
 .page-shell,

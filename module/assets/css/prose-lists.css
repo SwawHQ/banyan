@@ -25,7 +25,7 @@
 }
 
 .prose :is(ul, ol, li) {
-    margin: 0 0 12px 0;
+    margin: 0 0 var(--prose-paragraph-gap);
 }
 
 .prose li:last-child {
@@ -34,6 +34,6 @@
 
 /* 嵌套列表缩进 */
 .prose :is(ul, ol) :is(ul, ol) {
-    margin-top: 12px;
+    margin-top: var(--prose-paragraph-gap);
     padding-inline-start: 1.2em;
 }
