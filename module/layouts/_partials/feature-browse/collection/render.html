@@ -13,21 +13,8 @@
 {{- $source := $column.source -}}
 {{- $items := slice -}}
 {{- range $row := $rows -}}
-  {{- $href := partial "./entry-href.html" (dict "row" $row "source" $source) -}}
-  {{- $attrs := dict "kind" $row.kind -}}
-  {{- with $row.sort_variant -}}
-    {{- $attrs = merge $attrs (dict "sort-variant" . "default-sort" $row.default_sort) -}}
-  {{- end -}}
-  {{- range $key := slice "group" "name" "date" "count" "size" "price" -}}
-    {{- if isset $row (printf "sort_%s" $key) -}}
-      {{- $attrs = merge $attrs (dict (printf "sort-%s" $key) (index $row (printf "sort_%s" $key))) -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $items = $items | append (dict
-    "href" $href "title" $row.title "text" $row.text "icon" $row.icon
-    "rowDataAttrs" $attrs
-    "fields" (partial "./item-fields.html" (dict "row" $row "view" $config.view))
-  ) -}}
+  {{- $item := partial "./row-item.html" (dict "row" $row "source" $source "sortFields" (slice "group" "name" "date" "count" "size" "price")) -}}
+  {{- $items = $items | append (merge $item (dict "fields" (partial "./item-fields.html" (dict "row" $row "view" $config.view)))) -}}
 {{- end -}}
 {{- partial "system-ui/list/render.html" (dict
   "class" (printf "item-list--%s" $config.view)

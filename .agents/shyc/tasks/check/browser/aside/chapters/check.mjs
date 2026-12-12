@@ -10,8 +10,8 @@ export async function check({page,baseUrl,options}) {
     const structure=await page.evaluate(()=>({
       label:document.querySelector('.document-toc')?.getAttribute('aria-label'),
       headings:[...document.querySelectorAll('.prose :is(h2,h3)[id]')].map(node=>({id:node.id,text:node.textContent.trim()})),
-      entries:[...document.querySelectorAll('.document-toc a[href]')].map(node=>({id:new URLSearchParams(node.hash.slice(1)).get('anchor')||decodeURIComponent(node.hash.slice(1)),text:node.querySelector('.item-title').textContent.trim()})),
-      nested:document.querySelectorAll('.document-toc ul ul').length
+      entries:[...document.querySelectorAll('a.document-toc[href]')].map(node=>({id:new URLSearchParams(node.hash.slice(1)).get('anchor')||decodeURIComponent(node.hash.slice(1)),text:node.querySelector('.item-title').textContent.trim()})),
+      nested:document.querySelectorAll('.document-toc:not(#document-aside > a)').length
     }));
     assert.ok(structure.headings.length>=2,'Chapter checks need at least two h2/h3 headings.');
     assert.deepEqual(structure.entries[0],{id:'main',text:structure.label},'The chapter list must begin with the article-start link.');
@@ -19,11 +19,11 @@ export async function check({page,baseUrl,options}) {
     assert.equal(structure.nested,0,'H2 and H3 must form one flat chapter list.');
     await openAside(page);
     const id=structure.headings[Math.floor(structure.headings.length/2)].id;
-    const link=page.locator('.document-toc a').filter({has:page.locator('.item-title')}).nth(Math.floor(structure.headings.length/2)+1);
+    const link=page.locator('a.document-toc').filter({has:page.locator('.item-title')}).nth(Math.floor(structure.headings.length/2)+1);
     const assertTarget=async(document=page)=>{
       await document.waitForFunction(id=>{
         const target=document.getElementById(id),content=document.querySelector('.page-content');
-        const active=document.querySelector('.document-toc [aria-current="location"]');
+        const active=document.querySelector('a.document-toc[aria-current="location"]');
         if(!target||!active)return false;
         const box=target.getBoundingClientRect(),main=content.getBoundingClientRect(),view=window.visualViewport;
         return box.top>=main.top-1&&box.top<=main.top+24
@@ -49,8 +49,8 @@ export async function check({page,baseUrl,options}) {
     await openAside(page);
     const before=await page.evaluate(()=>({hash:location.hash,aside:document.querySelector('#document-aside').scrollTop}));
     await page.locator('.page-content').evaluate(node=>{node.scrollTop=100000;});
-    await page.waitForFunction(()=>document.querySelector('.document-toc a:last-of-type')
-      &&[...document.querySelectorAll('.document-toc a')].at(-1)?.getAttribute('aria-current')==='location');
+    await page.waitForFunction(()=>document.querySelector('a.document-toc:last-of-type')
+      &&[...document.querySelectorAll('a.document-toc')].at(-1)?.getAttribute('aria-current')==='location');
     assert.deepEqual(await page.evaluate(()=>({hash:location.hash,aside:document.querySelector('#document-aside').scrollTop})),before,
       'Reading progress must update the highlight without rewriting the URL or scrolling the aside.');
     await page.goto('about:blank');await page.goBack({waitUntil:'load'});await waitForBrowse(page);await assertTarget();
@@ -60,7 +60,7 @@ export async function check({page,baseUrl,options}) {
     await page.goto(direct.href,{waitUntil:'load'});await waitForBrowse(page);await assertTarget();
     await openAside(page);
     assert.ok(await page.locator('#document-aside').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Long chapter titles must wrap inside the aside.');
-    await activate(page,page.locator('.document-toc a').first());await page.waitForURL(target=>target.hash==='#main'||new URLSearchParams(target.hash.slice(1)).get('anchor')==='main');
+    await activate(page,page.locator('a.document-toc').first());await page.waitForURL(target=>target.hash==='#main'||new URLSearchParams(target.hash.slice(1)).get('anchor')==='main');
     await page.waitForFunction(()=>document.querySelector('.page-content').scrollTop===0);
     await page.reload({waitUntil:'load'});await page.waitForFunction(()=>document.querySelector('.page-content').scrollTop===0);
     results.push({width,headings:structure.headings.length,chapter:id});
@@ -71,9 +71,9 @@ export async function check({page,baseUrl,options}) {
     const document=await plain.newPage();await document.goto(url,{waitUntil:'load'});
     assert.equal(await document.locator('#document-aside-toggle').isVisible(),false,'The toggle must be absent without JS.');
     assert.equal(await document.locator('#document-aside-close').isVisible(),false);assert.equal(await document.locator('#document-aside').isVisible(),true);
-    await document.locator('.document-toc a').last().click();
+    await document.locator('a.document-toc').last().click();
     assert.ok(await document.locator('.page-content').evaluate(node=>node.scrollTop>0),'Native chapter links must work without JS.');
-    await document.locator('.document-toc a[href="#main"]').click();
+    await document.locator('a.document-toc[href="#main"]').click();
     assert.equal(await document.locator('.page-content').evaluate(node=>node.scrollTop),0,'Native article-start links must work without JS.');
   } finally {await plain.close();}
   return {page:options.page,cases:results,noScript:true};

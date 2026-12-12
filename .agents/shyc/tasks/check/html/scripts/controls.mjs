@@ -8,11 +8,11 @@ export function inspectDocumentControls(html) {
   try {
     const source=stripRawText(html),buttons=extractStartTags(source,'button');
     const aside=extractBlocks(source,'aside',tag=>attr(tag,'id')==='document-aside');
-    const toc=extractBlocks(source,'nav',tag=>hasClassToken(tag,'document-toc'));
+    const toc=extractBlocks(source,'a',tag=>hasClassToken(tag,'document-toc'));
     const toggle=buttons.filter(tag=>attr(tag,'id')==='document-aside-toggle');
     const close=buttons.filter(tag=>attr(tag,'id')==='document-aside-close');
-    assert.ok(toc.length<=1,'Chapter list must occur at most once.');
-    assert.equal(aside.length,hasClassToken(source,'document-meta')||toc.length?1:0,'Aside follows metadata or chapter content.');
+    if(toc.length)assert.equal(toc.filter(link=>attr(link.open,'href')==='#main').length,1,'Chapters must have one article-start link.');
+    assert.equal(aside.length,hasClassToken(source,'document-meta__row')||toc.length?1:0,'Aside follows metadata or chapter content.');
     const collapsible=toggle.length>0||close.length>0;
     assert.equal(toggle.length,collapsible?1:0,'Aside toggle must pair with one close button.');
     assert.equal(close.length,collapsible?1:0,'Aside close button must pair with one toggle.');
@@ -21,7 +21,7 @@ export function inspectDocumentControls(html) {
       assert.equal(attr(button,'aria-controls'),'document-aside','Aside controls reference the aside.');
       assert.equal(aside.length,1,'Aside controls require aside content.');
     }
-    if(toc.length)assert.ok(aside[0].inner.includes(toc[0].html),'Chapter list belongs to the aside.');
+    for(const link of toc)assert.ok(aside[0].inner.includes(link.html),'Chapter list belongs to the aside.');
     const scripts=extractExternalScriptSrcs(source);
     for(const [family,expected] of [['aside',collapsible],['toc',toc.length>0]]) {
       const count=scripts.filter(ref=>new RegExp('/js/document/'+family+'(?:\\.min)?\\.[^/]+\\.js$').test(ref)).length;

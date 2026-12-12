@@ -83,9 +83,9 @@ test(name+' rejects a visible first-frame aside and broken Escape handling',{tim
 });
 
 test(name+' rejects reordered chapters and disabled native fragment links',{timeout:20000},()=>{
-  const order=fixture('order-'+name);script(order,"const list=document.querySelector('.document-toc ul');list.append(list.children[1]);");
+  const order=fixture('order-'+name);script(order,"const rows=document.querySelectorAll('.document-toc');rows[2].after(rows[1]);");
   const wrong=cli('aside/chapters'+suffix,['--page',route,'--widths','390'],order);assert.equal(wrong.status,1);assert.match(wrong.stderr,/match published headings/);
-  const blocked=fixture('blocked-'+name);script(blocked,"document.querySelector('.document-toc').addEventListener('click',event=>event.preventDefault());");
+  const blocked=fixture('blocked-'+name);script(blocked,"document.querySelector('#document-aside').addEventListener('click',event=>event.preventDefault());");
   const result=cli('aside/chapters'+suffix,['--page',route,'--widths','390','--timeout','1000'],blocked);assert.equal(result.status,1);assert.match(result.stderr,/Timeout 1000ms/);
 });
 

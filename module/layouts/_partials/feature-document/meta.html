@@ -23,7 +23,7 @@
 {{- if $ctx.Date -}}{{- $hasDates = true -}}{{- end -}}
 {{- $externalLinks := partial "./external-links.html" $ctx -}}
 {{- if or $hasDirectoryBreadcrumbs $hasDates $externalLinks -}}
-<div class="document-meta">
+
   {{- if $hasDates -}}{{ partial "./dates.html" $ctx }}{{- end -}}
   {{- range $directoryBreadcrumbs -}}
   <nav class="document-meta__row document-meta__row--breadcrumb" aria-label="{{ i18n "article_meta_directory" }}"{{ with .reference }} data-directory-reference="{{ . }}"{{ end }}>
@@ -54,5 +54,4 @@
   </nav>
   {{- end -}}
   {{- $externalLinks | safeHTML -}}
-</div>
 {{- end -}}

@@ -17,7 +17,7 @@ description: 统一项目用语，快速了解页面结构、内容分类、配�
 | 面包屑列 | 显示浏览路径中某一级栏目的条目，供用户选择同级内容。 | `.breadcrumb-column` |
 | 主内容列 | 显示当前页面的文章、列表或其他主要内容。 | `.page-content` |
 | 文档辅助列 | 容纳文章元信息和章节目录的页面列。 | `.document-aside` |
-| 文章元信息 | 说明文章的目录归属、日期及相关链接等信息。 | `.document-meta` |
+| 文章元信息 | 说明文章的目录归属、日期及相关链接等信息。 | `.document-meta__row` |
 | 章节目录 | 由当前文章的章节标题组成的跳转列表。 | `.document-toc` |
 | 主列表 | 当前集合页面在主内容列中显示的条目列表。 | `feature-browse/collection/render.html` |
 | 结构面包屑 | 按页面真实内容层级生成的路径数据，用于 SEO 等输出。 | `BreadcrumbList` |

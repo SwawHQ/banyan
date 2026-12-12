@@ -4,7 +4,7 @@ import {openAside} from '../../aside/_shared/page.mjs';
 
 const columns='.page-rail,.breadcrumb-column,.page-content,.document-aside:not([hidden])';
 const read=page=>page.evaluate(selector=>{
-  const doc=document.scrollingElement,main=document.querySelector('.page-content'),meta=document.querySelector('.slot-meta');
+  const doc=document.scrollingElement,main=document.querySelector('.page-content'),meta=document.querySelector('.document-meta__row');
   return {direction:getComputedStyle(doc).direction==='rtl'?-1:1,documentHeight:doc.scrollHeight,viewportHeight:doc.clientHeight,rootY:scrollY,
     x:scrollX*(getComputedStyle(doc).direction==='rtl'?-1:1)||0,maxX:doc.scrollWidth-doc.clientWidth,
     readingY:main.scrollTop,metaInContent:!!meta&&main.contains(meta),metaInAside:!!meta&&!!meta.closest('.document-aside'),metadata:!!meta,

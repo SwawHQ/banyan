@@ -1,9 +1,4 @@
-/* Aside contents; column sizing and scrolling belong to page-shell.css. */
-.document-aside {
-    line-height: var(--column-line-height);
-}
-
-.document-tools,
+#document-aside-close,
 #document-aside-toggle {
     display: none;
 }
@@ -24,21 +19,9 @@
         line-height: var(--column-line-height);
     }
 
-    .document-tools {
-        display: flex;
-        margin-block: 0.08rem 8px;
+    #document-aside-close {
+        display: inline-flex;
     }
-}
-
-.document-meta,
-.document-toc {
-    margin: 0;
-}
-
-.document-meta,
-.document-meta__links {
-    display: grid;
-    gap: 0.08rem;
 }
 
 .document-meta__row {
@@ -60,7 +43,7 @@
     min-width: 0;
 }
 
-.document-meta a:is(:hover, :focus-visible) {
+.document-meta__row a:is(:hover, :focus-visible) {
     color: var(--link-hover);
 }
 
@@ -78,24 +61,6 @@
 .document-aside .item-title {
     overflow: visible;
     white-space: normal;
-}
-
-.document-toc {
-    margin-block-start: 1.5rem;
-}
-
-.document-toc:first-child {
-    margin-block-start: 0;
-}
-
-.document-toc ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.document-toc li {
-    margin-block: 0.08rem;
 }
 
 .document-toc__h3 .item-title {

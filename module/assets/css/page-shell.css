@@ -51,9 +51,7 @@ body {
 
 .page-shell,
 .reading-group {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
+    display: flex;
     column-gap: var(--page-shell-gap-inline);
     inline-size: max-content;
     block-size: 100%;
@@ -69,6 +67,11 @@ body {
 .reading-group {
     min-inline-size: 100cqi;
     justify-content: start;
+}
+
+.page-column,
+.reading-group {
+    flex: none;
 }
 
 .page-column {
@@ -182,7 +185,7 @@ body {
     .page-shell {
         inline-size: 100%;
         padding-inline-end: 0;
-        grid-auto-flow: row;
+        display: grid;
         row-gap: var(--page-shell-gap-inline);
         grid-template-columns: minmax(0, var(--navigation-column-inline)) minmax(0, 1fr);
     }

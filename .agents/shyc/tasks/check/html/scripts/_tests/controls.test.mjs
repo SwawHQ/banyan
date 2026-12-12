@@ -10,11 +10,11 @@ const toggle='<button id=document-aside-toggle type=button aria-controls=documen
 const close='<button id=document-aside-close type=button aria-controls=document-aside>Hide</button>';
 
 test('shared controls distinguish metadata-only and chapter-only asides',()=>{
-  const toc='<nav class=document-toc><ul><li><a href=#chapter>Chapter</a></li></ul></nav>';
+  const toc='<a class=document-toc href=#main>Chapters</a><a class=document-toc href=#chapter>Chapter</a>';
   const aside=inner=>'<aside id=document-aside>'+inner+'</aside>';
-  const metaOnly=toggle+aside('<div class=document-meta></div>'+close)+asideScript;
+  const metaOnly=toggle+aside('<div class=document-meta__row></div>'+close)+asideScript;
   const tocOnly=toggle+aside(toc+close)+asideScript+tocScript;
-  for(const html of ['',aside('<div class=document-meta></div>'),metaOnly,tocOnly])assert.deepEqual(inspectDocumentControls(html),[]);
+  for(const html of ['',aside('<div class=document-meta__row></div>'),metaOnly,tocOnly])assert.deepEqual(inspectDocumentControls(html),[]);
   assert.match(inspectDocumentControls(metaOnly.replace(close,''))[0],/pair with one toggle/);
   assert.match(inspectDocumentControls(metaOnly.replace('aria-controls=document-aside','aria-controls=missing'))[0],/reference the aside/);
   assert.match(inspectDocumentControls(tocOnly.replace(tocScript,''))[0],/toc controller/);

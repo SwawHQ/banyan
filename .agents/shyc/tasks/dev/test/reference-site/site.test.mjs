@@ -238,16 +238,16 @@ test('documentation and release notes publish article dates, sources and feeds',
     assert.equal(dates.length,2,page.source+' displays both article dates.');
     assert.deepEqual(dates.map(value=>value.slice(0,10)),[page.fields.lastmod,page.fields.date].map(value=>String(value).slice(0,10)),page.source);
     const hasHeadings=extractStartTags(extractBlocks(html,'main')[0].inner).some(tag=>/^<h[23]\b/.test(tag));
-    assert.equal(extractStartTags(html,'nav').some(tag=>extractTagAttribute(tag,'class').split(/\s+/).includes('document-toc')),hasHeadings,page.source+' shows chapters for its headings.');
+    assert.equal(extractStartTags(html,'a').some(tag=>extractTagAttribute(tag,'class').split(/\s+/).includes('document-toc')),hasHeadings,page.source+' shows chapters for its headings.');
     assert.match(html,/"@type"\s*:\s*"BlogPosting"/,page.source);
     assert.equal(html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1],dates[0],page.source);
     assert.equal(html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1],dates[1],page.source);
     const sitemap=fs.readFileSync(path.join(output,page.language,'sitemap.xml'),'utf8');
     const entry=sitemap.match(/<url>[\s\S]*?<\/url>/g).find(value=>value.includes('<loc>'+origin+page.href+'</loc>'));
     assert.equal(Date.parse(entry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]),Date.parse(dates[0]),page.source+' publishes its update date in the sitemap.');
-    const resources=extractBlocks(html,'nav',tag=>extractTagAttribute(tag,'class').split(/\s+/).includes('document-meta__row--resources'));
-    assert.equal(resources.length,1,page.source+' has article source information.');
-    const links=extractStartTags(resources[0].html,'a').map(tag=>extractTagAttribute(tag,'href'));
+    const resources=extractBlocks(html,'div',tag=>extractTagAttribute(tag,'class').split(/\s+/).includes('document-meta__row--resources'));
+    assert.ok(resources.length>=1,page.source+' has article source information.');
+    const links=resources.flatMap(row=>extractStartTags(row.html,'a')).map(tag=>extractTagAttribute(tag,'href'));
     assert.ok(links.includes('https://github.com/SwawHQ/shycomet/blob/main/'+page.source),page.source+' links to its actual ShyComet source.');
   }
   for(const prefix of prefixes) {

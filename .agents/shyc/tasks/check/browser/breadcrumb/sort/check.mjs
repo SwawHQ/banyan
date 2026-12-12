@@ -109,7 +109,7 @@ export async function check({page,baseUrl,options}) {
   }
   assert.deepEqual(cases[1].after.rows.map(row=>row.key),cases[0].before.rows.map(row=>row.key),'Two toggles must restore the original row order.');
   const originalUrl=page.url(),original=await selectColumn(page,selected.href);
-  const chapters=page.locator('.document-toc a[data-chapter-anchor]');
+  const chapters=page.locator('a.document-toc[data-chapter-anchor]');
   const anchor=await chapters.count()?chapters.last():page.locator('a[data-chapter-anchor="main"]').first();
   // Native anchor navigation creates an entry that sorting then replaces.
   await anchor.evaluate(link=>link.click());await afterPaint(page);

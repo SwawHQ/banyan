@@ -1,0 +1,13 @@
+{{- $row := .row -}}
+{{- $source := .source -}}
+{{- $href := partial "./entry-href.html" (dict "row" $row "source" $source) -}}
+{{- $attrs := dict "kind" $row.kind -}}
+{{- with $row.sort_variant -}}
+  {{- $attrs = merge $attrs (dict "sort-variant" . "default-sort" $row.default_sort) -}}
+{{- end -}}
+{{- range $key := .sortFields -}}
+  {{- if isset $row (printf "sort_%s" $key) -}}
+    {{- $attrs = merge $attrs (dict (printf "sort-%s" $key) (index $row (printf "sort_%s" $key))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "href" $href "text" $row.text "title" $row.title "icon" $row.icon "rowDataAttrs" $attrs) -}}

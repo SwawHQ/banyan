@@ -6,7 +6,7 @@ export async function check({page,baseUrl,options}) {
   try {
     assert.equal(await page.locator('#document-aside').isVisible(),true,'Print must retain document metadata.');
     for(const selector of ['#document-aside-toggle','#document-aside-close','.document-toc'])
-      assert.equal(await page.locator(selector).isVisible(),false,'Print must hide screen-only controls: '+selector);
+      assert.equal(await page.locator(selector).filter({visible:true}).count(),0,'Print must hide screen-only controls: '+selector);
     const state=await page.evaluate(()=>{
       const main=document.querySelector('.page-content'),aside=document.querySelector('#document-aside'),rail=document.querySelector('.page-rail');
       const rtl=getComputedStyle(document.documentElement).direction==='rtl';

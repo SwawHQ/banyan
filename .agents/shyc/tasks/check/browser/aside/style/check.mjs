@@ -38,7 +38,7 @@ export async function check({page,baseUrl,options}) {
       }),'Long titles must wrap without moving or overlapping the toggle.');
     } finally {await title.evaluate((node,text)=>{node.textContent=text;},text);}
     assert.equal(await page.locator('#document-aside button').count(),1,'The aside must have one explicit close control.');
-    assert.ok(await close.evaluate(node=>node.closest('.document-tools')===document.querySelector('#document-aside').lastElementChild
+    assert.ok(await close.evaluate(node=>node===document.querySelector('#document-aside').lastElementChild
       &&!!(document.querySelector('.document-toc').compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)),
       'The close control must follow the chapter list.');
     for(const theme of ['light','dark']) {
@@ -87,7 +87,7 @@ export async function check({page,baseUrl,options}) {
       assert.equal(await toggle.evaluate(node=>getComputedStyle(node).borderTopWidth),'0px');
       assert.ok(await page.evaluate(()=>{
         const edge=getComputedStyle(document.documentElement).direction==='rtl'?'right':'left';
-        const starts=['.document-toc a[data-chapter-anchor="main"] .item-title','.document-toc__h2 .item-title','#document-aside-close .item-title']
+        const starts=['a.document-toc[data-chapter-anchor="main"] .item-title','.document-toc__h2 .item-title','#document-aside-close .item-title']
           .map(selector=>document.querySelector(selector).getBoundingClientRect()[edge]);
         return starts.every(left=>Math.abs(left-starts[0])<0.1);
       }),'The close control and top-level chapters must align with the chapter header.');

@@ -1,10 +1,10 @@
 import { readAnchor } from '../browse/navigation-state.contract.js';
 
-const toc = document.querySelector('.document-toc');
+const toc = document.querySelector('#document-aside');
 const content = document.querySelector('.page-content');
 
 if (toc && content) {
-    const entries = [...toc.querySelectorAll('a[href]')].map(link => ({
+    const entries = [...toc.querySelectorAll('a.document-toc[href]')].map(link => ({
         link,
         heading: document.getElementById(readAnchor(link.hash))
     })).filter(entry => entry.heading && content.contains(entry.heading));

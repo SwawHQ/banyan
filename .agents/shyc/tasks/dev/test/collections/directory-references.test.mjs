@@ -162,9 +162,9 @@ test('meta controls article metadata, chapters and schema independently of bread
         expected??=articleSchemas;
         assert.deepEqual(articleSchemas,expected,'Breadcrumb navigation must not change article schema.');
       }
-      const metadata=extractBlocks(html,'div',tag=>(extractTagAttribute(tag,'class')||'').split(/\s+/).includes('document-meta'));
+      const metadata=extractBlocks(html,'aside',tag=>extractTagAttribute(tag,'id')==='document-aside');
       assert.equal(metadata.length,meta?1:0,'The meta slot must control the visible metadata.');
-      const chapters=extractBlocks(html,'nav',tag=>(extractTagAttribute(tag,'class')||'').split(/\s+/).includes('document-toc'));
+      const chapters=extractBlocks(html,'a',tag=>extractTagAttribute(tag,'href')==='#main'&&(extractTagAttribute(tag,'class')||'').split(/\s+/).includes('document-toc'));
       assert.equal(chapters.length,meta?1:0,'The meta slot must control chapters.');
       assert.equal(/id=["']?document-aside-toggle/.test(html),meta,'The meta slot must control the article aside.');
       const paths=extractBlocks(html,'nav',tag=>(extractTagAttribute(tag,'class')||'').split(/\s+/).includes('document-meta__row--breadcrumb'));
@@ -314,7 +314,7 @@ test('all RSS channels accept only opted-in articles while plain articles retain
         if(layout==='page-article-rss')rendered.set(prefix,body);else assert.equal(body,rendered.get(prefix),'Plain articles must preserve the article renderer and controls.');
         assert.match(html,/\/css\/prose(?:\.min)?\.[^"' >]+\.css/,'Both article layouts load the prose stylesheet.');
         assert.match(html,/"@type"\s*:\s*"BlogPosting"/,'Both article layouts retain article schema.');
-        assert.match(html,/class=["']?document-toc/,'Both article layouts retain the chapter list.');
+        assert.match(html,/class=["']item-control document-toc/,'Both article layouts retain the chapter list.');
         assert.match(html,/id=["']?document-aside-toggle/,'Both article layouts retain the collapsible aside.');
         for(const route of [prefix+'/library/original/',prefix+'/library/references/',prefix+'/all/'])
           assert.ok(read(route,'index.html',destination).includes(url),'Plain articles must remain in directory and aggregate lists.');

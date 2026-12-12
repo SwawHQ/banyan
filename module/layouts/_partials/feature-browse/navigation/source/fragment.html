@@ -38,18 +38,7 @@
       {{- errorf "Build failed: entry source %q has duplicate entry key=%q for href=%q and href=%q." $source.logicalPath $key (index $seenKeys $key) $href -}}
     {{- end -}}
     {{- $seenKeys = merge $seenKeys (dict $key $href) -}}
-    {{- $attrs := dict "kind" $row.kind -}}
-    {{- with $row.sort_variant -}}
-      {{- $attrs = merge $attrs (dict "sort-variant" . "default-sort" $row.default_sort) -}}
-    {{- end -}}
-    {{- range $field := $fields -}}
-      {{- $key := printf "sort_%s" $field -}}
-      {{- if isset $row $key -}}
-        {{- $attrs = merge $attrs (dict (printf "sort-%s" $field) (index $row $key)) -}}
-      {{- end -}}
-    {{- end -}}
-    {{- $href = partial "feature-browse/collection/entry-href.html" (dict "row" $row "source" $source) -}}
-    {{- /* Each consuming page registers these icons through source/register-icons.html. */ -}}
-    {{- partial "system-ui/list/item.html" (dict "href" $href "text" $text "title" $row.title "icon" $row.icon "rowDataAttrs" $attrs "skipIconRegistration" true) -}}
+    {{- $item := partial "feature-browse/collection/row-item.html" (dict "row" $row "source" $source "sortFields" $fields) -}}
+    {{- partial "system-ui/list/item.html" (merge $item (dict "text" $text "skipIconRegistration" true)) -}}
   {{- end -}}
 </div>

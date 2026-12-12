@@ -1,4 +1,4 @@
-body:has([data-wall]) .reading-group { min-inline-size: 0; inline-size: var(--wall-width, calc(100cqi - var(--navigation-column-inline) - var(--page-shell-gap-inline) - var(--page-edge-inline))); grid-auto-columns: minmax(0, 1fr); }
+body:has([data-wall]) .reading-group { min-inline-size: 0; inline-size: var(--wall-width, calc(100cqi - var(--navigation-column-inline) - var(--page-shell-gap-inline) - var(--page-edge-inline))); }
 body[data-home-navigation="false"]:has([data-wall]) .reading-group { --wall-width: calc(100cqi - var(--page-edge-inline)); }
 body:has([data-wall]) .page-content { inline-size: 100%; padding-block-end: var(--page-shell-gap-inline); scrollbar-gutter: auto; }
 body:has([data-wall]) .slot-main { inline-size: 100%; max-inline-size: none; }
